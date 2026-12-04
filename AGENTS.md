@@ -8,7 +8,7 @@ symlinked to this file; edit this file for repo-wide agent rules. Nested
 
 Do not use this file as permission for generic cleanup or best-practice churn.
 Cleanup means removing stale, wrong, duplicate, or unowned repo state that is
-proven from the checkout. Preserve unrelated dirty files unless the user
+proven from the checkout. Preserve unrelated dirty files unless Alexander
 explicitly asks to handle them.
 
 ## Repo Role
