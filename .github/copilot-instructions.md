@@ -1,7 +1,7 @@
 # Copilot review instructions
 
 Pure .NET repo — Roslyn analyzers + code fixes targeting `netstandard2.0`. No Node/npm.
-The engineering contract lives in `AGENTS.md` (root `CLAUDE.md` is a symlink to it); defer
+The engineering contract lives in `CLAUDE.md`; defer
 to it for conventions rather than duplicating them here.
 
 ## Reviewer focus
@@ -31,7 +31,7 @@ to it for conventions rather than duplicating them here.
 
 ## Project conventions
 
-Defer to `AGENTS.md`. The ones most worth enforcing in review:
+Defer to `CLAUDE.md`. The ones most worth enforcing in review:
 
 - Central Package Management; `Version.props` is the single owner of versions — never edit
   `<Version>` / `<PackageVersion>` directly. `LangVersion` / `Nullable` are SDK-owned.
