@@ -1,7 +1,6 @@
 # ANcpLua.Analyzers - Agent Contract
 
-Canonical instruction surface for Codex and Claude. Keep the repo-root `CLAUDE.md`
-symlinked to this file; edit this file for repo-wide agent rules. Nested
+Canonical instruction surface for agents. Edit this file for repo-wide agent rules. Nested
 `CLAUDE.md` files are project-local notes and are not the root contract.
 
 ## Working Rule
