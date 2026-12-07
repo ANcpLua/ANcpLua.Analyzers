@@ -4,6 +4,8 @@ All notable changes to ANcpLua.Analyzers will be documented in this file.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-07
+
 ### Removed
 
 - **AL1800–AL1802** (Loom agent/tool governance) and their `AL18xx` band. Loom is no longer used;

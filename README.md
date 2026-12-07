@@ -8,7 +8,7 @@
 
 Roslyn diagnostic analyzers and code fixes for modern C# correctness, async and threading reliability, AOT and trim safety, ASP.NET Core / Aspire hosting, Roslyn-author hygiene, package/version management, and the ANcpLua Roslyn-utilities helper API — 85 rules across 8 domain bands.
 
-The rule counts and tables below describe `main`. As of 2026-12-07 the latest release on NuGet, 3.0.0, has 90 rules: these 85 plus AL1504, AL1505 and AL1800–AL1802, which `main` has removed (see [Removed rules](docs/ANcpLua.Analyzers.md#removed-rules) and the [changelog](CHANGELOG.md)).
+3.0.1 ships these 85 rules. 3.0.0 had 90: these 85 plus AL1504, AL1505 and AL1800–AL1802, which 3.0.1 removed (see [Removed rules](docs/ANcpLua.Analyzers.md#removed-rules) and the [changelog](CHANGELOG.md)).
 
 Targets: `netstandard2.0` (Roslyn host requirement)
 
@@ -35,7 +35,7 @@ Host floor: built against `Microsoft.CodeAnalysis` 5.12.0, so a Roslyn 5.12+ com
 | `AL1600..1699` | Package / version management / doc alignment | 7 |
 | `AL1700..1799` | Style | 4 |
 
-`AL0xxx` is reserved for sibling packages in the ANcpLua family that ship their own AL-prefixed analyzers. `AL1800..AL9999` is reserved for future bands (3.0.0 still ships AL1800–AL1802, which `main` has removed).
+`AL0xxx` is reserved for sibling packages in the ANcpLua family that ship their own AL-prefixed analyzers. `AL1800..AL9999` is reserved for future bands (AL1800–AL1802 shipped up to 3.0.0).
 
 ## Rules
 
@@ -169,7 +169,7 @@ Host floor: built against `Microsoft.CodeAnalysis` 5.12.0, so a Roslyn 5.12+ com
 
 ```xml
 <PackageReference Include="ANcpLua.Analyzers"
-                  Version="3.0.0"
+                  Version="3.0.1"
                   PrivateAssets="all"
                   IncludeAssets="analyzers; buildtransitive" />
 ```
