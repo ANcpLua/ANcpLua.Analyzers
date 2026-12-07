@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Warning |
 | Category | `Usage` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1701AvoidDateTimeNowAnalyzer` |
 | Enabled by default | Yes |
 

@@ -15,6 +15,20 @@ All notable changes to ANcpLua.Analyzers will be documented in this file.
 ### Changed
 
 - Bundles ANcpLua.Roslyn.Utilities 5.0.1 (built for .NET 11 and Roslyn 5.12) instead of 3.0.0.
+- Help links point at the release tag (`/blob/vX.Y.Z/docs/rules/…`) instead of `main`, so a released
+  package keeps working links after a rule is renamed or removed on `main`. The publish workflow passes
+  the tag as `-p:AlHelpLinkRef`; every other build links to `main`.
+- The package description names 85 rules in `AL1000`–`AL1799` and 36 code fixes.
+
+### Fixed
+
+- Rule pages said "Code fix: No" for every rule, because the docs generator looked for code fixes only in
+  the analyzer assembly. It now reads `ANcpLua.Analyzers.CodeFixes.dll`: 36 rules have a code fix, and the
+  docs check fails if it finds none.
+- The help links of 3.0.0 and earlier for AL1504, AL1505 and AL1800–AL1802 returned 404 after those rules
+  left `main`. Each now has a generated page at that path that explains the removal and links to the page
+  as released in v3.0.0; the docs check fails when a rule under "Removed Rules" in the release tracking
+  files has no such page.
 
 ### Repository
 

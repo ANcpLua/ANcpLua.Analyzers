@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Warning |
 | Category | `Reliability` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1314UseExplicitMidpointRoundingAnalyzer` |
 | Enabled by default | Yes |
 

@@ -194,8 +194,14 @@ dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Relea
 
 `AnalyzerConventionTests` validates naming, diagnostic IDs, help links, and the
 old-to-new ID migration catalog. When removing a rule, delete the analyzer,
-code fix, tests, resources, release row, generated docs/editorconfig/SARIF
-entries, README/catalog mentions, and migration leftovers that no longer apply.
+code fix, tests, resources, generated editorconfig/SARIF entries, README/catalog
+mentions, and migration leftovers that no longer apply; add its row under
+`### Removed Rules` in `AnalyzerReleases.Unshipped.md` and an entry in
+`RemovedRuleCatalog` (docs-generator tool), which turns its page into one that
+explains the removal. Releases up to 3.0.0 link help to `docs/rules/` on
+`main`, so those pages stay; `--check` fails when a removed rule has no entry
+(since 2026-12-07). Later releases link to their own tag: the publish workflow
+passes `-p:AlHelpLinkRef=<tag>`, read by `RuleDocs.HelpLinkRef`.
 
 `AlIdMigrationCatalog` in the docs-generator tool is the old-to-new ID mapping
 source for `docs/migration-catalog.md`. Do not keep a second hand-maintained

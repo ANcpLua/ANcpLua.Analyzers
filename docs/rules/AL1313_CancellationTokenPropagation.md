@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Info |
 | Category | `Reliability` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1313CancellationTokenPropagationAnalyzer` |
 | Enabled by default | Yes |
 

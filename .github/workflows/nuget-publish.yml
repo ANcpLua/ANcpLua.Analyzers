@@ -46,8 +46,12 @@ jobs:
         run: dotnet restore ANcpLua.Analyzers.slnx
 
       - name: Build
-        # Build WITH Version - sets assembly version but skips restore
-        run: dotnet build ANcpLua.Analyzers.slnx -c Release --no-restore -p:Version=${{ steps.version.outputs.version }}
+        # Build WITH Version - sets assembly version but skips restore.
+        # AlHelpLinkRef: the rules' help links point at the ref this package is built from (the
+        # vX.Y.Z tag on a tag push), so a release keeps working links after main moves on.
+        env:
+          HELP_LINK_REF: ${{ github.ref_name }}
+        run: dotnet build ANcpLua.Analyzers.slnx -c Release --no-restore -p:Version=${{ steps.version.outputs.version }} -p:AlHelpLinkRef="$HELP_LINK_REF"
 
       - name: Test
         # Publishing is gated by the analyzer tests: a tag on a commit whose tests fail never reaches NuGet.

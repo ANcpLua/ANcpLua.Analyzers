@@ -1,4 +1,5 @@
 using System.IO;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 
@@ -16,13 +17,20 @@ namespace ANcpLua.Analyzers;
 public static class RuleDocs
 {
     /// <summary>
+    ///     Git ref the help links point at: the <c>AlHelpLinkRef</c> assembly metadata, which the
+    ///     publish workflow sets to the release tag (<c>vX.Y.Z</c>); <c>main</c> for every other build.
+    ///     Linking a release to its own tag keeps its pages reachable after a rule is renamed or
+    ///     removed on <c>main</c>.
+    /// </summary>
+    public static readonly string HelpLinkRef = ReadHelpLinkRef();
+
+    /// <summary>
     ///     Base URL for diagnostic help links. Resolves to a per-rule page under
-    ///     <c>docs/rules/AL00XX_&lt;SymbolicName&gt;.md</c>, emitted by
+    ///     <c>docs/rules/AL1XXX_&lt;SymbolicName&gt;.md</c> at <see cref="HelpLinkRef"/>, emitted by
     ///     <c>tools/ANcpLua.Analyzers.DocsGenerator</c>.
     /// </summary>
-    public const string HelpLinkBase =
-        "https://github.com/ANcpLua/ANcpLua.Analyzers"
-        + "/blob/main/docs/rules/";
+    public static readonly string HelpLinkBase =
+        "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/" + HelpLinkRef + "/docs/rules/";
 
     /// <summary>
     ///     Composes the full help-link URL for a diagnostic ID + symbolic name.
@@ -41,6 +49,17 @@ public static class RuleDocs
     /// </summary>
     public static string HelpLinkAuto(string id, [CallerFilePath] string callerFile = "") =>
         HelpLink(id, SymbolicNameFromFile(callerFile));
+
+    private static string ReadHelpLinkRef()
+    {
+        foreach (var attribute in typeof(RuleDocs).Assembly.GetCustomAttributes(typeof(AssemblyMetadataAttribute), false))
+        {
+            if (attribute is AssemblyMetadataAttribute { Key: "AlHelpLinkRef", Value: { Length: > 0 } value })
+                return value;
+        }
+
+        return "main";
+    }
 
     /// <summary>
     ///     Derives the symbolic part of the per-rule docs filename from an analyzer's

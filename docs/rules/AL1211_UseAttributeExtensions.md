@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Warning |
 | Category | `Roslyn Utilities` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1211UseAttributeExtensionsAnalyzer` |
 | Enabled by default | Yes |
 

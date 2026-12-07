@@ -52,4 +52,42 @@
         <Compile Update="CodeFixResources.Designer.cs" DesignTime="True" AutoGen="True" DependentUpon="CodeFixResources.resx"/>
         <EmbeddedResource Update="CodeFixResources.resx" Generator="ResXFileCodeGenerator" LastGenOutput="CodeFixResources.Designer.cs"/>
     </ItemGroup>
+
+    <!--
+      After-build drift guard. Every `dotnet build` of this project (or of the solution) invokes
+      the DocsGenerator twice via Exec:
+        1. 'enforce-ids' mode  : verify every analyzer class name, XML doc summary, and
+           DiagnosticId const matches the runtime DiagnosticDescriptor.
+        2. 'check' mode        : verify docs/ANcpLua.Analyzers.md, per-rule pages (including the
+           code-fix column and removed-rule pages), editorconfig profiles, HelpLinkUri values, and
+           the SARIF manifest still match what the generator would emit.
+
+      The generator reflects over ANcpLua.Analyzers.dll and ANcpLua.Analyzers.CodeFixes.dll, so the
+      guard lives here, in the last project of that chain.
+
+      Gating:
+        * _AlInsideConsistencyCheck: recursion-break. The nested `dotnet run` rebuilds the
+          DocsGenerator, which transitively re-evaluates this csproj. Without the sentinel,
+          AfterBuild fires inside the nested build and detonates into duplicated errors.
+        * Outer build only: this project multi-targets (net11.0;netstandard2.0). The outer
+          (cross-targeting) build finishes after both inner builds, so the nested build of the
+          generator finds this project and the analyzer project up to date instead of racing the
+          inner builds for their obj/ and bin/ files, and the guard runs once per `dotnet build`.
+
+      Opt out with -p:SkipAnalyzerConsistencyCheck=true during inner-loop iteration.
+      CI must leave it on.
+    -->
+    <Target Name="_VerifyAnalyzerConsistency"
+            AfterTargets="Build"
+            Condition="'$(SkipAnalyzerConsistencyCheck)' != 'true' AND '$(_AlInsideConsistencyCheck)' != 'true' AND ('$(IsCrossTargetingBuild)' == 'true' OR '$(TargetFrameworks)' == '')">
+        <PropertyGroup>
+            <_DocsGenProject>$(MSBuildThisFileDirectory)../../tools/ANcpLua.Analyzers.DocsGenerator/ANcpLua.Analyzers.DocsGenerator.csproj</_DocsGenProject>
+        </PropertyGroup>
+        <Exec Command="dotnet run --project &quot;$(_DocsGenProject)&quot; --configuration $(Configuration) -- --enforce-ids"
+              WorkingDirectory="$(MSBuildThisFileDirectory)../.."
+              EnvironmentVariables="_AlInsideConsistencyCheck=true"/>
+        <Exec Command="dotnet run --project &quot;$(_DocsGenProject)&quot; --configuration $(Configuration) -- --check"
+              WorkingDirectory="$(MSBuildThisFileDirectory)../.."
+              EnvironmentVariables="_AlInsideConsistencyCheck=true"/>
+    </Target>
 </Project>

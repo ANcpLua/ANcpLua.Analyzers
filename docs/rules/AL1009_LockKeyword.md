@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Warning |
 | Category | `Threading` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1009LockKeywordAnalyzer` |
 | Enabled by default | Yes |
 

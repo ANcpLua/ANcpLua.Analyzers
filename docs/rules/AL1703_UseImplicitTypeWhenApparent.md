@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Warning |
 | Category | `Style` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1703UseImplicitTypeWhenApparentAnalyzer` |
 | Enabled by default | Yes |
 

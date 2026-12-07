@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using ANcpLua.Analyzers;
+using ANcpLua.Analyzers.CodeFixes.CodeFixes;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.Diagnostics;
@@ -35,12 +36,14 @@ internal static class DescriptorCatalog
         return descriptors.OrderBy(d => d.Id, StringComparer.Ordinal).ToArray();
     }
 
+    // The code fixes ship in ANcpLua.Analyzers.CodeFixes.dll, not in the analyzer assembly;
+    // scanning only the analyzer assembly found none and labelled every rule "Code fix: No".
     // Filtered to the AL band so a code-fix advertising a non-package id can't leak into
     // per-rule "Code fix: Yes" labels.
     public static HashSet<string> GetFixableDiagnosticIds()
     {
         var ids = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var type in typeof(AlAnalyzer).Assembly.GetTypes())
+        foreach (var type in typeof(AlCodeFixProvider<>).Assembly.GetTypes())
         {
             if (type.IsAbstract || !typeof(CodeFixProvider).IsAssignableFrom(type))
                 continue;

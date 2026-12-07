@@ -8,6 +8,8 @@
 
 Roslyn diagnostic analyzers and code fixes for modern C# correctness, async and threading reliability, AOT and trim safety, ASP.NET Core / Aspire hosting, Roslyn-author hygiene, package/version management, and the ANcpLua Roslyn-utilities helper API — 85 rules across 8 domain bands.
 
+The rule counts and tables below describe `main`. As of 2026-12-07 the latest release on NuGet, 3.0.0, has 90 rules: these 85 plus AL1504, AL1505 and AL1800–AL1802, which `main` has removed (see [Removed rules](docs/ANcpLua.Analyzers.md#removed-rules) and the [changelog](CHANGELOG.md)).
+
 Targets: `netstandard2.0` (Roslyn host requirement)
 
 Host floor: built against `Microsoft.CodeAnalysis` 5.12.0, so a Roslyn 5.12+ compiler host is required — .NET SDK 11.0.100 bundles Roslyn 5.12. An older host, such as any .NET 10 SDK, reports [CS9057](https://github.com/dotnet/roslyn/issues/64754) and skips every rule in this package rather than running a subset.
@@ -33,7 +35,7 @@ Host floor: built against `Microsoft.CodeAnalysis` 5.12.0, so a Roslyn 5.12+ com
 | `AL1600..1699` | Package / version management / doc alignment | 7 |
 | `AL1700..1799` | Style | 4 |
 
-`AL0xxx` is reserved for sibling packages in the ANcpLua family that ship their own AL-prefixed analyzers. `AL1800..AL9999` is reserved for future bands.
+`AL0xxx` is reserved for sibling packages in the ANcpLua family that ship their own AL-prefixed analyzers. `AL1800..AL9999` is reserved for future bands (3.0.0 still ships AL1800–AL1802, which `main` has removed).
 
 ## Rules
 
@@ -167,7 +169,7 @@ Host floor: built against `Microsoft.CodeAnalysis` 5.12.0, so a Roslyn 5.12+ com
 
 ```xml
 <PackageReference Include="ANcpLua.Analyzers"
-                  Version="2.1.1"
+                  Version="3.0.0"
                   PrivateAssets="all"
                   IncludeAssets="analyzers; buildtransitive" />
 ```
@@ -196,7 +198,7 @@ The knob is exposed via `buildTransitive/ANcpLua.Analyzers.props` in the NuGet, 
 ## Documentation
 
 - **[`docs/ANcpLua.Analyzers.md`](docs/ANcpLua.Analyzers.md)** — slim index with the full catalog, configuration knob, and cross-cutting policy.
-- **[`docs/rules/`](docs/rules/)** — one markdown file per rule (`ALXXXX_<SymbolicName>.md`) with severity, category, code-fix status, description, and source link. Every descriptor's `HelpLinkUri` resolves to a per-rule page, so IDE Quick-Fix "Show error help" lands on the focused rule, not on a multi-thousand-line aggregate.
+- **[`docs/rules/`](docs/rules/)** — one markdown file per rule (`ALXXXX_<SymbolicName>.md`) with severity, category, code-fix status, description, and source link. Every descriptor's `HelpLinkUri` points to its per-rule page, so IDE Quick-Fix "Show error help" lands on the focused rule, not on a multi-thousand-line aggregate. Releases up to 3.0.0 link to the pages on `main`, where a removed rule keeps a page that explains the removal; releases built by the publish workflow after that link to the pages at their own tag (`/blob/vX.Y.Z/`).
 - **[`docs/ANcpLua.Analyzers.sarif`](docs/ANcpLua.Analyzers.sarif)** — SARIF v2.1.0 rule manifest for tool interop (Sonar bridges, GitHub Advanced Security uploads, IDE rule-catalog importers).
 - **[`docs/editorconfig/`](docs/editorconfig/)** — three drop-in severity profiles: `Default`, `AllRulesAsErrors`, `AllRulesDisabled`. Same content ships inside the NuGet under `buildTransitive/editorconfig/` so `<AlAnalysisMode>` can pick them up.
 

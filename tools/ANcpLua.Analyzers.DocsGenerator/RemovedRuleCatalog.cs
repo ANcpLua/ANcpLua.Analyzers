@@ -1,0 +1,109 @@
+// Copyright (c) Alexander Nachtmann
+// SPDX-License-Identifier: Apache-2.0
+
+using System.Text;
+using System.Text.RegularExpressions;
+
+namespace ANcpLua.Analyzers.DocsGenerator;
+
+/// <summary>A rule that shipped in a release and is no longer on main.</summary>
+/// <param name="Id">The diagnostic ID, e.g. <c>AL1504</c>.</param>
+/// <param name="SymbolicName">The page name the released help links use (<c>docs/rules/{Id}_{SymbolicName}.md</c>).</param>
+/// <param name="Title">The rule title as released.</param>
+/// <param name="LastRelease">The last package version that contains the rule.</param>
+/// <param name="Reason">Why the rule was removed, one or two sentences of Markdown.</param>
+internal sealed record RemovedRule(string Id, string SymbolicName, string Title, string LastRelease, string Reason);
+
+// Releases up to 3.0.0 link every rule's help to docs/rules/ on main. A rule removed from main
+// therefore keeps a generated page at that path, which says the rule is gone and links to the page
+// as released. Every row under "### Removed Rules" in AnalyzerReleases.*.md needs an entry here;
+// --check fails otherwise, so a later removal can't leave a 404 behind.
+internal static class RemovedRuleCatalog
+{
+    public static readonly RemovedRule[] Entries =
+    [
+        new("AL1504", "DuckDbTableMustBePartial", "[DuckDbTable] type must be partial", "3.0.0",
+            "It checked only the `[DuckDbTable]` attribute of qyl's storage layer, and qyl is no longer maintained."),
+        new("AL1505", "DuckDbColumnConflictingOrdinal", "Conflicting [DuckDbColumn] ordinal values", "3.0.0",
+            "It checked only the `[DuckDbColumn]` attribute of qyl's storage layer, and qyl is no longer maintained."),
+        new("AL1800", "DestructiveToolMustRequireApproval", "Destructive Loom tool must require approval", "3.0.0",
+            "It targeted Loom's `[LoomTool]` attribute, which nothing ships anymore."),
+        new("AL1801", "ToolMustDeclareSideEffect", "Loom tool should declare its side effect", "3.0.0",
+            "It targeted Loom's `[LoomTool]` attribute, which nothing ships anymore."),
+        new("AL1802", "ToolMustDeclareCapability", "Loom tool should declare required capabilities", "3.0.0",
+            "It targeted Loom's `[LoomTool]` attribute, which nothing ships anymore."),
+    ];
+
+    private static readonly Regex ReleaseRow = new(@"^(AL\d{4})\s*\|", RegexOptions.Compiled);
+
+    public static string PageFileName(RemovedRule rule) => $"{rule.Id}_{rule.SymbolicName}.md";
+
+    // Rule IDs listed under "### Removed Rules" in AnalyzerReleases.Shipped.md and .Unshipped.md.
+    public static SortedSet<string> ReadReleaseTrackingRemovals(string repoRoot)
+    {
+        var ids = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (var name in new[] { "AnalyzerReleases.Shipped.md", "AnalyzerReleases.Unshipped.md" })
+        {
+            var path = Path.Combine(repoRoot, "src", RepoLayout.PackageName, name);
+            if (!File.Exists(path)) continue;
+
+            var inRemoved = false;
+            foreach (var line in File.ReadLines(path))
+            {
+                if (line.StartsWith('#'))
+                {
+                    inRemoved = line.Trim() == "### Removed Rules";
+                    continue;
+                }
+                if (inRemoved && ReleaseRow.Match(line) is { Success: true } m)
+                    ids.Add(m.Groups[1].Value);
+            }
+        }
+        return ids;
+    }
+
+    // Returns the first inconsistency, or null.
+    public static string? Validate(
+        string repoRoot,
+        IReadOnlyList<Microsoft.CodeAnalysis.DiagnosticDescriptor> descriptors)
+    {
+        var active = new HashSet<string>(descriptors.Select(d => d.Id), StringComparer.Ordinal);
+        var catalog = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var rule in Entries)
+        {
+            if (!catalog.Add(rule.Id))
+                return $"RemovedRuleCatalog lists {rule.Id} twice.";
+            if (active.Contains(rule.Id))
+                return $"RemovedRuleCatalog lists {rule.Id}, but an analyzer still reports it.";
+        }
+
+        foreach (var id in ReadReleaseTrackingRemovals(repoRoot))
+        {
+            if (!catalog.Contains(id))
+                return $"{id} is under \"### Removed Rules\" in AnalyzerReleases.*.md but has no RemovedRuleCatalog entry, so its released help link would 404.";
+        }
+        return null;
+    }
+
+    public static string RenderPage(RemovedRule rule)
+    {
+        var sb = new StringBuilder();
+        var title = MarkdownFormatting.Escape(rule.Title);
+        var releasedPage =
+            $"https://github.com/ANcpLua/{RepoLayout.PackageName}/blob/v{rule.LastRelease}/docs/rules/{PageFileName(rule)}";
+
+        sb.AppendLine($"# {rule.Id}: {title} (removed)");
+        sb.AppendLine();
+        sb.AppendLine($"<!-- <auto-generated /> This file is generated by {RepoLayout.ProjectRelativePath}. -->");
+        sb.AppendLine();
+        sb.AppendLine($"{RepoLayout.PackageName} {rule.LastRelease} is the last release that contains {rule.Id}; `main` no longer does. {rule.Reason}");
+        sb.AppendLine();
+        sb.AppendLine($"Releases up to 3.0.0 link their help to this path on `main`, so the page stays to explain the removal. The rule as released: [{rule.Id} in v{rule.LastRelease}]({releasedPage}).");
+        sb.AppendLine();
+        sb.AppendLine("## See also");
+        sb.AppendLine();
+        sb.AppendLine($"- [Rule index](../{RepoLayout.PackageName}.md)");
+        sb.AppendLine("- [Changelog](../../CHANGELOG.md)");
+        return sb.ToString().ReplaceLineEndings("\n");
+    }
+}

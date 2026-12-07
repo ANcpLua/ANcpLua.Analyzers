@@ -18,7 +18,7 @@
         <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
         <NeutralLanguage>en</NeutralLanguage>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <Description>90 Roslyn diagnostics for modern C# in 9 domain-banded ID ranges (AL1000–AL1899) — correctness pitfalls, ASP.NET Core/Aspire patterns, Roslyn utilities, async/threading reliability, AOT/trim safety, Roslyn-author hygiene, package versioning, style, and agent-tool governance. Includes 37 automatic code fixes.</Description>
+        <Description>85 Roslyn diagnostics for modern C# in 8 domain-banded ID ranges (AL1000–AL1799) — correctness pitfalls, ASP.NET Core/Aspire patterns, Roslyn utilities, async/threading reliability, AOT/trim safety, Roslyn-author hygiene, package versioning, and style. Includes 36 automatic code fixes.</Description>
 
         <!-- Analyzers don't have debug symbols - disable snupkg generation -->
         <IncludeSymbols>false</IncludeSymbols>
@@ -29,7 +29,16 @@
              CA2249: Use Contains - ns2.0 lacks Contains(char, StringComparison), must use IndexOf
              IDE0055: Multi-TFM formatting conflicts (dotnet format creates TFM merge markers) -->
         <NoWarn>$(NoWarn);RS1025;RS1026;RS1041;RS0030;IDE0055;CA2249</NoWarn>
+
+        <!-- Git ref the descriptors' help links point at (RuleDocs.HelpLinkRef). The publish
+             workflow passes the release tag, so a released package links to the pages at its own
+             tag; every other build links to main. -->
+        <AlHelpLinkRef Condition="'$(AlHelpLinkRef)' == ''">main</AlHelpLinkRef>
     </PropertyGroup>
+
+    <ItemGroup>
+        <AssemblyMetadata Include="AlHelpLinkRef" Value="$(AlHelpLinkRef)"/>
+    </ItemGroup>
 
     <ItemGroup>
         <Using Include="Microsoft.CodeAnalysis"/>
@@ -70,42 +79,9 @@
          when they exist in the project directory (line 335-340 of its .targets file).
          Do NOT add them here — it causes duplicates in Rider's "Show All Files" view. -->
 
-    <!--
-      After-build drift guard. Every `dotnet build` of this project invokes the
-      DocsGenerator twice via Exec:
-        1. 'enforce-ids' mode  : verify every analyzer/codefix class name, XML doc
-           summary, and DiagnosticId const matches the runtime DiagnosticDescriptor.
-        2. 'check' mode        : verify docs/ANcpLua.Analyzers.md, per-rule pages,
-           editorconfig profiles, HelpLinkUri values, and the SARIF manifest still
-           match what the generator would emit.
-
-      Gating:
-        * _AlInsideConsistencyCheck: recursion-break. The nested `dotnet run`
-          rebuilds the DocsGenerator, which transitively re-evaluates this
-          analyzer csproj. Without the sentinel, AfterBuild fires inside the
-          nested build and detonates into hundreds of duplicated errors.
-        * TargetFramework == netstandard2.0: this project multi-targets
-          (net11.0;netstandard2.0). MSBuild fires AfterBuild once per TFM, in
-          parallel under -m:N. On Windows that races on the obj/DocsGenerator.dll
-          write lock (CS2012). Pin to the netstandard2.0 inner build so the
-          drift check runs exactly once per outer `dotnet build`.
-
-      Opt out with -p:SkipAnalyzerConsistencyCheck=true during inner-loop iteration.
-      CI must leave it on.
-    -->
-    <Target Name="_VerifyAnalyzerConsistency"
-            AfterTargets="Build"
-            Condition="'$(SkipAnalyzerConsistencyCheck)' != 'true' AND '$(_AlInsideConsistencyCheck)' != 'true' AND '$(TargetFramework)' == 'netstandard2.0'">
-        <PropertyGroup>
-            <_DocsGenProject>$(MSBuildThisFileDirectory)../../tools/ANcpLua.Analyzers.DocsGenerator/ANcpLua.Analyzers.DocsGenerator.csproj</_DocsGenProject>
-        </PropertyGroup>
-        <Exec Command="dotnet run --project &quot;$(_DocsGenProject)&quot; --configuration $(Configuration) -- --enforce-ids"
-              WorkingDirectory="$(MSBuildThisFileDirectory)../.."
-              EnvironmentVariables="_AlInsideConsistencyCheck=true"/>
-        <Exec Command="dotnet run --project &quot;$(_DocsGenProject)&quot; --configuration $(Configuration) -- --check"
-              WorkingDirectory="$(MSBuildThisFileDirectory)../.."
-              EnvironmentVariables="_AlInsideConsistencyCheck=true"/>
-    </Target>
+    <!-- The after-build docs drift guard (_VerifyAnalyzerConsistency) lives in
+         ANcpLua.Analyzers.CodeFixes.csproj: the docs generator reads both assemblies, so it runs
+         once the code-fix project has finished building. -->
 
     <!-- CRITICAL: Pack ALL analyzer assemblies including dependencies (netstandard2.0 only) -->
     <PropertyGroup>

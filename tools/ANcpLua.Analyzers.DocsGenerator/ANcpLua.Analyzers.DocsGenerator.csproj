@@ -1,14 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Renders docs/ANcpLua.Analyzers.md + docs/editorconfig/{Default,AllRulesAsErrors,
-    AllRulesDisabled}.editorconfig by reflecting on the analyzer assembly's
-    DiagnosticAnalyzer subclasses (SupportedDiagnostics) and CodeFixProvider
-    subclasses (FixableDiagnosticIds). Every AL rule's HelpLinkUri deep-links
-    into a "### ALxxxx" sub-section of the markdown, so the generator output IS
-    the contract the descriptors anchor into.
+    Renders docs/ANcpLua.Analyzers.md, docs/rules/*.md, the SARIF manifest and
+    docs/editorconfig/{Default,AllRulesAsErrors,AllRulesDisabled}.editorconfig by
+    reflecting on the analyzer assembly's DiagnosticAnalyzer subclasses
+    (SupportedDiagnostics) and the code-fix assembly's CodeFixProvider subclasses
+    (FixableDiagnosticIds). Every AL rule's HelpLinkUri points at its page under
+    docs/rules/, so the generator output IS the contract the descriptors link to.
 
-    Modes (invoked via the AfterBuild target in the analyzer csproj OR directly):
+    Modes (invoked via the AfterBuild target in the code-fix csproj OR directly):
       'audit'             — print catalog stats; no file I/O
       (default)           — rewrite docs + editorconfig profiles
       'check'             — CI guard; fails if either artifact is stale
@@ -38,6 +38,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\ANcpLua.Analyzers\ANcpLua.Analyzers.csproj"/>
+    <!-- The code fixes live in their own assembly; without it every rule page says "Code fix | No". -->
+    <ProjectReference Include="..\..\src\ANcpLua.Analyzers.CodeFixes\ANcpLua.Analyzers.CodeFixes.csproj"/>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" PrivateAssets="all"/>
   </ItemGroup>
 

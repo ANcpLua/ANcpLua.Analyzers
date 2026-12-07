@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Info |
 | Category | `Style` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1012CombineDeclarationWithNullCheckAnalyzer` |
 | Enabled by default | Yes |
 

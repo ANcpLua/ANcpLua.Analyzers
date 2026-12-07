@@ -18,6 +18,20 @@ internal static class DocsGenerator
         var fixableIds = DescriptorCatalog.GetFixableDiagnosticIds();
         var migrationStats = MigrationCatalogStats.Compute();
 
+        // The package ships code fixes for dozens of rules. Zero means the code-fix assembly was not
+        // scanned (or none of its providers could be created), and every page would say "Code fix: No".
+        if (fixableIds.Count == 0)
+        {
+            Console.Error.WriteLine("No code fixes found: DescriptorCatalog.GetFixableDiagnosticIds() scanned no CodeFixProvider in ANcpLua.Analyzers.CodeFixes.");
+            return 1;
+        }
+
+        if (RemovedRuleCatalog.Validate(repoRoot, descriptors) is { } removedRuleError)
+        {
+            Console.Error.WriteLine(removedRuleError);
+            return 1;
+        }
+
         return mode switch
         {
             Mode.Audit => Audit(descriptors, fixableIds, migrationStats),
@@ -96,7 +110,24 @@ internal static class DocsGenerator
             }
         }
 
-        // Fail on stale files left over in docs/rules/ that no descriptor produces.
+        // Pages of removed rules, kept at the paths released help links point to.
+        foreach (var rule in RemovedRuleCatalog.Entries)
+        {
+            var rulePath = Path.Combine(rulesDir, RemovedRuleCatalog.PageFileName(rule));
+            expectedRuleFiles.Add(Path.GetFileName(rulePath));
+            if (!File.Exists(rulePath))
+            {
+                Console.Error.WriteLine($"Missing removed-rule page: {Path.GetRelativePath(repoRoot, rulePath)}");
+                return 1;
+            }
+            if (!string.Equals(File.ReadAllText(rulePath), RemovedRuleCatalog.RenderPage(rule), StringComparison.Ordinal))
+            {
+                Console.Error.WriteLine($"Removed-rule page is stale: {Path.GetRelativePath(repoRoot, rulePath)}");
+                return 1;
+            }
+        }
+
+        // Fail on stale files left over in docs/rules/ that no descriptor or removed rule produces.
         if (Directory.Exists(rulesDir))
         {
             foreach (var file in Directory.EnumerateFiles(rulesDir, "*.md"))
@@ -152,7 +183,7 @@ internal static class DocsGenerator
         }
 
         Console.WriteLine($"Index docs are up to date: {Path.GetRelativePath(repoRoot, outputPath)}");
-        Console.WriteLine($"Per-rule pages are up to date ({descriptors.Count}).");
+        Console.WriteLine($"Per-rule pages are up to date ({descriptors.Count}, {descriptors.Count(d => fixableIds.Contains(d.Id))} with a code fix; {RemovedRuleCatalog.Entries.Length} removed-rule pages).");
         Console.WriteLine($"Migration catalog is up to date: {Path.GetRelativePath(repoRoot, migrationPath)}");
         Console.WriteLine("Editorconfig profiles are up to date.");
         Console.WriteLine($"SARIF manifest is up to date: {Path.GetRelativePath(repoRoot, sarifPath)}");
@@ -186,6 +217,12 @@ internal static class DocsGenerator
             expectedRuleFiles.Add(Path.GetFileName(rulePath));
             File.WriteAllText(rulePath, RulePageRenderer.Render(d, className, fixableIds));
         }
+        foreach (var rule in RemovedRuleCatalog.Entries)
+        {
+            var rulePath = Path.Combine(rulesDir, RemovedRuleCatalog.PageFileName(rule));
+            expectedRuleFiles.Add(Path.GetFileName(rulePath));
+            File.WriteAllText(rulePath, RemovedRuleCatalog.RenderPage(rule));
+        }
         // Clean up stale rule pages from prior renames (otherwise --check fails afterward).
         foreach (var file in Directory.EnumerateFiles(rulesDir, "*.md"))
         {
@@ -195,7 +232,7 @@ internal static class DocsGenerator
                 Console.WriteLine($"Removed stale {Path.GetRelativePath(repoRoot, file)}");
             }
         }
-        Console.WriteLine($"Wrote {descriptors.Count} per-rule pages under docs/rules/");
+        Console.WriteLine($"Wrote {descriptors.Count} per-rule pages ({descriptors.Count(d => fixableIds.Contains(d.Id))} with a code fix) and {RemovedRuleCatalog.Entries.Length} removed-rule pages under docs/rules/");
 
         // (3) Migration catalog (AL0xxx → AL1xxx rename map).
         var migrationPath = RepoLayout.MigrationCatalogPath(repoRoot);

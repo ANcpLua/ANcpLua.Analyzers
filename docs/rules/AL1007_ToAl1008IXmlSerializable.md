@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Error |
 | Category | `Usage` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1006ToAl1008IXmlSerializableAnalyzer` |
 | Enabled by default | Yes |
 

@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Info |
 | Category | `Roslyn Utilities` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1205UseToImmutableArrayOrEmptyAnalyzer` |
 | Enabled by default | Yes |
 

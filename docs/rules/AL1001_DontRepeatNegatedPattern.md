@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Warning |
 | Category | `Design` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1001DontRepeatNegatedPatternAnalyzer` |
 | Enabled by default | Yes |
 

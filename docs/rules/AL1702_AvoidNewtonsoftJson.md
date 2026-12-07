@@ -6,7 +6,7 @@
 | -- | -- |
 | Severity | Warning |
 | Category | `Usage` |
-| Code fix | No |
+| Code fix | Yes |
 | Analyzer | `Al1702AvoidNewtonsoftJsonAnalyzer` |
 | Enabled by default | Yes |
 
