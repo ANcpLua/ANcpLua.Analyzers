@@ -16,9 +16,7 @@ to it for conventions rather than duplicating them here.
 
 ## Coordinate with other reviewers
 
-- Codex (`chatgpt-codex-connector[bot]`) reviews the same PRs and its approval gates auto-merge.
-  Read its comments first and **don't repeat findings it already raised**; don't re-raise
-  anything the author has marked resolved.
+- Don't re-raise anything the author has marked resolved.
 
 ## Style
 
