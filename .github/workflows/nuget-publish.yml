@@ -136,7 +136,10 @@ jobs:
           fi
           last=$(stable --merged HEAD)
           # Everything reaches the package except these paths. docs/editorconfig is packed (buildTransitive/).
-          changed=$(git diff --name-only "${last:-$(git hash-object -t tree /dev/null)}" HEAD -- . \
+          # A change of the "ANcpLua.NET.Sdk" line in global.json alone does not count either: the SDK builds
+          # this repository, and if its bump published, SDK -> Analyzers -> SDK would release in a loop
+          # (2026-12-10). The bump rides along with the next change that reaches the package.
+          changed=$(git diff --name-only -I '"ANcpLua\.NET\.Sdk":' "${last:-$(git hash-object -t tree /dev/null)}" HEAD -- . \
             ':(exclude,glob)docs/**/*.md' ':!docs/ANcpLua.Analyzers.sarif' ':!tests' ':!tools' ':!.github' ':!renovate.json' ':!dotnet-tools.json' \
             ':!verify-published-versions.ps1' ':!CHANGELOG.md' \
             ':(exclude,glob)**/CLAUDE.md' ':(exclude,glob)**/GEMINI.md' ':(exclude,glob)**/AGENTS.md')

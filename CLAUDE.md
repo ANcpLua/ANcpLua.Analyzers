@@ -553,7 +553,10 @@ Rules before touching versions:
   anything outside `docs/**/*.md`, `docs/ANcpLua.Analyzers.sarif`, `tests/`, `tools/`,
   `.github/`, `CHANGELOG.md`,
   `dotnet-tools.json`, `verify-published-versions.ps1`, `renovate.json` and the
-  agent instruction files. The build, the tests on Linux, Windows and macOS and
+  agent instruction files. A change of the `"ANcpLua.NET.Sdk"` line in `global.json`
+  alone does not count: the SDK builds this repository, and if its bump published,
+  SDK → Analyzers → SDK would release in a loop (2026-12-10). The bump ships with the
+  next change that reaches the package. The build, the tests on Linux, Windows and macOS and
   the `checks` job gate it; the run then tags the commit it built `vX.Y.Z`. A
   push needs no tag of its own.
 - Verify package versions through the NuGet flat-container API before bumping.
