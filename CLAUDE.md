@@ -35,6 +35,8 @@ and the docs generator output over prose.
 ```bash
 dotnet build ANcpLua.Analyzers.slnx -c Release
 dotnet test --project tests/ANcpLua.Analyzers.Tests/ANcpLua.Analyzers.Tests.csproj
+dotnet tool run ref warnings ANcpLua.Analyzers.slnx --gate -c Release
+dotnet tool run ref warnings tools/ANcpLua.Analyzers.DocsGenerator/ANcpLua.Analyzers.DocsGenerator.csproj --gate -c Release
 dotnet test --project tests/ANcpLua.Analyzers.Tests/ANcpLua.Analyzers.Tests.csproj --filter-method "*AL1000*"
 dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Release -- --check
 dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Release -- --enforce-ids
@@ -42,14 +44,63 @@ dotnet pack src/ANcpLua.Analyzers/ANcpLua.Analyzers.csproj -c Release -o artifac
 ```
 
 Use `--filter-method`, not VSTest-style `--filter "FQN~..."`. Tests use xUnit
-v3 MTP. The meaningful full verifier is Release build plus the analyzer test
-project; the Release build also runs the analyzer consistency/docs drift guard
-unless `-p:SkipAnalyzerConsistencyCheck=true` is passed.
+v3 MTP. The gate before a push is the first four commands: the Release build,
+the analyzer test project and the two `ref warnings --gate` runs described
+under "Warnings" (run `dotnet tool restore` once for them). The Release build
+also runs the analyzer consistency/docs drift guard unless
+`-p:SkipAnalyzerConsistencyCheck=true` is passed.
+
+## Warnings
+
+What the compiler, the .NET analyzers and Rider report as a warning comes from
+the shared rule set that ANcpLua.NET.Sdk brings since 4.2.1 (`global.json` pins
+5.0.0 since 2026-12-10; the set's spec is `docs/specs/shared-rule-set.md` in
+`ANcpLua/ANcpLua.NET.Sdk`). `Directory.Build.targets` treats warnings as errors
+in every configuration.
+
+- `dotnet tool run ref warnings <solution or project> --gate -c Release` builds
+  and runs Rider's inspections, and fails on each warning or error of either.
+  `dotnet-tools.json` pins both tools: `ref` (RefTrace) and `jb`, which `ref`
+  runs for Rider's part. Without `--gate` it lists each finding with its engine
+  and a link to the rule; `--files <file>...` limits the list to the files you
+  changed. `.github/workflows/warnings.yml` runs both commands on a pull request
+  and on a push to `main`, and `nuget-publish.yml` calls it before it publishes.
+  On this Mac the solution took 27 to 34 s and the docs generator 9 s on
+  2026-12-10.
+- The second run is for `tools/ANcpLua.Analyzers.DocsGenerator`, which
+  `ANcpLua.Analyzers.slnx` does not list. The solution's build compiles it as a
+  reference of the test project, so the first run has its build findings; Rider
+  inspects only what the solution lists (2026-12-10: two empty `catch` clauses
+  there showed up only in a run on the project file). The project is on
+  `Microsoft.NET.Sdk` and gets the set from a `PackageReference` to
+  `ANcpLua.NET.Sdk`, whose version follows the one in `global.json`.
+- Fix a finding by a text edit where it is reported, then run again: the set
+  holds rules whose fix is such an edit, and the second run shows whether the
+  fix brought a new finding.
+- `.editorconfig` holds what this repository decides otherwise, with the reason
+  in a comment above the key. On 2026-12-10 that is the layout of the code
+  (braces on the line of their statement, one alphabetical group of usings) and
+  the severities of the `AL` rules on this repository's own code. A style option
+  written as `value:severity` lowers its rule in a build even where a
+  `dotnet_diagnostic` key says `warning` or `error` (probed on SDK 11.0.101,
+  2026-12-10, with IDE0066), so options here carry no suffix.
+- A `NoWarn` hides a line from the build and from `ref warnings` alike. One is
+  left (2026-12-10): RS1041 for the `net11.0` build of `ANcpLua.Analyzers`, with
+  its reason beside it. An entry for a line from outside this repository's code
+  is fixed at its cause instead, as `InjectTimeProviderPolyfill` does for RS0030
+  in the polyfill package's `TimeProvider.cs`.
+- jb 2026.3.1 reports `condition ? dictionary : [with(comparer)]` as compiler
+  errors although the compiler accepts it (2026-12-10: AL1603 and AL1606 held
+  that form; `Dictionary<,> d = [with(comparer)]` outside a conditional was
+  fine). `ref warnings` counts them as errors, so write
+  `new Dictionary<,>(comparer)` in that place until a newer jb parses it.
 
 ## Layout
 
 ```text
 CLAUDE.md
+.editorconfig                                     # layout and this repo's deviations from the shared rule set
+dotnet-tools.json                                 # ref (RefTrace) and jb for the warnings gate
 Directory.Build.props                             # common package/build metadata
 Directory.Packages.props                          # CPM versions; imports Version.props
 Version.props                                     # local overrides ahead of SDK truth only
@@ -432,7 +483,9 @@ Anti-duplication checks:
 The tools docs-generator project intentionally uses plain `Microsoft.NET.Sdk`
 and pins its Roslyn package inline because CPM evaluation from `tools/` does not
 pick up the repo version variables. Do not "fix" that into the normal SDK
-pattern without revalidating the tool bootstrap.
+pattern without revalidating the tool bootstrap. Its inline `ANcpLua.NET.Sdk`
+reference brings the shared rule set and nothing else of the SDK; keep its
+version equal to the one in `global.json`.
 
 ## Toolchain
 

@@ -1,0 +1,40 @@
+name: Warnings
+
+# The warnings gate. `ref warnings --gate` builds the code and runs Rider's inspections on it under the
+# shared rule set of ANcpLua.NET.Sdk, and fails on any warning or error of either engine. It runs on the
+# solution and on the docs generator, which the solution does not list. Both tools, ref (RefTrace) and
+# jb, are pinned in dotnet-tools.json. nuget-publish.yml calls this workflow before it publishes.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+  DOTNET_NOLOGO: true
+
+jobs:
+  warnings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore local tools
+        run: dotnet tool restore
+
+      - name: Warnings of the solution
+        run: dotnet tool run ref warnings ANcpLua.Analyzers.slnx --gate -c Release
+
+      - name: Warnings of the docs generator
+        run: dotnet tool run ref warnings tools/ANcpLua.Analyzers.DocsGenerator/ANcpLua.Analyzers.DocsGenerator.csproj --gate -c Release

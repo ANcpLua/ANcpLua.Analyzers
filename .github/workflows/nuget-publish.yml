@@ -16,7 +16,15 @@ permissions:
   packages: write
 
 jobs:
+  # The warnings gate (warnings.yml) runs on the tagged commit too, in a job of its own: ref builds in
+  # place without -p:Version and -p:AlHelpLinkRef, which must not reach the output that publish packs.
+  warnings:
+    uses: ./.github/workflows/warnings.yml
+    permissions:
+      contents: read
+
   publish:
+    needs: warnings
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

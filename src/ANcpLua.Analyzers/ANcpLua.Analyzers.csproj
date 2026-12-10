@@ -23,13 +23,6 @@
         <!-- Analyzers don't have debug symbols - disable snupkg generation -->
         <IncludeSymbols>false</IncludeSymbols>
 
-        <!-- Suppress analyzer rules:
-             RS1025/RS1026/RS1041: Analyzer registration patterns - intentional design
-             RS0030: Banned APIs - analyzer needs access to banned patterns to detect them
-             CA2249: Use Contains - ns2.0 lacks Contains(char, StringComparison), must use IndexOf
-             IDE0055: Multi-TFM formatting conflicts (dotnet format creates TFM merge markers) -->
-        <NoWarn>$(NoWarn);RS1025;RS1026;RS1041;RS0030;IDE0055;CA2249</NoWarn>
-
         <!-- The analyzers use no clock. The TimeProvider polyfill reads DateTimeOffset.UtcNow, which the
              SDK's banned-symbols list reports as RS0030 in the package's own file. -->
         <InjectTimeProviderPolyfill>false</InjectTimeProviderPolyfill>
@@ -38,6 +31,13 @@
              workflow passes the release tag, so a released package links to the pages at its own
              tag; every other build links to main. -->
         <AlHelpLinkRef Condition="'$(AlHelpLinkRef)' == ''">main</AlHelpLinkRef>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+        <!-- RS1041 (a compiler extension targets netstandard2.0) reports every analyzer of the net11.0
+             build. That build is for the tests and the docs tool; the package holds the netstandard2.0
+             assemblies only (_AddAnalyzersToPackage below). -->
+        <NoWarn>$(NoWarn);RS1041</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>

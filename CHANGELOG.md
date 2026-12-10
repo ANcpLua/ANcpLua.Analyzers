@@ -4,6 +4,18 @@ All notable changes to ANcpLua.Analyzers will be documented in this file.
 
 ## [Unreleased]
 
+### Repository
+
+- Builds with ANcpLua.NET.Sdk 5.0.0, which brings the shared rule set: one decision per rule for the
+  compiler, the .NET analyzers and Rider's inspections. `.editorconfig` keeps the layout of the code and
+  the severities of the `AL` rules on this repository's own code; its other keys and every `NoWarn` but
+  one (RS1041 for the `net11.0` build) are gone. The gate runs `ref warnings --gate` on the solution and
+  on the docs generator, locally and in the new `warnings.yml`, which `nuget-publish.yml` calls before it
+  publishes. `ref` (RefTrace 0.17.1) and `jb` (2026.3.1) are pinned in `dotnet-tools.json`.
+- The findings of that rule set are fixed. What the rules report is unchanged: AL1204, AL1603 to AL1605
+  and AL1606 got equivalent rewrites, the unread reason texts of AL1606's version table are comments now,
+  and the two assemblies no longer compile the unused internal `TimeProvider` polyfill.
+
 ## [3.0.1] - 2026-12-07
 
 ### Removed

@@ -32,8 +32,7 @@ jobs:
         run: dotnet restore ANcpLua.Analyzers.slnx
 
       - name: Build
-        # MSB4011: SDK double-import warning (harmless, tracked upstream)
-        run: dotnet build ANcpLua.Analyzers.slnx -c Release --no-restore --warnaserror /warnnotaserror:MSB4011
+        run: dotnet build ANcpLua.Analyzers.slnx -c Release --no-restore --warnaserror
 
       - name: Verify generated analyzer catalog is not stale
         run: dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Release -- --check

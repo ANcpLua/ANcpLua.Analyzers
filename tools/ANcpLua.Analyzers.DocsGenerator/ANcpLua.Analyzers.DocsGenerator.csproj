@@ -32,8 +32,6 @@
     <!-- CPM evaluation from the tools/ subdir doesn't pick up $(RoslynVersion);
          opt out of CPM and pin the version inline so the tool is self-contained. -->
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
-    <!-- Internal tool surface: relax the lint band tuned for shipped library code. -->
-    <NoWarn>$(NoWarn);CA1050;CA1305;CA1707;CA1822;CA1859;CA2007;CS1591;IDE0055</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -41,6 +39,9 @@
     <!-- The code fixes live in their own assembly; without it every rule page says "Code fix | No". -->
     <ProjectReference Include="..\..\src\ANcpLua.Analyzers.CodeFixes\ANcpLua.Analyzers.CodeFixes.csproj"/>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" PrivateAssets="all"/>
+    <!-- The shared rule set and nothing else of the SDK (its build/ANcpLua.NET.Sdk.props imports only
+         Config/Rules.props). The version is the one global.json pins for the SDK projects. -->
+    <PackageReference Include="ANcpLua.NET.Sdk" Version="5.0.0" PrivateAssets="all"/>
   </ItemGroup>
 
 </Project>

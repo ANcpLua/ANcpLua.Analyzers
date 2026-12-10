@@ -115,7 +115,7 @@ public sealed partial class Al1603ToAl1605DiagnosticsAlignmentAnalyzer : Diagnos
 
         var docs = docsFile is not null
             ? ParseDocs(docsFile, context.CancellationToken)
-            : [with(StringComparer.Ordinal)];
+            : new Dictionary<string, DocInfo>(StringComparer.Ordinal);
 
         var releases = ParseReleases(shippedFile, unshippedFile, context.CancellationToken);
 
