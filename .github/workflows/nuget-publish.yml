@@ -166,4 +166,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "v$VERSION" > /dev/null 2>&1 || gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes --title "v$VERSION"
-          echo "::notice::Published $VERSION from $GITHUB_SHA. To ship it to consumers, set ANcpLuaAnalyzersVersion in ANcpLua.NET.Sdk's src/Build/Common/Version.props to it."
+          echo "::notice::Published $VERSION from $GITHUB_SHA. Renovate raises ANcpLuaAnalyzersVersion in ANcpLua.NET.Sdk once nuget.org lists it."

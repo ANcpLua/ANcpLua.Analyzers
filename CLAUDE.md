@@ -555,10 +555,13 @@ Rules before touching versions:
 - Verify package versions through the NuGet flat-container API before bumping.
 
 Releasing: a push to `main` that changes the package publishes it, and the run's
-notice names the version. To bring it to consumers, set `ANcpLuaAnalyzersVersion`
-to that version in `ANcpLua.NET.Sdk/src/Build/Common/Version.props` once the
-flat-container index lists it, and push that repo's `main`; the SDK publishes on
-push, and consumers get the new analyzers with the next SDK version.
+notice names the version. Renovate carries it on: `ANcpLuaAnalyzersVersion` in
+`ANcpLua.NET.Sdk/src/Build/Common/Version.props` has a renovate comment, so once
+the flat-container index lists the version, Renovate opens the bump there and
+merges it when the SDK's CI passes; the SDK then publishes, and consumers get the
+new analyzers through their own Renovate bump of the SDK (since 2026-12-10). The
+`ANcpLuaRoslynUtilities*` pins in this repo's `Version.props` follow
+ANcpLua.Roslyn.Utilities the same way.
 `CHANGELOG.md` stops at 3.0.1; the GitHub release of each version lists its
 commits.
 
