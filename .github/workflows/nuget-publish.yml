@@ -113,7 +113,8 @@ jobs:
           stable() { git tag --list 'v*' "$@" | { grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true; } | sort -V | tail -n 1; }
           if owner=$(git rev-list -n 1 "$tag" 2>/dev/null); then
             if [ "$owner" != "$GITHUB_SHA" ]; then
-              echo "::error::$tag already belongs to $owner. Raise VERSION above the highest release and push."
+              next=$(stable | sed 's/^v//' | awk -F. '{print $1 "." $2 + 1}')
+              echo "::error::$tag already belongs to $owner. Set VERSION to $next or higher and push."
               exit 1
             fi
             # A re-run: the tag is on this commit.
@@ -129,7 +130,8 @@ jobs:
             exit 0
           fi
           if [ -n "$highest" ] && [ "$(printf '%s\n' "${highest#v}" "$VERSION" | sort -V | tail -n 1)" != "$VERSION" ]; then
-            echo "::error::$VERSION is below the highest release $highest. Raise VERSION above it and push."
+            next=$(printf '%s' "${highest#v}" | awk -F. '{print $1 "." $2 + 1}')
+            echo "::error::$VERSION is below the highest release $highest. Set VERSION to $next or higher and push."
             exit 1
           fi
           last=$(stable --merged HEAD)

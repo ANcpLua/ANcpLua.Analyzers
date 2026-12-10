@@ -16,8 +16,11 @@ explicitly asks to handle them.
 chain:
 
 ```text
-ANcpLua.Roslyn.Utilities -> ANcpLua.NET.Sdk -> ANcpLua.Analyzers -> consumers
+ANcpLua.Roslyn.Utilities -> ANcpLua.Analyzers -> ANcpLua.NET.Sdk -> consumers
 ```
+
+Versions flow this way: this package bundles ANcpLua.Roslyn.Utilities, and the SDK injects this
+package. This repository itself builds with a published SDK (`global.json`).
 
 `ANcpLua.Roslyn.Utilities` owns reusable Roslyn helpers. This repo owns concrete
 diagnostics, code fixes, docs generation, packaging, and tests. OTel semantic
@@ -499,7 +502,7 @@ version equal to the one in `global.json`.
 
 ## Toolchain
 
-.NET SDK 11.0.100 (`global.json`), `net11.0` plus `netstandard2.0` for the shipped
+.NET SDK 11.0.101 (`global.json`), `net11.0` plus `netstandard2.0` for the shipped
 assemblies, Roslyn `Microsoft.CodeAnalysis` 5.12.0. Compiling against 5.12.0 sets
 the consumer floor: a compiler older than 5.12 (every .NET 10 SDK) reports CS9057
 and runs none of the rules. The C# 15 APIs `ITypeSymbol.IsUnion`, `IsClosed`,
@@ -547,7 +550,8 @@ Rules before touching versions:
 - A local override equal to or below SDK truth is stale; prune it when the SDK
   publishes matching values.
 - A push to `main` publishes when the diff since the last release touches
-  anything outside `docs/`, `tests/`, `tools/`, `.github/`, `CHANGELOG.md`,
+  anything outside `docs/**/*.md`, `docs/ANcpLua.Analyzers.sarif`, `tests/`, `tools/`,
+  `.github/`, `CHANGELOG.md`,
   `dotnet-tools.json`, `verify-published-versions.ps1`, `renovate.json` and the
   agent instruction files. The build, the tests on Linux, Windows and macOS and
   the `checks` job gate it; the run then tags the commit it built `vX.Y.Z`. A
@@ -563,7 +567,11 @@ new analyzers through their own Renovate bump of the SDK (since 2026-12-10). The
 `ANcpLuaRoslynUtilities*` pins in this repo's `Version.props` follow
 ANcpLua.Roslyn.Utilities the same way.
 `CHANGELOG.md` stops at 3.0.1; the GitHub release of each version lists its
-commits.
+commits. To see what a push shipped, read the run's notice ("Published X.Y.Z from …" or "Nothing to
+publish"; `gh run list --commit <sha> --workflow nuget-publish.yml`), or `git tag --contains <sha>`
+for the first release that carries the commit. nuget.org's flat-container index lists a new version
+some minutes after the push (ANcpLua.NET.Sdk 5.1.1 was not listed ten minutes after, 2026-12-10). A
+cancelled run on `main` is one that a newer push replaced, not a failure.
 
 Useful variable names:
 
@@ -593,8 +601,9 @@ ANcpLua.Analyzers
 ```
 
 Changing package variables has transitive effects because the SDK injects
-analyzer packages through `GlobalPackageReference`. Publish lower layers before
-moving SDK truth upward.
+analyzer packages through `GlobalPackageReference`. Renovate moves the pins up
+the chain once nuget.org lists a version (renovate comments in `Version.props`;
+see "Releasing").
 
 Branch protection, release flow, dependency graph, and shared framework
 conventions live in `ANcpLua/renovate-config`. This file only records repo-local
