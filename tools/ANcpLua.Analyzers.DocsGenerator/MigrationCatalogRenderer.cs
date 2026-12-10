@@ -1,6 +1,7 @@
 // Copyright (c) Alexander Nachtmann
 // SPDX-License-Identifier: Apache-2.0
 
+using System.Globalization;
 using System.Text;
 
 namespace ANcpLua.Analyzers.DocsGenerator;
@@ -42,7 +43,7 @@ internal static class MigrationCatalogRenderer
     {
         sb.AppendLine("## Summary");
         sb.AppendLine();
-        sb.AppendLine($"`{stats.RenameCount}` rename{(stats.RenameCount == 1 ? "" : "s")} across `{stats.BandCount}` 100-wide domain band{(stats.BandCount == 1 ? "" : "s")}. The `AL0xxx` range is reserved for sibling packages (`ANcpLua.AotReflection`, `ANcpLua.ExtensibleEnumMirror`, `ANcpLua.DiscriminatedUnion`) and is not reissued by this analyzer.");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"`{stats.RenameCount}` rename{(stats.RenameCount == 1 ? "" : "s")} across `{stats.BandCount}` 100-wide domain band{(stats.BandCount == 1 ? "" : "s")}. The `AL0xxx` range is reserved for sibling packages (`ANcpLua.AotReflection`, `ANcpLua.ExtensibleEnumMirror`, `ANcpLua.DiscriminatedUnion`) and is not reissued by this analyzer.");
     }
 
     private static void WriteCompletionAudit(StringBuilder sb, MigrationCatalogStats _)
@@ -66,7 +67,7 @@ internal static class MigrationCatalogRenderer
         sb.AppendLine("| Band | Count |");
         sb.AppendLine("| -- | --: |");
         foreach (var g in stats.Bands)
-            sb.AppendLine($"| {g.Band} | {g.Count} |");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"| {g.Band} | {g.Count} |");
     }
 
     private static void WriteRenameTable(StringBuilder sb, MigrationCatalogStats _)
@@ -78,7 +79,7 @@ internal static class MigrationCatalogRenderer
         sb.AppendLine("| Old ID | New ID | Title |");
         sb.AppendLine("| -- | -- | -- |");
         foreach (var e in AlIdMigrationCatalog.Entries.OrderBy(x => x.NewId, StringComparer.Ordinal))
-            sb.AppendLine($"| `{e.OldId}` | `{e.NewId}` | {MarkdownFormatting.Escape(e.Title)} |");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"| `{e.OldId}` | `{e.NewId}` | {MarkdownFormatting.Escape(e.Title)} |");
     }
 
     private static void WriteGeneratedFile(StringBuilder sb)
@@ -120,10 +121,10 @@ internal sealed record MigrationCatalogStats(
     {
         var sb = new StringBuilder();
         sb.AppendLine($"AL ID migration catalog audit");
-        sb.AppendLine($"  Total renames: {RenameCount}");
-        sb.AppendLine($"  Domain bands:  {BandCount}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"  Total renames: {RenameCount}");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"  Domain bands:  {BandCount}");
         foreach (var (band, count) in Bands)
-            sb.AppendLine($"    {band,-40}  {count}");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"    {band,-40}  {count}");
         return sb.ToString();
     }
 }

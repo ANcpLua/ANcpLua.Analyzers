@@ -39,56 +39,57 @@ public sealed partial class Al1606OutdatedMafPackageVersionAnalyzer : Diagnostic
 
     /// <summary>
     ///     Package version requirements for MAF ecosystem packages.
-    ///     Key: package name (case-insensitive). Value: minimum required version and reason.
+    ///     Key: package name (case-insensitive). Value: minimum required version; the comment
+    ///     beside an entry names its source.
     /// </summary>
     private static readonly Dictionary<string, VersionRequirement> s_packageRequirements = new(StringComparer.OrdinalIgnoreCase) {
         // MAF Core — GA 1.0.0 (was rc5)
-        ["Microsoft.Agents.AI"] = new("1.0.0", "GA — https://nuget.org/packages/Microsoft.Agents.AI"),
-        ["Microsoft.Agents.AI.Abstractions"] = new("1.0.0", "GA — https://nuget.org/packages/Microsoft.Agents.AI.Abstractions"),
-        ["Microsoft.Agents.AI.OpenAI"] = new("1.0.0", "GA — https://nuget.org/packages/Microsoft.Agents.AI.OpenAI"),
-        ["Microsoft.Agents.AI.Workflows"] = new("1.0.0", "GA — https://nuget.org/packages/Microsoft.Agents.AI.Workflows"),
-        ["Microsoft.Agents.AI.Workflows.Generators"] = new("1.0.0", "GA — https://nuget.org/packages/Microsoft.Agents.AI.Workflows.Generators"),
-        ["Microsoft.Agents.AI.Foundry"] = new("1.0.0", "GA — https://nuget.org/packages/Microsoft.Agents.AI.Foundry"),
+        ["Microsoft.Agents.AI"] = new("1.0.0"), // GA — https://nuget.org/packages/Microsoft.Agents.AI
+        ["Microsoft.Agents.AI.Abstractions"] = new("1.0.0"), // GA — https://nuget.org/packages/Microsoft.Agents.AI.Abstractions
+        ["Microsoft.Agents.AI.OpenAI"] = new("1.0.0"), // GA — https://nuget.org/packages/Microsoft.Agents.AI.OpenAI
+        ["Microsoft.Agents.AI.Workflows"] = new("1.0.0"), // GA — https://nuget.org/packages/Microsoft.Agents.AI.Workflows
+        ["Microsoft.Agents.AI.Workflows.Generators"] = new("1.0.0"), // GA — https://nuget.org/packages/Microsoft.Agents.AI.Workflows.Generators
+        ["Microsoft.Agents.AI.Foundry"] = new("1.0.0"), // GA — https://nuget.org/packages/Microsoft.Agents.AI.Foundry
 
         // MAF RC6 (was rc5)
-        ["Microsoft.Agents.AI.Anthropic"] = new("1.0.0-rc6", "rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Anthropic"),
-        ["Microsoft.Agents.AI.Declarative"] = new("1.0.0-rc6", "rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Declarative"),
-        ["Microsoft.Agents.AI.Purview"] = new("1.0.0-rc6", "rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Purview"),
-        ["Microsoft.Agents.AI.Workflows.Declarative"] = new("1.0.0-rc6", "rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Workflows.Declarative"),
-        ["Microsoft.Agents.AI.Workflows.Declarative.Foundry"] = new("1.0.0-rc6", "rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Workflows.Declarative.Foundry"),
+        ["Microsoft.Agents.AI.Anthropic"] = new("1.0.0-rc6"), // rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Anthropic
+        ["Microsoft.Agents.AI.Declarative"] = new("1.0.0-rc6"), // rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Declarative
+        ["Microsoft.Agents.AI.Purview"] = new("1.0.0-rc6"), // rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Purview
+        ["Microsoft.Agents.AI.Workflows.Declarative"] = new("1.0.0-rc6"), // rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Workflows.Declarative
+        ["Microsoft.Agents.AI.Workflows.Declarative.Foundry"] = new("1.0.0-rc6"), // rc6 — https://nuget.org/packages/Microsoft.Agents.AI.Workflows.Declarative.Foundry
 
         // MAF Preview (was 260330.1)
-        ["Microsoft.Agents.AI.A2A"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.A2A"),
-        ["Microsoft.Agents.AI.AGUI"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.AGUI"),
-        ["Microsoft.Agents.AI.AzureAI.Persistent"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.AzureAI.Persistent"),
-        ["Microsoft.Agents.AI.CopilotStudio"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.CopilotStudio"),
-        ["Microsoft.Agents.AI.DevUI"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.DevUI"),
-        ["Microsoft.Agents.AI.DurableTask"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.DurableTask"),
-        ["Microsoft.Agents.AI.Hosting"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.Hosting"),
-        ["Microsoft.Agents.AI.Hosting.A2A"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.Hosting.A2A"),
-        ["Microsoft.Agents.AI.Hosting.A2A.AspNetCore"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.Hosting.A2A.AspNetCore"),
-        ["Microsoft.Agents.AI.Hosting.AGUI.AspNetCore"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.Hosting.AGUI.AspNetCore"),
-        ["Microsoft.Agents.AI.Hosting.AzureFunctions"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.Hosting.AzureFunctions"),
-        ["Microsoft.Agents.AI.GitHub.Copilot"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.GitHub.Copilot"),
-        ["Microsoft.Agents.AI.CosmosNoSql"] = new("1.0.0-preview.260402.1", "https://nuget.org/packages/Microsoft.Agents.AI.CosmosNoSql"),
+        ["Microsoft.Agents.AI.A2A"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.A2A
+        ["Microsoft.Agents.AI.AGUI"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.AGUI
+        ["Microsoft.Agents.AI.AzureAI.Persistent"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.AzureAI.Persistent
+        ["Microsoft.Agents.AI.CopilotStudio"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.CopilotStudio
+        ["Microsoft.Agents.AI.DevUI"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.DevUI
+        ["Microsoft.Agents.AI.DurableTask"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.DurableTask
+        ["Microsoft.Agents.AI.Hosting"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.Hosting
+        ["Microsoft.Agents.AI.Hosting.A2A"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.Hosting.A2A
+        ["Microsoft.Agents.AI.Hosting.A2A.AspNetCore"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.Hosting.A2A.AspNetCore
+        ["Microsoft.Agents.AI.Hosting.AGUI.AspNetCore"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.Hosting.AGUI.AspNetCore
+        ["Microsoft.Agents.AI.Hosting.AzureFunctions"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.Hosting.AzureFunctions
+        ["Microsoft.Agents.AI.GitHub.Copilot"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.GitHub.Copilot
+        ["Microsoft.Agents.AI.CosmosNoSql"] = new("1.0.0-preview.260402.1"), // https://nuget.org/packages/Microsoft.Agents.AI.CosmosNoSql
 
         // AgentFrameworkToolkit — GA 1.0.0 (was rc5)
-        ["AgentFrameworkToolkit.Anthropic"] = new("1.0.0", "GA"),
-        ["AgentFrameworkToolkit.AzureOpenAI"] = new("1.0.0", "GA"),
-        ["AgentFrameworkToolkit.Google"] = new("1.0.0", "GA"),
-        ["AgentFrameworkToolkit.Tools"] = new("1.0.0", "GA"),
-        ["AgentFrameworkToolkit.Tools.ModelContextProtocol"] = new("1.0.0", "GA"),
-        ["AgentSkillsDotNet"] = new("1.0.0", "GA"),
+        ["AgentFrameworkToolkit.Anthropic"] = new("1.0.0"), // GA
+        ["AgentFrameworkToolkit.AzureOpenAI"] = new("1.0.0"), // GA
+        ["AgentFrameworkToolkit.Google"] = new("1.0.0"), // GA
+        ["AgentFrameworkToolkit.Tools"] = new("1.0.0"), // GA
+        ["AgentFrameworkToolkit.Tools.ModelContextProtocol"] = new("1.0.0"), // GA
+        ["AgentSkillsDotNet"] = new("1.0.0"), // GA
 
         // Microsoft.Extensions.AI — 10.0.0+ (for AIFunctionFactoryOptions)
-        ["Microsoft.Extensions.AI"] = new("10.0.0", "AIFunctionFactoryOptions requires 10.0.0+"),
-        ["Microsoft.Extensions.AI.Abstractions"] = new("10.0.0", "AIFunctionFactoryOptions requires 10.0.0+"),
-        ["Microsoft.Extensions.AI.OpenAI"] = new("10.0.0", "MEAI OpenAI requires 10.0.0+"),
+        ["Microsoft.Extensions.AI"] = new("10.0.0"), // AIFunctionFactoryOptions requires 10.0.0+
+        ["Microsoft.Extensions.AI.Abstractions"] = new("10.0.0"), // AIFunctionFactoryOptions requires 10.0.0+
+        ["Microsoft.Extensions.AI.OpenAI"] = new("10.0.0"), // MEAI OpenAI requires 10.0.0+
 
         // ModelContextProtocol — 1.2.0 (was 1.1.0)
-        ["ModelContextProtocol.Core"] = new("1.2.0", "https://nuget.org/packages/ModelContextProtocol.Core"),
-        ["ModelContextProtocol"] = new("1.2.0", "https://nuget.org/packages/ModelContextProtocol"),
-        ["ModelContextProtocol.AspNetCore"] = new("1.2.0", "https://nuget.org/packages/ModelContextProtocol.AspNetCore"),
+        ["ModelContextProtocol.Core"] = new("1.2.0"), // https://nuget.org/packages/ModelContextProtocol.Core
+        ["ModelContextProtocol"] = new("1.2.0"), // https://nuget.org/packages/ModelContextProtocol
+        ["ModelContextProtocol.AspNetCore"] = new("1.2.0"), // https://nuget.org/packages/ModelContextProtocol.AspNetCore
     };
 
     /// <inheritdoc />
@@ -400,7 +401,7 @@ public sealed partial class Al1606OutdatedMafPackageVersionAnalyzer : Diagnostic
         ImmutableArray<string> PrereleaseSegments);
 
     /// <summary>Minimum version requirement for a tracked package.</summary>
-    private sealed partial record VersionRequirement(string MinimumVersion, string Reason);
+    private sealed partial record VersionRequirement(string MinimumVersion);
 
 #if NET7_0_OR_GREATER
     [GeneratedRegex(@"^\$\(([^)]+)\)$", RegexOptions.Compiled)]

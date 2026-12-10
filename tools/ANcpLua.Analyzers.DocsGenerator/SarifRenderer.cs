@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using Microsoft.CodeAnalysis;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -28,8 +29,8 @@ internal static class SarifRenderer
             {
                 ["id"] = d.Id,
                 ["name"] = ruleName,
-                ["shortDescription"] = new JsonObject { ["text"] = d.Title.ToString() },
-                ["fullDescription"] = new JsonObject { ["text"] = d.Description.ToString() },
+                ["shortDescription"] = new JsonObject { ["text"] = d.Title.ToString(CultureInfo.InvariantCulture) },
+                ["fullDescription"] = new JsonObject { ["text"] = d.Description.ToString(CultureInfo.InvariantCulture) },
                 ["helpUri"] = d.HelpLinkUri,
             };
 

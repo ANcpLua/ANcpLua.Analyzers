@@ -7,6 +7,10 @@
 
         <!-- Suppress SDK stricter rules for test project -->
         <NoWarn>$(NoWarn);RS0030;IDE0028;IDE0055;IDE1006;CA1707;CA1859</NoWarn>
+
+        <!-- The SDK takes a project with "analyzer" in its name for a compiler extension and switches the
+             rules for those on. This project holds tests, and tests read the repository's files (RS1035). -->
+        <EnforceExtendedAnalyzerRules>false</EnforceExtendedAnalyzerRules>
     </PropertyGroup>
 
     <ItemGroup>

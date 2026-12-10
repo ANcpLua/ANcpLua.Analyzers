@@ -75,26 +75,20 @@ public sealed partial class Al1204UseOrEmptyAnalyzer : AlAnalyzer {
             return false;
         }
 
-        operation = operation.UnwrapAllConversions();
-
-        switch (operation) {
-            case ICollectionExpressionOperation { Elements.Length: 0 }:
-                return true;
-            case IInvocationOperation { TargetMethod: { Name: "Empty", IsStatic: true, Parameters.Length: 0, ContainingType: { } containingType } }
+        return operation.UnwrapAllConversions() switch {
+            ICollectionExpressionOperation { Elements.Length: 0 } => true,
+            IInvocationOperation { TargetMethod: { Name: "Empty", IsStatic: true, Parameters.Length: 0, ContainingType: { } containingType } }
                 when (containingType.ContainingNamespace?.ToDisplayString() is { } ns
                       && (containingType.Name == "Array" && ns == "System" ||
-                          containingType.Name == "Enumerable" && ns == "System.Linq")):
-                return true;
-            case IArrayCreationOperation {
+                          containingType.Name == "Enumerable" && ns == "System.Linq")) => true,
+            IArrayCreationOperation {
                 DimensionSizes: [{ ConstantValue: { HasValue: true, Value: 0 } }]
-            }:
-            case IArrayCreationOperation {
+            } => true,
+            IArrayCreationOperation {
                 Initializer.ElementValues.Length: 0
-            }:
-                return true;
-            default:
-                return false;
-        }
+            } => true,
+            _ => false
+        };
     }
 
     private static bool IsEnumerableType(ITypeSymbol type) =>

@@ -2,6 +2,7 @@
 using ANcpLua.Roslyn.Utilities.Testing.MSBuild;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
@@ -27,7 +28,7 @@ public sealed partial class AnalyzerConventionTests {
             foreach (var descriptor in analyzer.SupportedDiagnostics) {
                 descriptor.Id.Should().StartWith("AL");
                 descriptor.HelpLinkUri.Should().NotBeNullOrEmpty($"{descriptor.Id} missing HelpLinkUri");
-                descriptor.Title.ToString().Should().NotBeNullOrWhiteSpace($"{descriptor.Id} has empty Title");
+                descriptor.Title.ToString(CultureInfo.InvariantCulture).Should().NotBeNullOrWhiteSpace($"{descriptor.Id} has empty Title");
             }
         }
     }
@@ -98,7 +99,6 @@ public sealed partial class AnalyzerConventionTests {
     ///   empty values in every consumer while tests that inject the keys through editorconfig passed.
     /// </summary>
     [Fact]
-#pragma warning disable RS1035 // test code reading the repository, not analyzer code running in the compiler
     public void EveryBuildPropertyReadByAnAnalyzer_IsCompilerVisibleInBuildTransitiveProps() {
         string root = RepositoryRoot.Locate("ANcpLua.Analyzers.slnx");
         var analyzerSource = Path.Combine(root, "src", "ANcpLua.Analyzers");
@@ -118,7 +118,6 @@ public sealed partial class AnalyzerConventionTests {
         Directory.Exists(Path.Combine(analyzerSource, "build")).Should().BeFalse(
             "NuGet ignores build/ when buildTransitive/ exists; keep consumer props in buildTransitive/ only");
     }
-#pragma warning restore RS1035
 
     [GeneratedRegex("\"build_property\\.([A-Za-z]+)\"")]
     private static partial Regex BuildPropertyKey();

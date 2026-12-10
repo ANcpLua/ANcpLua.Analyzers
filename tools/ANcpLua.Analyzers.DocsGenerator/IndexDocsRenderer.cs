@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using Microsoft.CodeAnalysis;
+using System.Globalization;
 using System.Text;
 
 namespace ANcpLua.Analyzers.DocsGenerator;
@@ -62,7 +63,7 @@ internal static class IndexDocsRenderer
             var link = idToClass.TryGetValue(d.Id, out var className)
                 ? $"[{d.Id}](rules/{d.Id}_{SymbolicNaming.ToSymbolicName(className)}.md)"
                 : d.Id;
-            sb.AppendLine($"| {link} | {d.DefaultSeverity} | {MarkdownFormatting.Escape(d.Title.ToString())} | {fix} |");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"| {link} | {d.DefaultSeverity} | {MarkdownFormatting.Escape(d.Title.ToString(CultureInfo.InvariantCulture))} | {fix} |");
         }
     }
 
@@ -75,7 +76,7 @@ internal static class IndexDocsRenderer
         sb.AppendLine("| ID | Title | Last release |");
         sb.AppendLine("| -- | -- | -- |");
         foreach (var rule in RemovedRuleCatalog.Entries.OrderBy(r => r.Id, StringComparer.Ordinal))
-            sb.AppendLine($"| [{rule.Id}](rules/{RemovedRuleCatalog.PageFileName(rule)}) | {MarkdownFormatting.Escape(rule.Title)} | {rule.LastRelease} |");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"| [{rule.Id}](rules/{RemovedRuleCatalog.PageFileName(rule)}) | {MarkdownFormatting.Escape(rule.Title)} | {rule.LastRelease} |");
     }
 
     private static void WriteRelatedDocs(StringBuilder sb)

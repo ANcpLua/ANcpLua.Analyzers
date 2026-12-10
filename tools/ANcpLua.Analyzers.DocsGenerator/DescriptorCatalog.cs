@@ -111,7 +111,7 @@ internal static class DescriptorCatalog
                             sorted.Select(d => d.Id), StringComparer.Ordinal);
                     }
                 }
-                catch { }
+                catch (MissingMethodException) { /* a type without a parameterless constructor is skipped */ }
             }
             else if (typeof(CodeFixProvider).IsAssignableFrom(type))
             {
@@ -121,7 +121,7 @@ internal static class DescriptorCatalog
                         codeFixes[type.Name] = p.FixableDiagnosticIds
                             .OrderBy(s => s, StringComparer.Ordinal).First();
                 }
-                catch { }
+                catch (MissingMethodException) { /* a type without a parameterless constructor is skipped */ }
             }
         }
         return (analyzers, codeFixes, allAnalyzer);

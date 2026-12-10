@@ -30,6 +30,10 @@
              IDE0055: Multi-TFM formatting conflicts (dotnet format creates TFM merge markers) -->
         <NoWarn>$(NoWarn);RS1025;RS1026;RS1041;RS0030;IDE0055;CA2249</NoWarn>
 
+        <!-- The analyzers use no clock. The TimeProvider polyfill reads DateTimeOffset.UtcNow, which the
+             SDK's banned-symbols list reports as RS0030 in the package's own file. -->
+        <InjectTimeProviderPolyfill>false</InjectTimeProviderPolyfill>
+
         <!-- Git ref the descriptors' help links point at (RuleDocs.HelpLinkRef). The publish
              workflow passes the release tag, so a released package links to the pages at its own
              tag; every other build links to main. -->
