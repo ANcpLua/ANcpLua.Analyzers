@@ -36,7 +36,7 @@ and the docs generator output over prose.
 dotnet build ANcpLua.Analyzers.slnx -c Release
 dotnet test --project tests/ANcpLua.Analyzers.Tests/ANcpLua.Analyzers.Tests.csproj
 dotnet tool run ref warnings ANcpLua.Analyzers.slnx --gate -c Release
-dotnet tool run ref warnings tools/ANcpLua.Analyzers.DocsGenerator/ANcpLua.Analyzers.DocsGenerator.csproj --gate -c Release
+dotnet tool run ref warnings tools/ANcpLua.Analyzers.DocsGenerator/ANcpLua.Analyzers.DocsGenerator.csproj --gate -c Debug
 dotnet test --project tests/ANcpLua.Analyzers.Tests/ANcpLua.Analyzers.Tests.csproj --filter-method "*AL1000*"
 dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Release -- --check
 dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Release -- --enforce-ids
@@ -58,8 +58,9 @@ the shared rule set that ANcpLua.NET.Sdk brings since 4.2.1 (`global.json` pins
 `ANcpLua/ANcpLua.NET.Sdk`). `Directory.Build.targets` treats warnings as errors
 in every configuration.
 
-- `dotnet tool run ref warnings <solution or project> --gate -c Release` builds
-  and runs Rider's inspections, and fails on each warning or error of either.
+- `dotnet tool run ref warnings <solution or project> --gate -c <configuration>`
+  builds and runs Rider's inspections, and fails on each warning or error of
+  either. The solution runs in Release, the docs generator in Debug.
   `dotnet-tools.json` pins both tools: `ref` (RefTrace) and `jb`, which `ref`
   runs for Rider's part. Without `--gate` it lists each finding with its engine
   and a link to the rule; `--files <file>...` limits the list to the files you
@@ -74,6 +75,15 @@ in every configuration.
   there showed up only in a run on the project file). The project is on
   `Microsoft.NET.Sdk` and gets the set from a `PackageReference` to
   `ANcpLua.NET.Sdk`, whose version follows the one in `global.json`.
+- The docs generator's run uses `-c Debug`. Given the project file and
+  `-c Release`, jb 2026.3.1 read the two referenced projects from their Debug
+  outputs: with only Release outputs on disk it reported 7 unresolved names
+  such as `AlAnalyzer`, and with Debug outputs present it passed (CI run
+  48488538237 and a run on this Mac from empty `bin` and `obj`, 2026-12-10).
+  With `-c Debug` the command builds what jb reads. Both configurations run
+  the same analyzers, so the findings are the same. Before changing it back,
+  run the command from empty `artifacts/bin` and `artifacts/obj` without any
+  other build first.
 - Fix a finding by a text edit where it is reported, then run again: the set
   holds rules whose fix is such an edit, and the second run shows whether the
   fix brought a new finding.
