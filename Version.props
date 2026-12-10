@@ -25,7 +25,7 @@
 
   <!-- [SDK-UNDEFINED] The SDK defines no ANcpLuaRoslynUtilities* property at all.
        Consumed by Directory.Packages.props. The renovate comments make each property
-       an updatable dependency (custom manager in ANcpLua/github-settings-automation). -->
+       an updatable dependency (custom manager in ANcpLua/renovate-config). -->
   <PropertyGroup Label="Roslyn.Utilities">
     <!-- renovate: datasource=nuget depName=ANcpLua.Roslyn.Utilities -->
     <ANcpLuaRoslynUtilitiesVersion>5.0.1</ANcpLuaRoslynUtilitiesVersion>
