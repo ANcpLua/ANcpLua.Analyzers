@@ -5,13 +5,12 @@
         <BaseOutputPath>$(ArtifactsPath)bin/$(MSBuildProjectName)/</BaseOutputPath>
         <BaseIntermediateOutputPath>$(ArtifactsPath)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
 
-        <!-- Version: CI stamps via -p:Version=$VERSION at pack time from the v* tag (a global
-             property, beats anything set here). Locally we compose a placeholder so packs
-             still produce a valid .nupkg; matches the Roslyn.Utilities / Agents convention.
-             The self-referenced last-PUBLISHED $(ANcpLuaAnalyzersVersion) comes from
-             ANcpLua.NET.Sdk's Version.props and is what the SDK-injected analyzer resolves
-             against at restore time; keep it separate from this dev pin. -->
-        <VersionPrefix Condition="'$(VersionPrefix)' == ''">3.0.0</VersionPrefix>
+        <!-- Version: CI passes -p:Version, VERSION plus the commits since VERSION changed
+             (nuget-publish.yml; a global property, beats anything set here). A local build is
+             VERSION.0-local, as in ANcpLua.Roslyn.Utilities. The self-referenced last-PUBLISHED
+             $(ANcpLuaAnalyzersVersion) comes from ANcpLua.NET.Sdk's Version.props and is what the
+             SDK-injected analyzer resolves against at restore time; keep it separate from this. -->
+        <VersionPrefix Condition="'$(VersionPrefix)' == ''">$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION').Trim()).0</VersionPrefix>
         <VersionSuffix Condition="'$(VersionSuffix)' == ''">local</VersionSuffix>
         <Version Condition="'$(VersionSuffix)' != ''">$(VersionPrefix)-$(VersionSuffix)</Version>
         <Version Condition="'$(VersionSuffix)' == ''">$(VersionPrefix)</Version>

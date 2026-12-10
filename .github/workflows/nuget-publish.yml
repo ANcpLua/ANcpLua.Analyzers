@@ -1,89 +1,169 @@
-name: Publish to NuGet
+name: publish
+
+# A push to main is built and tested on Linux, Windows and macOS, checked for warnings and stale docs, and
+# published when the diff since the last release reaches the package. VERSION holds MAJOR.MINOR; the patch
+# is the number of commits since VERSION last changed, so each commit has one version and a re-run
+# publishes that same version. A pull request runs everything except publish. The file keeps its name:
+# nuget.org's trusted publishing policy names it.
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches: [main]
+  pull_request:
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Version to publish (without v prefix)'
-        required: true
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
-  id-token: write
-  packages: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
 
 jobs:
-  # The warnings gate (warnings.yml) runs on the tagged commit too, in a job of its own: ref builds in
-  # place without -p:Version and -p:AlHelpLinkRef, which must not reach the output that publish packs.
-  warnings:
-    uses: ./.github/workflows/warnings.yml
-    permissions:
-      contents: read
-
-  publish:
-    needs: warnings
+  version:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+      - id: version
+        run: echo "version=$(cat VERSION).$(git rev-list --count "$(git log -1 --format=%H -- VERSION)..HEAD")" >> "$GITHUB_OUTPUT"
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           global-json-file: global.json
-          cache: true
-          cache-dependency-path: '**/Directory.Packages.props'
+      # Restore without -p:Version: ANcpLua.NET.Sdk injects the published ANcpLua.Analyzers, and a
+      # version nuget.org does not have yet breaks that restore. The build applies it with --no-restore.
+      - run: dotnet restore ANcpLua.Analyzers.slnx
+      # AlHelpLinkRef: on main the rules' help links point at the tag this run creates when it publishes,
+      # so a release keeps working links after main moves on (RuleDocs.HelpLinkRef).
+      - run: dotnet build ANcpLua.Analyzers.slnx -c Release --no-restore --warnaserror -p:Version=${{ needs.version.outputs.version }} -p:AlHelpLinkRef=${{ github.ref == 'refs/heads/main' && format('v{0}', needs.version.outputs.version) || 'main' }}
+      - run: dotnet test --solution ANcpLua.Analyzers.slnx -c Release --no-build --report-xunit-trx --report-github --results-directory test_results
+      - if: matrix.os == 'ubuntu-latest'
+        run: dotnet pack src/ANcpLua.Analyzers/ANcpLua.Analyzers.csproj -c Release -o artifacts --no-build -p:Version=${{ needs.version.outputs.version }} -p:PackageId=ANcpLua.Analyzers
+      - if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: packages
+          path: artifacts/*.nupkg
+          if-no-files-found: error
+          retention-days: 1
+      - if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: test-results-${{ matrix.os }}
+          path: test_results
+          retention-days: 7
 
-      - name: Determine version
-        id: version
+  # Checks that build in place, on a runner of their own, so their builds cannot reach the output the
+  # build job packs. `ref warnings --gate` builds and runs the pinned jb under the shared rule set of
+  # ANcpLua.NET.Sdk and fails on a warning or an error of either engine (CLAUDE.md, "Warnings"). The docs
+  # generator is not in the solution, so it gets a run of its own, in Debug: given a project file and
+  # -c Release, jb 2026.3.1 read the two referenced projects from their Debug outputs, and where only
+  # Release outputs existed it reported 7 unresolved names (run 48488538237, 2026-12-10).
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - name: Pinned package versions
+        run: pwsh ./verify-published-versions.ps1
+      - run: dotnet tool restore
+      - name: Warnings of the solution
+        run: dotnet tool run ref warnings ANcpLua.Analyzers.slnx --gate -c Release
+      - name: Warnings of the docs generator
+        run: dotnet tool run ref warnings tools/ANcpLua.Analyzers.DocsGenerator/ANcpLua.Analyzers.DocsGenerator.csproj --gate -c Debug
+      - name: Generated docs match the analyzers
+        run: dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Release -- --check
+
+  publish:
+    needs: [version, build, checks]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - name: Anything to publish
+        id: decide
         run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
-          else
-            echo "version=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+          tag="v$VERSION"
+          if owner=$(git rev-list -n 1 "$tag" 2>/dev/null); then
+            if [ "$owner" != "$GITHUB_SHA" ]; then
+              echo "::error::$tag already belongs to $owner. Raise VERSION above the highest release and push."
+              exit 1
+            fi
+            echo "::notice::$tag is this commit: publishing again, nuget.org keeps what it already has."
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-
-      - name: Restore
-        # Restore WITHOUT the Version override: ANcpLua.NET.Sdk self-injects the PUBLISHED analyzer
-        # version, so overriding Version to the not-yet-published release version breaks restore (that
-        # package isn't on NuGet yet). Build below applies -p:Version with --no-restore.
-        run: dotnet restore ANcpLua.Analyzers.slnx
-
-      - name: Build
-        # Build WITH Version - sets assembly version but skips restore.
-        # AlHelpLinkRef: the rules' help links point at the ref this package is built from (the
-        # vX.Y.Z tag on a tag push), so a release keeps working links after main moves on.
-        env:
-          HELP_LINK_REF: ${{ github.ref_name }}
-        run: dotnet build ANcpLua.Analyzers.slnx -c Release --no-restore -p:Version=${{ steps.version.outputs.version }} -p:AlHelpLinkRef="$HELP_LINK_REF"
-
-      - name: Test
-        # Publishing is gated by the analyzer tests: a tag on a commit whose tests fail never reaches NuGet.
-        run: dotnet test --project tests/ANcpLua.Analyzers.Tests/ANcpLua.Analyzers.Tests.csproj -c Release --no-build
-
-      - name: Pack
-        run: dotnet pack src/ANcpLua.Analyzers/ANcpLua.Analyzers.csproj -c Release -o artifacts --no-build -p:Version=${{ steps.version.outputs.version }} -p:PackageId=ANcpLua.Analyzers
-
-      - name: NuGet login (OIDC → temp API key)
+          highest=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          if [ -n "$highest" ] && [ "$(printf '%s\n' "${highest#v}" "$VERSION" | sort -V | tail -n 1)" != "$VERSION" ]; then
+            echo "::error::$VERSION is below the highest release $highest. Raise VERSION above it and push."
+            exit 1
+          fi
+          last=$(git tag --list 'v*' --merged HEAD --sort=-v:refname | head -n 1)
+          # Everything reaches the package except these paths.
+          changed=$(git diff --name-only "${last:-$(git hash-object -t tree /dev/null)}" HEAD -- . \
+            ':!docs' ':!tests' ':!tools' ':!.github' ':!renovate.json' ':!dotnet-tools.json' \
+            ':!verify-published-versions.ps1' ':!CHANGELOG.md' \
+            ':(exclude,glob)**/CLAUDE.md' ':(exclude,glob)**/GEMINI.md' ':(exclude,glob)**/AGENTS.md')
+          if [ -z "$changed" ]; then
+            echo "::notice::Nothing to publish: no change since $last reaches the package."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Changed since ${last:-the first commit}:"
+            echo "$changed"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        if: steps.decide.outputs.publish == 'true'
+        with:
+          name: packages
+          path: artifacts
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        if: steps.decide.outputs.publish == 'true'
+        with:
+          global-json-file: global.json
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        if: steps.decide.outputs.publish == 'true'
         id: login
-        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
         with:
           user: ${{ secrets.NUGET_USER }}
-
-      - name: Push to NuGet (Trusted Publishing)
+      - name: Push to nuget.org
+        if: steps.decide.outputs.publish == 'true'
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: |
-          dotnet nuget push artifacts/*.nupkg \
-            --source https://api.nuget.org/v3/index.json \
-            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
-            --skip-duplicate
-
-      - name: Push to GitHub Packages
+          for package in artifacts/*.nupkg; do
+            dotnet nuget push "$package" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
+          done
+      - name: Tag and release this commit
+        if: steps.decide.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          dotnet nuget push artifacts/*.nupkg \
-            --source "https://nuget.pkg.github.com/ANcpLua/index.json" \
-            --api-key ${{ secrets.GITHUB_TOKEN }} \
-            --skip-duplicate
+          gh release view "v$VERSION" > /dev/null 2>&1 || gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes --title "v$VERSION"
+          echo "::notice::Published $VERSION from $GITHUB_SHA. To ship it to consumers, set ANcpLuaAnalyzersVersion in ANcpLua.NET.Sdk's src/Build/Common/Version.props to it."

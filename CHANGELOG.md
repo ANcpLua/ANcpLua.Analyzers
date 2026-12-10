@@ -1,6 +1,7 @@
 # Changelog
 
-All notable changes to ANcpLua.Analyzers will be documented in this file.
+Not kept after 3.0.1 (2026-12-10): every push to `main` that changes the package publishes it, and
+its GitHub release lists the commits. The entries under `[Unreleased]` shipped with 3.1.0.
 
 ## [Unreleased]
 

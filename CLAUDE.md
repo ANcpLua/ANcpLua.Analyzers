@@ -64,8 +64,8 @@ in every configuration.
   `dotnet-tools.json` pins both tools: `ref` (RefTrace) and `jb`, which `ref`
   runs for Rider's part. Without `--gate` it lists each finding with its engine
   and a link to the rule; `--files <file>...` limits the list to the files you
-  changed. `.github/workflows/warnings.yml` runs both commands on a pull request
-  and on a push to `main`, and `nuget-publish.yml` calls it before it publishes.
+  changed. The `checks` job of `.github/workflows/nuget-publish.yml` runs both
+  commands on every pull request and push, and publishing waits for it.
   On this Mac the solution took 27 to 34 s and the docs generator 9 s on
   2026-12-10.
 - The second run is for `tools/ANcpLua.Analyzers.DocsGenerator`, which
@@ -539,24 +539,28 @@ Rules before touching versions:
   published version, not the version being built.
 - `VersionPrefix`/`VersionSuffix` in `Directory.Build.props` describe local pack
   output; they are not the self-reference package version.
-- CI stamps the new package version at pack time from the `v*` tag.
+- CI computes the package version: `VERSION` (MAJOR.MINOR) plus the number of
+  commits since `VERSION` last changed. Raising `VERSION` ships a new minor or
+  major with the same push (since 2026-12-10).
 - Central Package Management turns transitive downgrade conflicts into hard
   restore errors; read `NU1109` details before retrying.
 - A local override equal to or below SDK truth is stale; prune it when the SDK
   publishes matching values.
-- Publish is tag-driven (`v*`) and gated by tests. If a tag points to a broken
-  commit, use the next patch version rather than force-moving remote tags.
+- A push to `main` publishes when the diff since the last release touches
+  anything outside `docs/`, `tests/`, `tools/`, `.github/`, `CHANGELOG.md`,
+  `dotnet-tools.json`, `verify-published-versions.ps1`, `renovate.json` and the
+  agent instruction files. The build, the tests on Linux, Windows and macOS and
+  the `checks` job gate it; the run then tags the commit it built `vX.Y.Z`. A
+  push needs no tag of its own.
 - Verify package versions through the NuGet flat-container API before bumping.
 
-Releasing: `CHANGELOG.md` `[Unreleased]` lists what `main` has that NuGet does
-not (for example a newer bundled `ANcpLua.Roslyn.Utilities.dll`). To ship it:
-
-1. Rename `[Unreleased]` to the new version, then tag and push it:
-   `git tag -a vX.Y.Z -m "..." && git push origin main vX.Y.Z`.
-2. Once the flat-container index lists X.Y.Z, set `ANcpLuaAnalyzersVersion` to it
-   in `ANcpLua.NET.Sdk/src/Build/Common/Version.props` and push that repo's
-   `main`; the SDK publishes on push, and consumers get the new analyzers with
-   the next SDK version.
+Releasing: a push to `main` that changes the package publishes it, and the run's
+notice names the version. To bring it to consumers, set `ANcpLuaAnalyzersVersion`
+to that version in `ANcpLua.NET.Sdk/src/Build/Common/Version.props` once the
+flat-container index lists it, and push that repo's `main`; the SDK publishes on
+push, and consumers get the new analyzers with the next SDK version.
+`CHANGELOG.md` stops at 3.0.1; the GitHub release of each version lists its
+commits.
 
 Useful variable names:
 
@@ -583,7 +587,6 @@ The framework repos are coupled:
 ANcpLua.Roslyn.Utilities
 ANcpLua.NET.Sdk
 ANcpLua.Analyzers
-ANcpLua.Agents
 ```
 
 Changing package variables has transitive effects because the SDK injects
