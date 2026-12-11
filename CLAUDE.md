@@ -57,7 +57,7 @@ also runs the analyzer consistency/docs drift guard unless
 
 What the compiler, the .NET analyzers and Rider report as a warning comes from
 the shared rule set that ANcpLua.NET.Sdk brings since 4.2.1 (`global.json` pins
-5.0.0 since 2026-12-10; the set's spec is `docs/specs/shared-rule-set.md` in
+5.1.19 since 2026-12-11; the set's spec is `docs/specs/shared-rule-set.md` in
 `ANcpLua/ANcpLua.NET.Sdk`). `Directory.Build.targets` treats warnings as errors
 in every configuration.
 

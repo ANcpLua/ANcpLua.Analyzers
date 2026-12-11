@@ -4,10 +4,6 @@
         <OutputType>Exe</OutputType>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
-
-        <!-- The SDK takes a project with "analyzer" in its name for a compiler extension and switches the
-             rules for those on. This project holds tests, and tests read the repository's files (RS1035). -->
-        <EnforceExtendedAnalyzerRules>false</EnforceExtendedAnalyzerRules>
     </PropertyGroup>
 
     <ItemGroup>
