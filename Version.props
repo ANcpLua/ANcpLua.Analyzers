@@ -28,11 +28,11 @@
        an updatable dependency (custom manager in ANcpLua/renovate-config). -->
   <PropertyGroup Label="Roslyn.Utilities">
     <!-- renovate: datasource=nuget depName=ANcpLua.Roslyn.Utilities -->
-    <ANcpLuaRoslynUtilitiesVersion>5.2.2</ANcpLuaRoslynUtilitiesVersion>
+    <ANcpLuaRoslynUtilitiesVersion>5.2.10</ANcpLuaRoslynUtilitiesVersion>
     <!-- renovate: datasource=nuget depName=ANcpLua.Roslyn.Utilities.Polyfills -->
-    <ANcpLuaRoslynUtilitiesPolyfillsVersion>5.2.2</ANcpLuaRoslynUtilitiesPolyfillsVersion>
+    <ANcpLuaRoslynUtilitiesPolyfillsVersion>5.2.10</ANcpLuaRoslynUtilitiesPolyfillsVersion>
     <!-- renovate: datasource=nuget depName=ANcpLua.Roslyn.Utilities.Testing -->
-    <ANcpLuaRoslynUtilitiesTestingVersion>5.2.2</ANcpLuaRoslynUtilitiesTestingVersion>
+    <ANcpLuaRoslynUtilitiesTestingVersion>5.2.10</ANcpLuaRoslynUtilitiesTestingVersion>
   </PropertyGroup>
 
   <!-- [SDK-UNDEFINED] Feeds the five Microsoft.CodeAnalysis.*.Testing package versions
