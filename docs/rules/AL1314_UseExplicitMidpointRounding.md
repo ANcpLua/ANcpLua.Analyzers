@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Reliability` |
 | Code fix | Yes |
 | Analyzer | `Al1314UseExplicitMidpointRoundingAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Depends on intent: which rounding mode is right is a decision of the calculation, and the rule's own fix keeps today's result.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1314.severity = warning`.
 
 ## Description
 

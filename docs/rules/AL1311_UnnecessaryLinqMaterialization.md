@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Info |
+| State | Off |
 | Category | `Usage` |
 | Code fix | No |
 | Analyzer | `Al1311UnnecessaryLinqMaterializationAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Depends on intent: removing `ToList()` or `ToArray()` changes when and how often the query runs.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1311.severity = warning`.
 
 ## Description
 

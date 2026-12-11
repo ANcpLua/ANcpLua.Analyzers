@@ -30,7 +30,8 @@ public sealed partial class Al1105MissingResilienceConfigurationAnalyzer : AlAna
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.AspNetCore,
-        DiagnosticSeverity.Warning);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     /// <summary>Gets the diagnostic descriptor for AL1105.</summary>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [s_rule];

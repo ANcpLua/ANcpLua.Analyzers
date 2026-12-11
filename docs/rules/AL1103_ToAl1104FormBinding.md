@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1100ToAl1104FormBindingAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Change the parameter to a type the form binder supports (the message says what is wrong with this one), or bind it from another source.
 
 ## Description
 

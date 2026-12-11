@@ -18,7 +18,8 @@ public sealed partial class Al1217UseGuardNotEmptyGuidAnalyzer : AlAnalyzer {
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.RoslynUtilities,
-        DiagnosticSeverities.Suggestion);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     /// <summary>Property key for the Guid identifier.</summary>
     private const string PropertyExpression = "Expression";

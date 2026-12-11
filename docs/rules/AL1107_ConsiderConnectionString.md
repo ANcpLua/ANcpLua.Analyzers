@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Info |
+| State | Off |
 | Category | `Configuration` |
 | Code fix | No |
 | Analyzer | `Al1107ConsiderConnectionStringAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Heuristic: the rule takes a string for a connection string by its shape, and the fix needs a configuration entry outside the code.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1107.severity = warning`.
 
 ## Description
 

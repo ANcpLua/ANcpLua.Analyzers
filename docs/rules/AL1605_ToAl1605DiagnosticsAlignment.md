@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `VersionManagement` |
 | Code fix | No |
 | Analyzer | `Al1603ToAl1605DiagnosticsAlignmentAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Change the documentation to the title, severity and category of the descriptor.
 
 ## Description
 

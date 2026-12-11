@@ -11,7 +11,8 @@ public sealed partial class Al1313CancellationTokenPropagationAnalyzer : AlAnaly
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.Reliability,
-        DiagnosticSeverity.Info);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     /// <summary>Gets the diagnostic descriptors supported by this analyzer.</summary>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [s_rule];

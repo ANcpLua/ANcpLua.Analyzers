@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1405UnnecessaryAotUnsafeAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Absence of evidence: the rule knows a list of AOT-unsafe patterns, and code outside that list can still need `[AotUnsafe]`.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1405.severity = warning`.
 
 ## Description
 

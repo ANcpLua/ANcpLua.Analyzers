@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Usage` |
 | Code fix | Yes |
 | Analyzer | `Al1003ToAl1004SpanComparisonAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Write `span is "text"` or `span is [1, 2, 3]` (`is not` for `!=`).
 
 ## Description
 

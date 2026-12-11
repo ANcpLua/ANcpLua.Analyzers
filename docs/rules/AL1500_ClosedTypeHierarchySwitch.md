@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Design` |
 | Code fix | Yes |
 | Analyzer | `Al1500ClosedTypeHierarchySwitchAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Add one switch arm, case label or `Match` handler for each type the message lists.
 
 ## Description
 

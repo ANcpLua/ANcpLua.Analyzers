@@ -32,7 +32,8 @@ public sealed partial class Al1311UnnecessaryLinqMaterializationAnalyzer : AlAna
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.Usage,
-        DiagnosticSeverities.HiddenByDefault);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     private static readonly ImmutableHashSet<string> s_materializationMethods =
         ImmutableHashSet.Create(StringComparer.Ordinal, "ToList", "ToArray");

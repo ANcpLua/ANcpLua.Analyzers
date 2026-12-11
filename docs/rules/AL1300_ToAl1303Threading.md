@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Threading` |
 | Code fix | No |
 | Analyzer | `Al1300ToAl1303ThreadingAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Change the return type from `void` to `Task`.
 
 ## Description
 

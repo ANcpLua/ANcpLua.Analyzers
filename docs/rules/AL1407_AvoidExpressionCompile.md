@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1407AvoidExpressionCompileAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Performance preference, and the fix is a redesign (a source generator or hand-written code), not a text edit.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1407.severity = warning`.
 
 ## Description
 

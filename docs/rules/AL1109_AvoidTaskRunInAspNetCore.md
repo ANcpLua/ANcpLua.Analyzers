@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1109AvoidTaskRunInAspNetCoreAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace `await Task.Run(() => Work())` with `Work()` or `await WorkAsync()`.
 
 ## Description
 

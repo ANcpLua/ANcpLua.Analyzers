@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Threading` |
 | Code fix | No |
 | Analyzer | `Al1305AvoidBlockingCallsInAsyncAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace the blocking call with its awaited form: `await task`, or the method's `Async` overload.
 
 ## Description
 

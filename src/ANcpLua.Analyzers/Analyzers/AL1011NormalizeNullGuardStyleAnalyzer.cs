@@ -23,8 +23,8 @@ public sealed partial class Al1011NormalizeNullGuardStyleAnalyzer : AlAnalyzer {
         "Normalize null-guard style",
         "Replace this if/throw null-guard with '{1}' (null-guard style '{0}')",
         DiagnosticCategories.Style,
-        DiagnosticSeverity.Info,
-        true,
+        DiagnosticSeverity.Warning,
+        false,
         "Null-guards should be normalized to the preferred project style (Throw, BCL, or Portable).",
         RuleDocs.HelpLinkAuto(DiagnosticId));
 

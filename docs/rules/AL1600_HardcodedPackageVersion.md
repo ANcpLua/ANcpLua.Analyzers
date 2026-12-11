@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `VersionManagement` |
 | Code fix | No |
 | Analyzer | `Al1600HardcodedPackageVersionAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace the literal version with the `$(Variable)` the message names, defined in `Version.props`.
 
 ## Description
 

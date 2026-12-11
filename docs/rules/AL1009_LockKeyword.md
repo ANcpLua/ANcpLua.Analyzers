@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Threading` |
 | Code fix | Yes |
 | Analyzer | `Al1009LockKeywordAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Performance preference: a `lock` on an object is correct. 6 findings in five repositories: 4 in a library that targets netstandard2.0, and 2 that lock a collection, where changing the field's type is not the fix.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1009.severity = warning`.
 
 ## Description
 

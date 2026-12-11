@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Usage` |
 | Code fix | Yes |
 | Analyzer | `Al1701AvoidDateTimeNowAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace the accessor with the call the message names, such as `TimeProvider.System.GetUtcNow()`, or with a call on an injected `TimeProvider`.
 
 ## Description
 

@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1307FireAndForgetTaskAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Depends on intent: `_ = Task` is how code says that it does not wait for a task, and awaiting it instead changes when the caller continues.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1307.severity = warning`.
 
 ## Description
 

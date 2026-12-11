@@ -41,7 +41,7 @@ public sealed partial class Al1109AvoidTaskRunInAspNetCoreAnalyzer : AlAnalyzer 
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.AspNetCore,
-        DiagnosticSeverities.Suggestion);
+        DiagnosticSeverity.Warning);
 
     /// <summary>Gets the diagnostic descriptors for the supported diagnostics.</summary>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [s_rule];

@@ -37,7 +37,7 @@ public sealed partial class Al1010PreferPatternMatchingAnalyzer : AlAnalyzer {
         "Use '{0}' instead of '{1}'",
         DiagnosticCategories.Style,
         DiagnosticSeverity.Warning,
-        true,
+        false,
         "Pattern matching syntax (is/is not) is more expressive and idiomatic. " +
         "For null checks, it also bypasses overloaded equality operators.",
         RuleDocs.HelpLinkAuto(DiagnosticId));

@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Style` |
 | Code fix | Yes |
 | Analyzer | `Al1010PreferPatternMatchingAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Cosmetic: `x == null` and `x is null` do the same where the rule reports, because it skips types with their own `==`. 258 findings in five repositories, such as `count == 0`.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1010.severity = warning`.
 
 ## Description
 

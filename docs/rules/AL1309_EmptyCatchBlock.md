@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1309EmptyCatchBlockAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Rider's `EmptyGeneralCatchClause` owns a `catch` of every exception. The 22 findings in five repositories all named the exception type or filtered with `when`, such as `catch (OperationCanceledException)`: code that says what it ignores.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1309.severity = warning`.
 
 ## Description
 

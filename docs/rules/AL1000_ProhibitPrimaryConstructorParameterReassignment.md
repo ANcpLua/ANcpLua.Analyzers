@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `Design` |
 | Code fix | No |
 | Analyzer | `Al1000ProhibitPrimaryConstructorParameterReassignmentAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Copy the parameter into a local or a field and assign to that copy.
 
 ## Description
 

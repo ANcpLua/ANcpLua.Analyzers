@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1312ReadModifyWriteWithoutTransactionAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Heuristic: the rule reads method names, and a transaction that the caller opened is out of its sight.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1312.severity = warning`.
 
 ## Description
 

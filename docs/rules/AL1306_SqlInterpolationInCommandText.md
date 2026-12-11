@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1306SqlInterpolationInCommandTextAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace each interpolated value with a parameter placeholder and add the value to the command's `Parameters`.
 
 ## Description
 

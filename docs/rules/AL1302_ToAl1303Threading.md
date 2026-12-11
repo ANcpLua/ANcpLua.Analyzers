@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Threading` |
 | Code fix | No |
 | Analyzer | `Al1300ToAl1303ThreadingAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Declare `private static readonly Lock s_gate = new();` (`object` before .NET 9) and write `lock (s_gate)`.
 
 ## Description
 

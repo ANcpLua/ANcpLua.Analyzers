@@ -18,7 +18,8 @@ public sealed partial class Al1214UseGuardNotZeroAnalyzer : AlAnalyzer {
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.RoslynUtilities,
-        DiagnosticSeverities.Suggestion);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     /// <summary>Property key for the parameter identifier.</summary>
     public const string PropertyIdentifier = "Id";

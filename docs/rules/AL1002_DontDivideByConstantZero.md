@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1002DontDivideByConstantZeroAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Divide by a non-zero value, or delete the division.
 
 ## Description
 

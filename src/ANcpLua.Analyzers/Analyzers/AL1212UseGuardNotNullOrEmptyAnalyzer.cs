@@ -24,7 +24,8 @@ public sealed partial class Al1212UseGuardNotNullOrEmptyAnalyzer : AlAnalyzer {
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.RoslynUtilities,
-        DiagnosticSeverities.Suggestion);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     /// <summary>Gets the diagnostic descriptors for the supported diagnostics.</summary>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [s_rule];

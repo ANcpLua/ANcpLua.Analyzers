@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `VersionManagement` |
 | Code fix | No |
 | Analyzer | `Al1601VersionPropsNotImportedAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Add `<Import Project="$(MSBuildThisFileDirectory)Version.props" />` inside the `<Project>` element of `Directory.Build.props`.
 
 ## Description
 

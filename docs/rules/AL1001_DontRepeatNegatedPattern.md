@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Design` |
 | Code fix | Yes |
 | Analyzer | `Al1001DontRepeatNegatedPatternAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Delete each pair of `not`; keep one `not` when the count is odd.
 
 ## Description
 

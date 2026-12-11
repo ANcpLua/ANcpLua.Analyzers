@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `Usage` |
 | Code fix | Yes |
 | Analyzer | `Al1006ToAl1008IXmlSerializableAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Write `XmlSchema? IXmlSerializable.GetSchema() => null;`.
 
 ## Description
 

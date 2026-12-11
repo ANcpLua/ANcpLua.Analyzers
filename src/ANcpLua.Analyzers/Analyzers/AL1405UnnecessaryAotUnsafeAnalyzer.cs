@@ -33,7 +33,8 @@ public sealed partial class Al1405UnnecessaryAotUnsafeAnalyzer : AlAnalyzer {
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.AotTesting,
-        DiagnosticSeverities.Suggestion);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     private static readonly HashSet<string> s_unsafeReflectionMethods = [
         with(StringComparer.Ordinal),

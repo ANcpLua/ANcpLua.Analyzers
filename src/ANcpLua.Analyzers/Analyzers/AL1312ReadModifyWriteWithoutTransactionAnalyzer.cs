@@ -31,7 +31,8 @@ public sealed partial class Al1312ReadModifyWriteWithoutTransactionAnalyzer : Al
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.Reliability,
-        DiagnosticSeverity.Warning);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     private static readonly ImmutableHashSet<string> s_readMethods =
         ImmutableHashSet.Create(StringComparer.Ordinal, "ExecuteReader", "ExecuteReaderAsync", "ExecuteScalar",

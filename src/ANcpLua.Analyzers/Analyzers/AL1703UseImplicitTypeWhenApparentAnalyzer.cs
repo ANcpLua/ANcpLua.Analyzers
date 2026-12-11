@@ -18,7 +18,8 @@ public sealed partial class Al1703UseImplicitTypeWhenApparentAnalyzer : AlAnalyz
     private static readonly DiagnosticDescriptor s_rule = CreateRule(
         DiagnosticId,
         DiagnosticCategories.Style,
-        DiagnosticSeverities.Suggestion);
+        DiagnosticSeverity.Warning,
+        isEnabledByDefault: false);
 
     /// <summary>Gets the diagnostic descriptor for AL1703.</summary>
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [s_rule];

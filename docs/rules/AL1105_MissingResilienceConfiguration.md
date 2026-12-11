@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1105MissingResilienceConfigurationAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Depends on intent: resilience can be set for all clients, in service defaults or in another method, which one registration does not show.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1105.severity = warning`.
 
 ## Description
 

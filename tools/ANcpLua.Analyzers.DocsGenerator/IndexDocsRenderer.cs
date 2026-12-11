@@ -53,17 +53,20 @@ internal static class IndexDocsRenderer
     {
         sb.AppendLine("## Diagnostics");
         sb.AppendLine();
-        sb.AppendLine("Each ID links to a per-rule page under [`docs/rules/`](rules/) with severity, category, code-fix status, and description. The descriptor's `HelpLinkUri` points to the same page, so IDE Quick-Fix \"Show error help\" lands on the focused rule, not on this index. Releases up to 3.0.0 link to the page on `main`; releases built by the publish workflow after that link to the page at their own tag.");
+        sb.AppendLine("Each ID links to a per-rule page under [`docs/rules/`](rules/) with state, fix line or reason, category, code-fix status, and description. The descriptor's `HelpLinkUri` points to the same page, so IDE Quick-Fix \"Show error help\" lands on the focused rule, not on this index. Releases up to 3.0.0 link to the page on `main`; releases built by the publish workflow after that link to the page at their own tag.");
         sb.AppendLine();
-        sb.AppendLine("| ID | Severity | Title | Code fix |");
-        sb.AppendLine("| -- | -- | -- | -- |");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"Each rule has one of two states. On is a warning or an error whose fix is a text edit, named in the last column. Off is disabled by default, with the reason in the last column; a repository that wants such a rule sets `dotnet_diagnostic.<id>.severity = warning` in its `.editorconfig`. No rule is a suggestion: a finding that no gate fails on and nobody has to fix would be a third answer. {descriptors.Count(static d => d.IsEnabledByDefault)} rules are on and {descriptors.Count(static d => !d.IsEnabledByDefault)} are off.");
+        sb.AppendLine();
+        sb.AppendLine("| ID | State | Title | Code fix | Fix, or why it is off |");
+        sb.AppendLine("| -- | -- | -- | -- | -- |");
         foreach (var d in descriptors)
         {
             var fix = fixableIds.Contains(d.Id) ? "Yes" : "No";
             var link = idToClass.TryGetValue(d.Id, out var className)
                 ? $"[{d.Id}](rules/{d.Id}_{SymbolicNaming.ToSymbolicName(className)}.md)"
                 : d.Id;
-            sb.AppendLine(CultureInfo.InvariantCulture, $"| {link} | {d.DefaultSeverity} | {MarkdownFormatting.Escape(d.Title.ToString(CultureInfo.InvariantCulture))} | {fix} |");
+            var line = RuleStateCatalog.Find(d.Id)?.Text ?? "";
+            sb.AppendLine(CultureInfo.InvariantCulture, $"| {link} | {RulePageRenderer.StateCell(d)} | {MarkdownFormatting.Escape(d.Title.ToString(CultureInfo.InvariantCulture))} | {fix} | {line.Replace("|", "\\|", StringComparison.Ordinal)} |");
         }
     }
 
@@ -94,7 +97,7 @@ internal static class IndexDocsRenderer
         sb.AppendLine();
         sb.AppendLine("| Value | Behavior |");
         sb.AppendLine("| -- | -- |");
-        sb.AppendLine("| `Default` | Every rule at its descriptor-declared default severity. Useful to override an ambient stricter config (incl. ANcpLua.NET.Sdk's bundled profile). |");
+        sb.AppendLine("| `Default` | Every rule in its default state: on at `warning` or `error`, off at `none`. Each key has its fix line or its reason above it. Useful to reset an ambient config that says otherwise. |");
         sb.AppendLine("| `AllAsErrors` | Every AL rule promoted to error. Use for strict CI. |");
         sb.AppendLine("| `Disabled` | Every AL rule silenced. |");
         sb.AppendLine("| _(unset)_ | No editorconfig injection. Inside an ANcpLua.NET.Sdk consumer, the SDK's bundled editorconfig still applies; outside it, descriptor severities apply. |");
@@ -104,7 +107,7 @@ internal static class IndexDocsRenderer
         sb.AppendLine("## See also");
         sb.AppendLine();
         // renumber: post-2.0.0 band references; bump if the AL bands shift again.
-        sb.AppendLine("- [Per-rule pages](rules/) — one markdown file per `AL10xx`–`AL17xx` rule with severity, category, code-fix status, and description.");
+        sb.AppendLine("- [Per-rule pages](rules/) — one markdown file per `AL10xx`–`AL17xx` rule with state, fix line or reason, category, code-fix status, and description.");
         sb.AppendLine("- [Editorconfig profiles](editorconfig/) — three drop-in severity profiles: `Default`, `AllRulesAsErrors`, `AllRulesDisabled`. Same content ships inside the NuGet under `buildTransitive/editorconfig/`.");
         sb.AppendLine($"- [SARIF rule manifest]({RepoLayout.PackageName}.sarif) — SARIF v2.1.0 catalog of every `AL10xx`–`AL17xx` rule (id, name, severity, category, helpUri). Consume from Sonar bridges, GitHub Advanced Security uploads, or IDE rule-catalog tools.");
         sb.AppendLine("- [Migration catalog](migration-catalog.md) — the `AL0xxx` → `AL1xxx` rename map from the 2.0.0 break. Use to resolve stale `dotnet_diagnostic.AL0xxx.severity = …` editorconfig entries.");

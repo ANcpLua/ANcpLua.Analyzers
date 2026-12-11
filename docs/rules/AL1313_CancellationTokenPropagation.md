@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Info |
+| State | Off |
 | Category | `Reliability` |
 | Code fix | Yes |
 | Analyzer | `Al1313CancellationTokenPropagationAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+CA2016, on in the shared rule set, owns a call that passes no token. Beyond that the rule reports calls that pass another token on purpose, such as `StopAsync(CancellationToken.None)` in a test (48 findings in five repositories).
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1313.severity = warning`.
 
 ## Description
 

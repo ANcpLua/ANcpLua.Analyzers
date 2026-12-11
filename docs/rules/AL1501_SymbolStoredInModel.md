@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Roslyn Utilities` |
 | Code fix | No |
 | Analyzer | `Al1501SymbolStoredInModelAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+The rule cannot tell a generator's pipeline model from state an analyzer keeps for one compilation. The 4 findings in five repositories were caches and a visitor in ANcpLua.Roslyn.Utilities, among them `TypeCache`.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1501.severity = warning`.
 
 ## Description
 

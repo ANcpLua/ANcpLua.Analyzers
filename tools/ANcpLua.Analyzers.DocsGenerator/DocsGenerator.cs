@@ -32,6 +32,12 @@ internal static class DocsGenerator
             return 1;
         }
 
+        if (RuleStateCatalog.Validate(descriptors) is { } ruleStateError)
+        {
+            Console.Error.WriteLine(ruleStateError);
+            return 1;
+        }
+
         return mode switch
         {
             Mode.Audit => Audit(descriptors, fixableIds, migrationStats),

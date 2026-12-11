@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1409AvoidTypeGetTypeAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Reports with or without `PublishAot`; the .NET SDK's trim and AOT analyzers own the concern where a project sets `IsAotCompatible`. 5 findings in five repositories, all in tests and test helpers.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1409.severity = warning`.
 
 ## Description
 

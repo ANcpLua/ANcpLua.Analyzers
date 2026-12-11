@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1106MissingHealthChecksAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Depends on the deployment: where a service runs decides whether it exposes health checks. 3 findings in Paperless, one of them a test host.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1106.severity = warning`.
 
 ## Description
 

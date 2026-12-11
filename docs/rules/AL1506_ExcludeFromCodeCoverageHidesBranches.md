@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Design` |
 | Code fix | No |
 | Analyzer | `Al1506ExcludeFromCodeCoverageHidesBranchesAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Remove `[ExcludeFromCodeCoverage]`, or add a `Justification` that says why no test can run the code.
 
 ## Description
 

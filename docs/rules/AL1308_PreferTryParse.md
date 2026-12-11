@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1308PreferTryParseAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Depends on intent: `Parse` is right where the input is known to be valid or an exception is the wanted outcome. 13 findings in five repositories, 12 of them constants in tests and samples.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1308.severity = warning`.
 
 ## Description
 

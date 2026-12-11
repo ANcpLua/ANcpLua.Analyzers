@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Roslyn Utilities` |
 | Code fix | No |
 | Analyzer | `Al1502UseIncrementalGeneratorAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+The fix is a rewrite of the generator onto the incremental pipeline, not a text edit.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1502.severity = warning`.
 
 ## Description
 

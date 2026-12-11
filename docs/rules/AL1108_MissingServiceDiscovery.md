@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1108MissingServiceDiscoveryAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Depends on intent: a fixed URL of an external service is correct. The 1 finding in five repositories was RefTrace reading the .NET release index.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1108.severity = warning`.
 
 ## Description
 

@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1304PreferAwaitUsingAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Write `await using` in place of `using`.
 
 ## Description
 

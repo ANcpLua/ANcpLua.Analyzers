@@ -86,9 +86,14 @@ public sealed partial class DiagnosticMessageActionabilityTests {
             "MessageSample",
             [tree],
             Net110.References.All,
+            // A rule that is off by default runs once a severity is set for it, as a repository's
+            // .editorconfig does; the messages of those rules are checked here too.
             new CSharpCompilationOptions(
                 OutputKind.DynamicallyLinkedLibrary,
-                nullableContextOptions: NullableContextOptions.Enable));
+                nullableContextOptions: NullableContextOptions.Enable,
+                specificDiagnosticOptions: analyzer.SupportedDiagnostics.ToImmutableDictionary(
+                    static d => d.Id,
+                    static _ => ReportDiagnostic.Warn)));
         var withAnalyzers = new CompilationWithAnalyzers(
             compilation,
             [analyzer],

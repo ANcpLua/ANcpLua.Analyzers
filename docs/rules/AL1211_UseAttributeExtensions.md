@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Roslyn Utilities` |
 | Code fix | Yes |
 | Analyzer | `Al1211UseAttributeExtensionsAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1211.severity = warning`.
 
 ## Description
 

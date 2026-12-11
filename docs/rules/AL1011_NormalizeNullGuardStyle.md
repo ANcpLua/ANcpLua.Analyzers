@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Info |
+| State | Off |
 | Category | `Style` |
 | Code fix | Yes |
 | Analyzer | `Al1011NormalizeNullGuardStyleAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Convention: `Throw.IfNull`, `ArgumentNullException.ThrowIfNull` and `?? throw` guard the same way; which one a project writes is its choice.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1011.severity = warning`.
 
 ## Description
 

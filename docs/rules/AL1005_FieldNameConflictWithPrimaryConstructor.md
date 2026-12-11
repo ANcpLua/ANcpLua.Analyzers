@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Design` |
 | Code fix | No |
 | Analyzer | `Al1005FieldNameConflictWithPrimaryConstructorAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Naming: the fix is a rename. A field that hides the parameter is valid C#, and nothing it does is wrong.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1005.severity = warning`.
 
 ## Description
 

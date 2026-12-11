@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Info |
+| State | Off |
 | Category | `Style` |
 | Code fix | Yes |
 | Analyzer | `Al1012CombineDeclarationWithNullCheckAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Cosmetic: merging a declaration with the null-check after it changes no behaviour.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1012.severity = warning`.
 
 ## Description
 

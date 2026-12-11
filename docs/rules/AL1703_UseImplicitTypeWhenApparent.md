@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Style` |
 | Code fix | Yes |
 | Analyzer | `Al1703UseImplicitTypeWhenApparentAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Cosmetic: `var` and the written type compile to the same code.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1703.severity = warning`.
 
 ## Description
 

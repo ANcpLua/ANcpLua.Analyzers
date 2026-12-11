@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Roslyn Utilities` |
 | Code fix | Yes |
 | Analyzer | `Al1218UseGuardDefinedEnumAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1218.severity = warning`.
 
 ## Description
 

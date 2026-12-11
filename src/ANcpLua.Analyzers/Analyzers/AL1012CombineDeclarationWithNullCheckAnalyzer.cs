@@ -37,8 +37,8 @@ public sealed partial class Al1012CombineDeclarationWithNullCheckAnalyzer : AlAn
         "Declaration of '{0}' is followed by a null-check that exits early; merge both statements into " +
         "'if (<initializer> is not {{ }} {0}) <early exit>;'",
         DiagnosticCategories.Style,
-        DiagnosticSeverity.Info,
-        true,
+        DiagnosticSeverity.Warning,
+        false,
         "Combines a variable declaration and an immediate null-check into a single pattern match.",
         RuleDocs.HelpLinkAuto(DiagnosticId));
 

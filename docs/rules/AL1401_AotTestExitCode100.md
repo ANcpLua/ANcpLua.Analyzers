@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1401AotTestExitCode100Analyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Return 100 on the success path.
 
 ## Description
 

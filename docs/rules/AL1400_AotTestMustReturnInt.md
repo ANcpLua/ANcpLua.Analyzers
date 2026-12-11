@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1400AotTestMustReturnIntAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Change the return type to `int` and return 100 for success.
 
 ## Description
 

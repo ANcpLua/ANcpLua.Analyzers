@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `VersionManagement` |
 | Code fix | No |
 | Analyzer | `Al1606OutdatedMafPackageVersionAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Change the package's version to the one the message names, or a newer one.
 
 ## Description
 

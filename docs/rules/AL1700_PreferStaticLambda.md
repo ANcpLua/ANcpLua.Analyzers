@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Usage` |
 | Code fix | Yes |
 | Analyzer | `Al1700PreferStaticLambdaAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Add `static` in front of the anonymous function.
 
 ## Description
 

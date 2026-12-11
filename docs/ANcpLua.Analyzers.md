@@ -12,95 +12,97 @@ Roslyn analyzers + code fixes covering modern C# correctness pitfalls, ASP.NET C
 
 ## Diagnostics
 
-Each ID links to a per-rule page under [`docs/rules/`](rules/) with severity, category, code-fix status, and description. The descriptor's `HelpLinkUri` points to the same page, so IDE Quick-Fix "Show error help" lands on the focused rule, not on this index. Releases up to 3.0.0 link to the page on `main`; releases built by the publish workflow after that link to the page at their own tag.
+Each ID links to a per-rule page under [`docs/rules/`](rules/) with state, fix line or reason, category, code-fix status, and description. The descriptor's `HelpLinkUri` points to the same page, so IDE Quick-Fix "Show error help" lands on the focused rule, not on this index. Releases up to 3.0.0 link to the page on `main`; releases built by the publish workflow after that link to the page at their own tag.
 
-| ID | Severity | Title | Code fix |
-| -- | -- | -- | -- |
-| [AL1000](rules/AL1000_ProhibitPrimaryConstructorParameterReassignment.md) | Error | Prohibit reassignment of primary constructor parameters | No |
-| [AL1001](rules/AL1001_DontRepeatNegatedPattern.md) | Warning | Don't repeat negated patterns | Yes |
-| [AL1002](rules/AL1002_DontDivideByConstantZero.md) | Error | Don't divide by constant zero | No |
-| [AL1003](rules/AL1003_ToAl1004SpanComparison.md) | Warning | Use pattern matching when comparing Span with constants | Yes |
-| [AL1004](rules/AL1004_ToAl1004SpanComparison.md) | Warning | Use SequenceEqual when comparing Span with non-constants | Yes |
-| [AL1005](rules/AL1005_FieldNameConflictWithPrimaryConstructor.md) | Warning | Field name conflicts with primary constructor parameter | No |
-| [AL1006](rules/AL1006_ToAl1008IXmlSerializable.md) | Error | GetSchema should be explicitly implemented | No |
-| [AL1007](rules/AL1007_ToAl1008IXmlSerializable.md) | Error | GetSchema must return null and not be abstract | Yes |
-| [AL1008](rules/AL1008_ToAl1008IXmlSerializable.md) | Error | Don't call IXmlSerializable.GetSchema | No |
-| [AL1009](rules/AL1009_LockKeyword.md) | Warning | Avoid lock keyword on non-Lock types | Yes |
-| [AL1010](rules/AL1010_PreferPatternMatching.md) | Warning | Prefer pattern matching for null and zero comparisons | Yes |
-| [AL1011](rules/AL1011_NormalizeNullGuardStyle.md) | Info | Normalize null-guard style | Yes |
-| [AL1012](rules/AL1012_CombineDeclarationWithNullCheck.md) | Info | Combine declaration with subsequent null-check | Yes |
-| [AL1100](rules/AL1100_ToAl1104FormBinding.md) | Error | IFormCollection requires explicit attribute | No |
-| [AL1101](rules/AL1101_ToAl1104FormBinding.md) | Error | Multiple structured form sources | No |
-| [AL1102](rules/AL1102_ToAl1104FormBinding.md) | Error | Mixed form collection and DTO | No |
-| [AL1103](rules/AL1103_ToAl1104FormBinding.md) | Error | Unsupported form type | No |
-| [AL1104](rules/AL1104_ToAl1104FormBinding.md) | Error | Form and body conflict | No |
-| [AL1105](rules/AL1105_MissingResilienceConfiguration.md) | Warning | Missing resilience configuration | No |
-| [AL1106](rules/AL1106_MissingHealthChecks.md) | Warning | Missing health checks | No |
-| [AL1107](rules/AL1107_ConsiderConnectionString.md) | Info | Consider using configuration for connection string | No |
-| [AL1108](rules/AL1108_MissingServiceDiscovery.md) | Warning | Missing service discovery | No |
-| [AL1109](rules/AL1109_AvoidTaskRunInAspNetCore.md) | Warning | Avoid Task.Run in ASP.NET Core request handlers | No |
-| [AL1200](rules/AL1200_UseIsEqualTo.md) | Info | Use IsEqualTo extension | Yes |
-| [AL1201](rules/AL1201_UseHasAttribute.md) | Info | Use HasAttribute extension | Yes |
-| [AL1202](rules/AL1202_UseTypeHierarchy.md) | Info | Use type hierarchy extension | Yes |
-| [AL1203](rules/AL1203_UseOperationExtensions.md) | Info | Use operation extension | Yes |
-| [AL1204](rules/AL1204_UseOrEmpty.md) | Info | Use OrEmpty extension | Yes |
-| [AL1205](rules/AL1205_UseToImmutableArrayOrEmpty.md) | Info | Use ToImmutableArrayOrEmpty extension | Yes |
-| [AL1206](rules/AL1206_UseWhereNotNull.md) | Info | Use WhereNotNull extension | Yes |
-| [AL1207](rules/AL1207_UseToDisplayStringExtensions.md) | Info | Use symbol display string extension | Yes |
-| [AL1208](rules/AL1208_UseGuardNotNull.md) | Warning | Use null-guard helper | Yes |
-| [AL1209](rules/AL1209_UseTryParseExtensions.md) | Warning | Use TryParse extension | Yes |
-| [AL1210](rules/AL1210_UseStringComparisonExtensions.md) | Warning | Use StringComparison extension | Yes |
-| [AL1211](rules/AL1211_UseAttributeExtensions.md) | Warning | Use attribute argument extraction extension | Yes |
-| [AL1212](rules/AL1212_UseGuardNotNullOrEmpty.md) | Warning | Use null-or-empty guard helper | Yes |
-| [AL1213](rules/AL1213_UseGuardNotNullOrWhiteSpace.md) | Warning | Use null-or-whitespace guard helper | Yes |
-| [AL1214](rules/AL1214_UseGuardNotZero.md) | Warning | Use zero-guard helper | Yes |
-| [AL1215](rules/AL1215_UseGuardNotNegative.md) | Warning | Use non-negative guard helper | Yes |
-| [AL1216](rules/AL1216_UseGuardPositive.md) | Warning | Use positive-guard helper | Yes |
-| [AL1217](rules/AL1217_UseGuardNotEmptyGuid.md) | Warning | Use empty-guid guard helper | Yes |
-| [AL1218](rules/AL1218_UseGuardDefinedEnum.md) | Warning | Use defined-enum guard helper | Yes |
-| [AL1219](rules/AL1219_UseStringComparisonAnyExtensions.md) | Warning | Use *Any* string comparison extension | No |
-| [AL1220](rules/AL1220_UseGuardForThrowIf.md) | Warning | Use Guard.* helpers instead of throw helpers | Yes |
-| [AL1300](rules/AL1300_ToAl1303Threading.md) | Warning | Avoid async void methods | No |
-| [AL1301](rules/AL1301_ToAl1303Threading.md) | Warning | Avoid lock on 'this' | No |
-| [AL1302](rules/AL1302_ToAl1303Threading.md) | Warning | Avoid lock on typeof(T) | No |
-| [AL1303](rules/AL1303_ToAl1303Threading.md) | Warning | Avoid lock on string | No |
-| [AL1304](rules/AL1304_PreferAwaitUsing.md) | Warning | Prefer 'await using' for IAsyncDisposable | No |
-| [AL1305](rules/AL1305_AvoidBlockingCallsInAsync.md) | Warning | Avoid blocking calls in async methods | No |
-| [AL1306](rules/AL1306_SqlInterpolationInCommandText.md) | Warning | Avoid SQL string interpolation in CommandText | No |
-| [AL1307](rules/AL1307_FireAndForgetTask.md) | Warning | Avoid fire-and-forget task discard | No |
-| [AL1308](rules/AL1308_PreferTryParse.md) | Warning | Prefer TryParse over Parse | No |
-| [AL1309](rules/AL1309_EmptyCatchBlock.md) | Warning | Empty catch block swallows exceptions | No |
-| [AL1310](rules/AL1310_ExceptionLeakedInResponse.md) | Warning | Exception details leaked in HTTP response | No |
-| [AL1311](rules/AL1311_UnnecessaryLinqMaterialization.md) | Info | Unnecessary LINQ materialization | No |
-| [AL1312](rules/AL1312_ReadModifyWriteWithoutTransaction.md) | Warning | Read-modify-write without transaction | No |
-| [AL1313](rules/AL1313_CancellationTokenPropagation.md) | Info | Forward CancellationToken to invocations that support it | Yes |
-| [AL1314](rules/AL1314_UseExplicitMidpointRounding.md) | Warning | Use Math.Round/MathF.Round overload with explicit MidpointRounding | Yes |
-| [AL1400](rules/AL1400_AotTestMustReturnInt.md) | Error | Method with [AotTest] or [TrimTest] must return int | No |
-| [AL1401](rules/AL1401_AotTestExitCode100.md) | Warning | [AotTest]/[TrimTest] method should return 100 on success | No |
-| [AL1402](rules/AL1402_TrimSafeViolation.md) | Warning | [TrimSafe] code must not call methods with [RequiresUnreferencedCode] | No |
-| [AL1403](rules/AL1403_AotSafeViolation.md) | Warning | [AotSafe] code must not call methods with [RequiresDynamicCode] | No |
-| [AL1404](rules/AL1404_AotSafeCallsAotUnsafe.md) | Error | [AotSafe] code must not call [AotUnsafe] code | No |
-| [AL1405](rules/AL1405_UnnecessaryAotUnsafe.md) | Warning | Unnecessary [AotUnsafe] attribute | No |
-| [AL1406](rules/AL1406_AvoidDynamicKeyword.md) | Warning | Avoid 'dynamic' keyword in AOT-published code | No |
-| [AL1407](rules/AL1407_AvoidExpressionCompile.md) | Warning | Avoid Expression.Compile() in AOT context | No |
-| [AL1408](rules/AL1408_AvoidActivatorCreateInstance.md) | Warning | Activator.CreateInstance is not AOT-safe | No |
-| [AL1409](rules/AL1409_AvoidTypeGetType.md) | Warning | Type.GetType with dynamic name is not AOT-safe | No |
-| [AL1500](rules/AL1500_ClosedTypeHierarchySwitch.md) | Warning | Closed hierarchy match is not exhaustive | Yes |
-| [AL1501](rules/AL1501_SymbolStoredInModel.md) | Warning | Avoid storing ISymbol in source generator models | No |
-| [AL1502](rules/AL1502_UseIncrementalGenerator.md) | Warning | Use IIncrementalGenerator instead of ISourceGenerator | No |
-| [AL1503](rules/AL1503_NormalizeWhitespace.md) | Warning | Avoid NormalizeWhitespace in source generators | Yes |
-| [AL1506](rules/AL1506_ExcludeFromCodeCoverageHidesBranches.md) | Warning | Excluded code hides untested branches | No |
-| [AL1600](rules/AL1600_HardcodedPackageVersion.md) | Warning | Hardcoded package version detected | No |
-| [AL1601](rules/AL1601_VersionPropsNotImported.md) | Warning | Version.props not imported | No |
-| [AL1602](rules/AL1602_UndefinedVersionVariable.md) | Warning | Undefined version variable | No |
-| [AL1603](rules/AL1603_ToAl1605DiagnosticsAlignment.md) | Warning | Diagnostic missing from documentation | No |
-| [AL1604](rules/AL1604_ToAl1605DiagnosticsAlignment.md) | Warning | Diagnostic missing from release notes | No |
-| [AL1605](rules/AL1605_ToAl1605DiagnosticsAlignment.md) | Warning | Diagnostic documentation mismatch | No |
-| [AL1606](rules/AL1606_OutdatedMafPackageVersion.md) | Warning | Outdated MAF ecosystem package version | No |
-| [AL1700](rules/AL1700_PreferStaticLambda.md) | Warning | Anonymous function can be made static | Yes |
-| [AL1701](rules/AL1701_AvoidDateTimeNow.md) | Warning | Avoid DateTime/DateTimeOffset time accessors | Yes |
-| [AL1702](rules/AL1702_AvoidNewtonsoftJson.md) | Warning | Avoid legacy JSON library | Yes |
-| [AL1703](rules/AL1703_UseImplicitTypeWhenApparent.md) | Warning | Use implicit type when type is apparent | Yes |
+Each rule has one of two states. On is a warning or an error whose fix is a text edit, named in the last column. Off is disabled by default, with the reason in the last column; a repository that wants such a rule sets `dotnet_diagnostic.<id>.severity = warning` in its `.editorconfig`. No rule is a suggestion: a finding that no gate fails on and nobody has to fix would be a third answer. 39 rules are on and 46 are off.
+
+| ID | State | Title | Code fix | Fix, or why it is off |
+| -- | -- | -- | -- | -- |
+| [AL1000](rules/AL1000_ProhibitPrimaryConstructorParameterReassignment.md) | On (error) | Prohibit reassignment of primary constructor parameters | No | Copy the parameter into a local or a field and assign to that copy. |
+| [AL1001](rules/AL1001_DontRepeatNegatedPattern.md) | On (warning) | Don't repeat negated patterns | Yes | Delete each pair of `not`; keep one `not` when the count is odd. |
+| [AL1002](rules/AL1002_DontDivideByConstantZero.md) | On (error) | Don't divide by constant zero | No | Divide by a non-zero value, or delete the division. |
+| [AL1003](rules/AL1003_ToAl1004SpanComparison.md) | On (warning) | Use pattern matching when comparing Span with constants | Yes | Write `span is "text"` or `span is [1, 2, 3]` (`is not` for `!=`). |
+| [AL1004](rules/AL1004_ToAl1004SpanComparison.md) | On (warning) | Use SequenceEqual when comparing Span with non-constants | Yes | Write `left.SequenceEqual(right)` (`!left.SequenceEqual(right)` for `!=`). |
+| [AL1005](rules/AL1005_FieldNameConflictWithPrimaryConstructor.md) | Off | Field name conflicts with primary constructor parameter | No | Naming: the fix is a rename. A field that hides the parameter is valid C#, and nothing it does is wrong. |
+| [AL1006](rules/AL1006_ToAl1008IXmlSerializable.md) | On (error) | GetSchema should be explicitly implemented | No | Implement it explicitly: `XmlSchema? IXmlSerializable.GetSchema() => null;`. |
+| [AL1007](rules/AL1007_ToAl1008IXmlSerializable.md) | On (error) | GetSchema must return null and not be abstract | Yes | Write `XmlSchema? IXmlSerializable.GetSchema() => null;`. |
+| [AL1008](rules/AL1008_ToAl1008IXmlSerializable.md) | On (error) | Don't call IXmlSerializable.GetSchema | No | Delete the call; where a schema is needed, put `[XmlSchemaProvider("MethodName")]` on the type and call that static method. |
+| [AL1009](rules/AL1009_LockKeyword.md) | Off | Avoid lock keyword on non-Lock types | Yes | Performance preference: a `lock` on an object is correct. 6 findings in five repositories: 4 in a library that targets netstandard2.0, and 2 that lock a collection, where changing the field's type is not the fix. |
+| [AL1010](rules/AL1010_PreferPatternMatching.md) | Off | Prefer pattern matching for null and zero comparisons | Yes | Cosmetic: `x == null` and `x is null` do the same where the rule reports, because it skips types with their own `==`. 258 findings in five repositories, such as `count == 0`. |
+| [AL1011](rules/AL1011_NormalizeNullGuardStyle.md) | Off | Normalize null-guard style | Yes | Convention: `Throw.IfNull`, `ArgumentNullException.ThrowIfNull` and `?? throw` guard the same way; which one a project writes is its choice. |
+| [AL1012](rules/AL1012_CombineDeclarationWithNullCheck.md) | Off | Combine declaration with subsequent null-check | Yes | Cosmetic: merging a declaration with the null-check after it changes no behaviour. |
+| [AL1100](rules/AL1100_ToAl1104FormBinding.md) | On (error) | IFormCollection requires explicit attribute | No | Add `[FromForm]` to the `IFormCollection` parameter. |
+| [AL1101](rules/AL1101_ToAl1104FormBinding.md) | On (error) | Multiple structured form sources | No | Keep one `[FromForm]` parameter: move the others' properties into its type, or remove them. |
+| [AL1102](rules/AL1102_ToAl1104FormBinding.md) | On (error) | Mixed form collection and DTO | No | Keep either the `IFormCollection` parameter or the DTO parameter. |
+| [AL1103](rules/AL1103_ToAl1104FormBinding.md) | On (error) | Unsupported form type | No | Change the parameter to a type the form binder supports (the message says what is wrong with this one), or bind it from another source. |
+| [AL1104](rules/AL1104_ToAl1104FormBinding.md) | On (error) | Form and body conflict | No | Keep either the `[FromForm]` or the `[FromBody]` parameter. |
+| [AL1105](rules/AL1105_MissingResilienceConfiguration.md) | Off | Missing resilience configuration | No | Depends on intent: resilience can be set for all clients, in service defaults or in another method, which one registration does not show. |
+| [AL1106](rules/AL1106_MissingHealthChecks.md) | Off | Missing health checks | No | Depends on the deployment: where a service runs decides whether it exposes health checks. 3 findings in Paperless, one of them a test host. |
+| [AL1107](rules/AL1107_ConsiderConnectionString.md) | Off | Consider using configuration for connection string | No | Heuristic: the rule takes a string for a connection string by its shape, and the fix needs a configuration entry outside the code. |
+| [AL1108](rules/AL1108_MissingServiceDiscovery.md) | Off | Missing service discovery | No | Depends on intent: a fixed URL of an external service is correct. The 1 finding in five repositories was RefTrace reading the .NET release index. |
+| [AL1109](rules/AL1109_AvoidTaskRunInAspNetCore.md) | On (warning) | Avoid Task.Run in ASP.NET Core request handlers | No | Replace `await Task.Run(() => Work())` with `Work()` or `await WorkAsync()`. |
+| [AL1200](rules/AL1200_UseIsEqualTo.md) | Off | Use IsEqualTo extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1201](rules/AL1201_UseHasAttribute.md) | Off | Use HasAttribute extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1202](rules/AL1202_UseTypeHierarchy.md) | Off | Use type hierarchy extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1203](rules/AL1203_UseOperationExtensions.md) | Off | Use operation extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1204](rules/AL1204_UseOrEmpty.md) | Off | Use OrEmpty extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1205](rules/AL1205_UseToImmutableArrayOrEmpty.md) | Off | Use ToImmutableArrayOrEmpty extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1206](rules/AL1206_UseWhereNotNull.md) | Off | Use WhereNotNull extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1207](rules/AL1207_UseToDisplayStringExtensions.md) | Off | Use symbol display string extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1208](rules/AL1208_UseGuardNotNull.md) | Off | Use null-guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1209](rules/AL1209_UseTryParseExtensions.md) | Off | Use TryParse extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1210](rules/AL1210_UseStringComparisonExtensions.md) | Off | Use StringComparison extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1211](rules/AL1211_UseAttributeExtensions.md) | Off | Use attribute argument extraction extension | Yes | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1212](rules/AL1212_UseGuardNotNullOrEmpty.md) | Off | Use null-or-empty guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1213](rules/AL1213_UseGuardNotNullOrWhiteSpace.md) | Off | Use null-or-whitespace guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1214](rules/AL1214_UseGuardNotZero.md) | Off | Use zero-guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1215](rules/AL1215_UseGuardNotNegative.md) | Off | Use non-negative guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1216](rules/AL1216_UseGuardPositive.md) | Off | Use positive-guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1217](rules/AL1217_UseGuardNotEmptyGuid.md) | Off | Use empty-guid guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1218](rules/AL1218_UseGuardDefinedEnum.md) | Off | Use defined-enum guard helper | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1219](rules/AL1219_UseStringComparisonAnyExtensions.md) | Off | Use *Any* string comparison extension | No | Equivalent rewrite onto a helper of ANcpLua.Roslyn.Utilities; the reported code is correct. |
+| [AL1220](rules/AL1220_UseGuardForThrowIf.md) | Off | Use Guard.* helpers instead of throw helpers | Yes | Equivalent rewrite onto the `Guard` helpers of ANcpLua.Roslyn.Utilities; the reported guard is correct. |
+| [AL1300](rules/AL1300_ToAl1303Threading.md) | On (warning) | Avoid async void methods | No | Change the return type from `void` to `Task`. |
+| [AL1301](rules/AL1301_ToAl1303Threading.md) | On (warning) | Avoid lock on 'this' | No | Declare `private readonly Lock _gate = new();` (`object` before .NET 9) and write `lock (_gate)`. |
+| [AL1302](rules/AL1302_ToAl1303Threading.md) | On (warning) | Avoid lock on typeof(T) | No | Declare `private static readonly Lock s_gate = new();` (`object` before .NET 9) and write `lock (s_gate)`. |
+| [AL1303](rules/AL1303_ToAl1303Threading.md) | On (warning) | Avoid lock on string | No | Declare `private readonly Lock _gate = new();` (`object` before .NET 9) and write `lock (_gate)`. |
+| [AL1304](rules/AL1304_PreferAwaitUsing.md) | On (warning) | Prefer 'await using' for IAsyncDisposable | No | Write `await using` in place of `using`. |
+| [AL1305](rules/AL1305_AvoidBlockingCallsInAsync.md) | On (warning) | Avoid blocking calls in async methods | No | Replace the blocking call with its awaited form: `await task`, or the method's `Async` overload. |
+| [AL1306](rules/AL1306_SqlInterpolationInCommandText.md) | On (warning) | Avoid SQL string interpolation in CommandText | No | Replace each interpolated value with a parameter placeholder and add the value to the command's `Parameters`. |
+| [AL1307](rules/AL1307_FireAndForgetTask.md) | Off | Avoid fire-and-forget task discard | No | Depends on intent: `_ = Task` is how code says that it does not wait for a task, and awaiting it instead changes when the caller continues. |
+| [AL1308](rules/AL1308_PreferTryParse.md) | Off | Prefer TryParse over Parse | No | Depends on intent: `Parse` is right where the input is known to be valid or an exception is the wanted outcome. 13 findings in five repositories, 12 of them constants in tests and samples. |
+| [AL1309](rules/AL1309_EmptyCatchBlock.md) | Off | Empty catch block swallows exceptions | No | Rider's `EmptyGeneralCatchClause` owns a `catch` of every exception. The 22 findings in five repositories all named the exception type or filtered with `when`, such as `catch (OperationCanceledException)`: code that says what it ignores. |
+| [AL1310](rules/AL1310_ExceptionLeakedInResponse.md) | On (warning) | Exception details leaked in HTTP response | No | Return a fixed message to the client and write the exception to the log. |
+| [AL1311](rules/AL1311_UnnecessaryLinqMaterialization.md) | Off | Unnecessary LINQ materialization | No | Depends on intent: removing `ToList()` or `ToArray()` changes when and how often the query runs. |
+| [AL1312](rules/AL1312_ReadModifyWriteWithoutTransaction.md) | Off | Read-modify-write without transaction | No | Heuristic: the rule reads method names, and a transaction that the caller opened is out of its sight. |
+| [AL1313](rules/AL1313_CancellationTokenPropagation.md) | Off | Forward CancellationToken to invocations that support it | Yes | CA2016, on in the shared rule set, owns a call that passes no token. Beyond that the rule reports calls that pass another token on purpose, such as `StopAsync(CancellationToken.None)` in a test (48 findings in five repositories). |
+| [AL1314](rules/AL1314_UseExplicitMidpointRounding.md) | Off | Use Math.Round/MathF.Round overload with explicit MidpointRounding | Yes | Depends on intent: which rounding mode is right is a decision of the calculation, and the rule's own fix keeps today's result. |
+| [AL1400](rules/AL1400_AotTestMustReturnInt.md) | On (error) | Method with [AotTest] or [TrimTest] must return int | No | Change the return type to `int` and return 100 for success. |
+| [AL1401](rules/AL1401_AotTestExitCode100.md) | On (warning) | [AotTest]/[TrimTest] method should return 100 on success | No | Return 100 on the success path. |
+| [AL1402](rules/AL1402_TrimSafeViolation.md) | On (warning) | [TrimSafe] code must not call methods with [RequiresUnreferencedCode] | No | Replace the call with a trim-compatible API, or remove `[TrimSafe]` from the calling method. |
+| [AL1403](rules/AL1403_AotSafeViolation.md) | On (warning) | [AotSafe] code must not call methods with [RequiresDynamicCode] | No | Replace the call with an AOT-compatible API, or remove `[AotSafe]` from the calling method. |
+| [AL1404](rules/AL1404_AotSafeCallsAotUnsafe.md) | On (error) | [AotSafe] code must not call [AotUnsafe] code | No | Replace the call with an AOT-compatible API, or remove `[AotSafe]` from the calling method. |
+| [AL1405](rules/AL1405_UnnecessaryAotUnsafe.md) | Off | Unnecessary [AotUnsafe] attribute | No | Absence of evidence: the rule knows a list of AOT-unsafe patterns, and code outside that list can still need `[AotUnsafe]`. |
+| [AL1406](rules/AL1406_AvoidDynamicKeyword.md) | On (warning) | Avoid 'dynamic' keyword in AOT-published code | No | Replace `dynamic` with a static type: an interface, a generic type parameter, or a pattern match such as `if (value is KnownType typed)`. |
+| [AL1407](rules/AL1407_AvoidExpressionCompile.md) | Off | Avoid Expression.Compile() in AOT context | No | Performance preference, and the fix is a redesign (a source generator or hand-written code), not a text edit. |
+| [AL1408](rules/AL1408_AvoidActivatorCreateInstance.md) | Off | Activator.CreateInstance is not AOT-safe | No | Reports with or without `PublishAot`; the .NET SDK's trim and AOT analyzers own the concern where a project sets `IsAotCompatible`. 3 findings in five repositories, all in tests. |
+| [AL1409](rules/AL1409_AvoidTypeGetType.md) | Off | Type.GetType with dynamic name is not AOT-safe | No | Reports with or without `PublishAot`; the .NET SDK's trim and AOT analyzers own the concern where a project sets `IsAotCompatible`. 5 findings in five repositories, all in tests and test helpers. |
+| [AL1500](rules/AL1500_ClosedTypeHierarchySwitch.md) | On (warning) | Closed hierarchy match is not exhaustive | Yes | Add one switch arm, case label or `Match` handler for each type the message lists. |
+| [AL1501](rules/AL1501_SymbolStoredInModel.md) | Off | Avoid storing ISymbol in source generator models | No | The rule cannot tell a generator's pipeline model from state an analyzer keeps for one compilation. The 4 findings in five repositories were caches and a visitor in ANcpLua.Roslyn.Utilities, among them `TypeCache`. |
+| [AL1502](rules/AL1502_UseIncrementalGenerator.md) | Off | Use IIncrementalGenerator instead of ISourceGenerator | No | The fix is a rewrite of the generator onto the incremental pipeline, not a text edit. |
+| [AL1503](rules/AL1503_NormalizeWhitespace.md) | Off | Avoid NormalizeWhitespace in source generators | Yes | Performance preference: `NormalizeWhitespace` produces correct source. |
+| [AL1506](rules/AL1506_ExcludeFromCodeCoverageHidesBranches.md) | On (warning) | Excluded code hides untested branches | No | Remove `[ExcludeFromCodeCoverage]`, or add a `Justification` that says why no test can run the code. |
+| [AL1600](rules/AL1600_HardcodedPackageVersion.md) | On (warning) | Hardcoded package version detected | No | Replace the literal version with the `$(Variable)` the message names, defined in `Version.props`. |
+| [AL1601](rules/AL1601_VersionPropsNotImported.md) | On (warning) | Version.props not imported | No | Add `<Import Project="$(MSBuildThisFileDirectory)Version.props" />` inside the `<Project>` element of `Directory.Build.props`. |
+| [AL1602](rules/AL1602_UndefinedVersionVariable.md) | On (warning) | Undefined version variable | No | Define the variable in `Version.props`. |
+| [AL1603](rules/AL1603_ToAl1605DiagnosticsAlignment.md) | On (warning) | Diagnostic missing from documentation | No | Add the diagnostic to the documentation file the message names. |
+| [AL1604](rules/AL1604_ToAl1605DiagnosticsAlignment.md) | On (warning) | Diagnostic missing from release notes | No | Add a row for the diagnostic to `AnalyzerReleases.Unshipped.md`. |
+| [AL1605](rules/AL1605_ToAl1605DiagnosticsAlignment.md) | On (warning) | Diagnostic documentation mismatch | No | Change the documentation to the title, severity and category of the descriptor. |
+| [AL1606](rules/AL1606_OutdatedMafPackageVersion.md) | On (warning) | Outdated MAF ecosystem package version | No | Change the package's version to the one the message names, or a newer one. |
+| [AL1700](rules/AL1700_PreferStaticLambda.md) | On (warning) | Anonymous function can be made static | Yes | Add `static` in front of the anonymous function. |
+| [AL1701](rules/AL1701_AvoidDateTimeNow.md) | On (warning) | Avoid DateTime/DateTimeOffset time accessors | Yes | Replace the accessor with the call the message names, such as `TimeProvider.System.GetUtcNow()`, or with a call on an injected `TimeProvider`. |
+| [AL1702](rules/AL1702_AvoidNewtonsoftJson.md) | Off | Avoid legacy JSON library | Yes | The fix is a migration, not a text edit: System.Text.Json differs from Newtonsoft.Json in naming, null handling and converters. A repository that wants the package gone bans it; ANcpLua.NET.Sdk has a banned-symbols list for that. |
+| [AL1703](rules/AL1703_UseImplicitTypeWhenApparent.md) | Off | Use implicit type when type is apparent | Yes | Cosmetic: `var` and the written type compile to the same code. |
 
 ## Removed rules
 
@@ -126,7 +128,7 @@ Set `<AlAnalysisMode>` in your csproj to switch the whole `AL10xx`–`AL17xx` ba
 
 | Value | Behavior |
 | -- | -- |
-| `Default` | Every rule at its descriptor-declared default severity. Useful to override an ambient stricter config (incl. ANcpLua.NET.Sdk's bundled profile). |
+| `Default` | Every rule in its default state: on at `warning` or `error`, off at `none`. Each key has its fix line or its reason above it. Useful to reset an ambient config that says otherwise. |
 | `AllAsErrors` | Every AL rule promoted to error. Use for strict CI. |
 | `Disabled` | Every AL rule silenced. |
 | _(unset)_ | No editorconfig injection. Inside an ANcpLua.NET.Sdk consumer, the SDK's bundled editorconfig still applies; outside it, descriptor severities apply. |
@@ -135,7 +137,7 @@ The property is exposed via the analyzer NuGet's `buildTransitive/ANcpLua.Analyz
 
 ## See also
 
-- [Per-rule pages](rules/) — one markdown file per `AL10xx`–`AL17xx` rule with severity, category, code-fix status, and description.
+- [Per-rule pages](rules/) — one markdown file per `AL10xx`–`AL17xx` rule with state, fix line or reason, category, code-fix status, and description.
 - [Editorconfig profiles](editorconfig/) — three drop-in severity profiles: `Default`, `AllRulesAsErrors`, `AllRulesDisabled`. Same content ships inside the NuGet under `buildTransitive/editorconfig/`.
 - [SARIF rule manifest](ANcpLua.Analyzers.sarif) — SARIF v2.1.0 catalog of every `AL10xx`–`AL17xx` rule (id, name, severity, category, helpUri). Consume from Sonar bridges, GitHub Advanced Security uploads, or IDE rule-catalog tools.
 - [Migration catalog](migration-catalog.md) — the `AL0xxx` → `AL1xxx` rename map from the 2.0.0 break. Use to resolve stale `dotnet_diagnostic.AL0xxx.severity = …` editorconfig entries.

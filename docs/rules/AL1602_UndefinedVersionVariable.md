@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `VersionManagement` |
 | Code fix | No |
 | Analyzer | `Al1602UndefinedVersionVariableAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Define the variable in `Version.props`.
 
 ## Description
 

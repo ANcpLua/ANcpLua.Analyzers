@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1402TrimSafeViolationAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace the call with a trim-compatible API, or remove `[TrimSafe]` from the calling method.
 
 ## Description
 

@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1310ExceptionLeakedInResponseAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Return a fixed message to the client and write the exception to the log.
 
 ## Description
 

@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `VersionManagement` |
 | Code fix | No |
 | Analyzer | `Al1603ToAl1605DiagnosticsAlignmentAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Add the diagnostic to the documentation file the message names.
 
 ## Description
 

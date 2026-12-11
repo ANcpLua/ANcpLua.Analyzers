@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Roslyn Utilities` |
 | Code fix | Yes |
 | Analyzer | `Al1503NormalizeWhitespaceAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+Performance preference: `NormalizeWhitespace` produces correct source.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1503.severity = warning`.
 
 ## Description
 

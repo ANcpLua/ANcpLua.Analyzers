@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1404AotSafeCallsAotUnsafeAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace the call with an AOT-compatible API, or remove `[AotSafe]` from the calling method.
 
 ## Description
 

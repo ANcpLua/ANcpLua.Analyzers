@@ -104,7 +104,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1005_FieldNameConflictWithPrimaryConstructor.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Design"
@@ -172,7 +173,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1009_LockKeyword.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Threading"
@@ -189,7 +191,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1010_PreferPatternMatching.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Style"
@@ -206,7 +209,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1011_NormalizeNullGuardStyle.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Style"
@@ -223,7 +227,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1012_CombineDeclarationWithNullCheck.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Style"
@@ -325,7 +330,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1105_MissingResilienceConfiguration.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "ASP.NET Core"
@@ -342,7 +348,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1106_MissingHealthChecks.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "ASP.NET Core"
@@ -359,7 +366,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1107_ConsiderConnectionString.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Configuration"
@@ -376,7 +384,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1108_MissingServiceDiscovery.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "ASP.NET Core"
@@ -410,7 +419,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1200_UseIsEqualTo.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -427,7 +437,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1201_UseHasAttribute.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -444,7 +455,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1202_UseTypeHierarchy.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -461,7 +473,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1203_UseOperationExtensions.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -478,7 +491,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1204_UseOrEmpty.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -495,7 +509,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1205_UseToImmutableArrayOrEmpty.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -512,7 +527,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1206_UseWhereNotNull.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -529,7 +545,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1207_UseToDisplayStringExtensions.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -546,7 +563,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1208_UseGuardNotNull.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -563,7 +581,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1209_UseTryParseExtensions.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -580,7 +599,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1210_UseStringComparisonExtensions.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -597,7 +617,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1211_UseAttributeExtensions.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -614,7 +635,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1212_UseGuardNotNullOrEmpty.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -631,7 +653,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1213_UseGuardNotNullOrWhiteSpace.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -648,7 +671,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1214_UseGuardNotZero.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -665,7 +689,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1215_UseGuardNotNegative.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -682,7 +707,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1216_UseGuardPositive.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -699,7 +725,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1217_UseGuardNotEmptyGuid.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -716,7 +743,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1218_UseGuardDefinedEnum.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -733,7 +761,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1219_UseStringComparisonAnyExtensions.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -750,7 +779,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1220_UseGuardForThrowIf.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -886,7 +916,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1307_FireAndForgetTask.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Reliability"
@@ -903,7 +934,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1308_PreferTryParse.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Reliability"
@@ -920,7 +952,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1309_EmptyCatchBlock.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Reliability"
@@ -954,7 +987,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1311_UnnecessaryLinqMaterialization.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Usage"
@@ -971,7 +1005,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1312_ReadModifyWriteWithoutTransaction.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Reliability"
@@ -988,7 +1023,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1313_CancellationTokenPropagation.md",
               "defaultConfiguration": {
-                "level": "note"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Reliability"
@@ -1005,7 +1041,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1314_UseExplicitMidpointRounding.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Reliability"
@@ -1107,7 +1144,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1405_UnnecessaryAotUnsafe.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "AOT Testing"
@@ -1141,7 +1179,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1407_AvoidExpressionCompile.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "AOT Testing"
@@ -1158,7 +1197,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1408_AvoidActivatorCreateInstance.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "AOT Testing"
@@ -1175,7 +1215,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1409_AvoidTypeGetType.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "AOT Testing"
@@ -1209,7 +1250,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1501_SymbolStoredInModel.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -1226,7 +1268,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1502_UseIncrementalGenerator.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -1243,7 +1286,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1503_NormalizeWhitespace.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Roslyn Utilities"
@@ -1430,7 +1474,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1702_AvoidNewtonsoftJson.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Usage"
@@ -1447,7 +1492,8 @@
               },
               "helpUri": "https://github.com/ANcpLua/ANcpLua.Analyzers/blob/main/docs/rules/AL1703_UseImplicitTypeWhenApparent.md",
               "defaultConfiguration": {
-                "level": "warning"
+                "level": "warning",
+                "enabled": false
               },
               "properties": {
                 "category": "Style"

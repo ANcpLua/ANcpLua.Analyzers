@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1100ToAl1104FormBindingAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Add `[FromForm]` to the `IFormCollection` parameter.
 
 ## Description
 

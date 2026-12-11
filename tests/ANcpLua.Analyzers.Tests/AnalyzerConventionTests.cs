@@ -58,6 +58,22 @@ public sealed partial class AnalyzerConventionTests {
     ///   <c>./build.sh CheckDocs</c>; this test catches SOURCE drift (typo, duplicate,
     ///   leak into a sibling-package band) at CI on every PR. Mandatory.
     /// </summary>
+    /// <summary>
+    ///   Each rule has one of two states: on (enabled, Warning or Error) with a fix line, or off
+    ///   (disabled) with a reason. <c>RuleStateCatalog</c> holds the lines, and a descriptor at
+    ///   Info or Hidden, a suggestion nobody has to act on, fails here and in <c>--check</c>.
+    /// </summary>
+    [Fact]
+    public void EveryRule_IsOnWithAFixLineOrOffWithAReason() {
+        var descriptors = GetAllAnalyzers()
+            .SelectMany(static pair => pair.Instance.SupportedDiagnostics)
+            .DistinctBy(static d => d.Id)
+            .ToList();
+
+        descriptors.Should().NotBeEmpty();
+        RuleStateCatalog.Validate(descriptors).Should().BeNull();
+    }
+
     [Fact]
     public void AlIdMigrationCatalog_StructuralInvariants_Hold() {
         AlIdMigrationCatalog.Validate();

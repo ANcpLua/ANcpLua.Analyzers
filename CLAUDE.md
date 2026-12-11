@@ -91,12 +91,18 @@ in every configuration.
   holds rules whose fix is such an edit, and the second run shows whether the
   fix brought a new finding.
 - `.editorconfig` holds what this repository decides otherwise, with the reason
-  in a comment above the key. On 2026-12-10 that is the layout of the code
+  in a comment above the key. On 2026-12-11 that is the layout of the code
   (braces on the line of their statement, one alphabetical group of usings) and
-  the severities of the `AL` rules on this repository's own code. A style option
-  written as `value:severity` lowers its rule in a build even where a
-  `dotnet_diagnostic` key says `warning` or `error` (probed on SDK 11.0.101,
-  2026-12-10, with IDE0066), so options here carry no suffix.
+  nothing else. A style option written as `value:severity` lowers its rule in a
+  build even where a `dotnet_diagnostic` key says `warning` or `error` (probed on
+  SDK 11.0.101, 2026-12-10, with IDE0066), so options here carry no suffix.
+- The `AL` rules apply to this repository's code in the package's own default
+  states (see "Two States"): `Directory.Build.props` adds the generated
+  `docs/editorconfig/Default.editorconfig` as a global file (`global_level` 50).
+  The analyzers that run are the release the SDK injects, and the SDK's own
+  severity file for them (`global_level` 13) can be behind `main`. After a
+  change of a rule's state, regenerate the docs before the build, because the
+  build reads the profile on disk.
 - A `NoWarn` hides a line from the build and from `ref warnings` alike. None is left since
   2026-12-11: the last one, RS1041, stood for a `net11.0` build of `ANcpLua.Analyzers` that nothing
   shipped, and that target is gone. An entry for a line from outside this repository's code is
@@ -237,7 +243,12 @@ Rule ID | Category | Severity | Notes
 AL1XXX | Usage | Warning | Al1xxxDescriptiveNameAnalyzer
 ```
 
-Severity names in release files: `Error`, `Warning`, `Info`, `Disabled`.
+Severity names in release files: `Error`, `Warning`, `Disabled`. A rule that
+is off is `Disabled`; a change of state is a row under `### Changed Rules`.
+
+Each new diagnostic also needs its entry in `RuleStateCatalog` (docs-generator
+tool): `Fix(id, text)` for a rule that is on, `Off(id, reason)` for one that is
+off.
 
 Generated surfaces:
 
@@ -271,7 +282,7 @@ passes `-p:AlHelpLinkRef=<tag>`, read by `RuleDocs.HelpLinkRef`.
 source for `docs/migration-catalog.md`. Do not keep a second hand-maintained
 renumber plan beside it.
 
-## Categories And Severity
+## Categories
 
 Known categories from `ANcpLua.Roslyn.Utilities` include:
 
@@ -294,21 +305,40 @@ DiagnosticCategories.RoslynUtilities
 The OpenTelemetry category may exist in the shared helper surface, but this repo
 should not add OTel semantic-convention rules without an explicit request.
 
-Severity choices:
+## Two States
 
-```csharp
-DiagnosticSeverity.Error    // build-breaking
-DiagnosticSeverity.Warning  // build-visible
-DiagnosticSeverity.Info     // IDE/info profile
-```
+Each rule is on or off, as in the shared rule set (decided 2026-12-10 by the
+orchestrator of the diagnostics work, the set's open question Q2, because an
+agent cannot act on a suggestion and no warning is to mean nothing to do).
 
-Named aliases are also available:
+- **On:** enabled by default at `DiagnosticSeverity.Warning` or `.Error`, with a
+  fix line that names the text edit.
+- **Off:** `isEnabledByDefault: false` at `DiagnosticSeverity.Warning`, with the
+  reason. A repository that wants the rule sets its severity in `.editorconfig`.
+- No descriptor is `Info` or `Hidden`, and the aliases of
+  `ANcpLua.Roslyn.Utilities` (`DiagnosticSeverities.Suggestion` is a warning,
+  `HiddenByDefault` is `Info`) are not used here, so the code says what a
+  consumer gets.
 
-```csharp
-DiagnosticSeverities.RequiredFix
-DiagnosticSeverities.Suggestion
-DiagnosticSeverities.HiddenByDefault
-```
+A rule is on when it meets all four criteria of the set's spec
+(`docs/specs/shared-rule-set.md` in `ANcpLua/ANcpLua.NET.Sdk`, "The curation by
+family"): it reports a defect or moves code toward exhaustive matching,
+immutability and static functions; its fix is a text edit; the fix is right
+without knowing intent the code does not show; a run on some files reports it
+like a run on the solution. A rule whose purpose only works as a hint has no
+warning form and is off.
+
+The descriptor holds the state, and `RuleStateCatalog` in the docs-generator
+tool holds the fix line or the reason. `--check` and
+`AnalyzerConventionTests.EveryRule_IsOnWithAFixLineOrOffWithAReason` fail when a
+rule has no entry or the two disagree. The lines go into the rule pages, the
+index and `docs/editorconfig/Default.editorconfig`, whose keys are `warning`,
+`error` or `none`. On 2026-12-11, 39 rules are on (12 errors) and 46 are off;
+the commit that introduced the states has the evidence for each decision
+(findings of all 85 rules on five repositories).
+
+Tests of a rule that is off stay: `AnalyzerTest<T>` enables the analyzer's
+diagnostics whatever their default.
 
 Changing diagnostic severity, ID, category, or removing a diagnostic is
 consumer-visible and must be treated as release-surface work.
@@ -457,7 +487,8 @@ Use `$$"""` raw interpolation when inserting `{{StubConstant}}`.
 5. Add release row.
 6. Add analyzer tests with positive and negative cases.
 7. Add code fix provider and code fix tests only when a safe edit exists.
-8. Regenerate/check docs with `tools/ANcpLua.Analyzers.DocsGenerator`.
+8. Add the `RuleStateCatalog` entry (see "Two States"), then regenerate/check
+   docs with `tools/ANcpLua.Analyzers.DocsGenerator`.
 9. Run Release build and focused/full analyzer tests.
 
 Anti-duplication checks:

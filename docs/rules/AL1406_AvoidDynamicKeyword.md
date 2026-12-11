@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | On (warning) |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1406AvoidDynamicKeywordAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Replace `dynamic` with a static type: an interface, a generic type parameter, or a pattern match such as `if (value is KnownType typed)`.
 
 ## Description
 

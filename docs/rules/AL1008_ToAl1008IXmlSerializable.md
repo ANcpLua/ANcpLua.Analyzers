@@ -4,11 +4,14 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Error |
+| State | On (error) |
 | Category | `Usage` |
 | Code fix | No |
 | Analyzer | `Al1006ToAl1008IXmlSerializableAnalyzer` |
-| Enabled by default | Yes |
+
+## Fix
+
+Delete the call; where a schema is needed, put `[XmlSchemaProvider("MethodName")]` on the type and call that static method.
 
 ## Description
 

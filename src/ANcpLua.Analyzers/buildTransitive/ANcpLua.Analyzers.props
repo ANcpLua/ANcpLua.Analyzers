@@ -4,10 +4,10 @@
     Severity-profile knob for consumers of ANcpLua.Analyzers.
     Set $(AlAnalysisMode) in the consuming csproj to one of:
 
-      Default      Every AL rule at its descriptor-declared default severity.
-                   Useful when ANcpLua.NET.Sdk's bundled editorconfig (or another
-                   ambient config) has tightened severities and you want this
-                   band reset to the analyzer's per-rule defaults.
+      Default      Every AL rule in its default state: on at warning or error,
+                   off at none, each key with its fix line or its reason above
+                   it. Useful when an ambient config says otherwise and you want
+                   this band reset to the package's defaults.
 
       AllAsErrors  Every AL rule promoted to error. Use for strict CI.
 

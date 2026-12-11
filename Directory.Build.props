@@ -27,4 +27,12 @@
              provided by ANcpLua.NET.Sdk (Common.props / DeterminismAndSourceLink.props) with identical
              values, so they are not re-declared here — the SDK is the single source of build policy. -->
     </PropertyGroup>
+
+    <!-- This repository's code gets the AL rules in the package's own default states: the profile
+         that the docs generator writes from the descriptors on this commit (global_level 50). The
+         SDK that builds the repository brings severities for the same rules from the release it
+         injects (Analyzer.ANcpLua.Analyzers.editorconfig, global_level 13), which can be behind. -->
+    <ItemGroup>
+        <EditorConfigFiles Include="$(MSBuildThisFileDirectory)docs/editorconfig/Default.editorconfig"/>
+    </ItemGroup>
 </Project>

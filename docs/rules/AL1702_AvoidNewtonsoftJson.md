@@ -4,11 +4,16 @@
 
 | Property | Value |
 | -- | -- |
-| Severity | Warning |
+| State | Off |
 | Category | `Usage` |
 | Code fix | Yes |
 | Analyzer | `Al1702AvoidNewtonsoftJsonAnalyzer` |
-| Enabled by default | Yes |
+
+## Why it is off
+
+The fix is a migration, not a text edit: System.Text.Json differs from Newtonsoft.Json in naming, null handling and converters. A repository that wants the package gone bans it; ANcpLua.NET.Sdk has a banned-symbols list for that.
+
+A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.AL1702.severity = warning`.
 
 ## Description
 

@@ -1,8 +1,7 @@
 # What the compiler, the .NET analyzers and Rider report as a warning is decided by the shared rule
 # set that ANcpLua.NET.Sdk brings (global.json; docs/specs/shared-rule-set.md in ANcpLua/ANcpLua.NET.Sdk).
-# This file holds the layout of this repository's code and the severities of its own rules on its
-# own code. A rule that is wrong for this repository goes here under [*.cs], with the reason in a
-# comment above the key.
+# This file holds the layout of this repository's code. A rule that is wrong for this repository
+# goes here under [*.cs], with the reason in a comment above the key.
 
 root = true
 
@@ -42,75 +41,9 @@ csharp_new_line_before_finally = false
 csharp_space_around_declaration_statements = false
 csharp_preserve_single_line_statements = true
 
-### ANcpLua.Analyzers (Dogfood Mode) ###
+#### The AL rules ####
 
-## Errors (all rules enforced during internal development) ##
-
-# AL1500 currently over-reports on Roslyn syntax tree hierarchies while dogfooding.
-dotnet_diagnostic.AL1500.severity = suggestion
-
-# AL1000: Prohibit reassignment of primary constructor params
-dotnet_diagnostic.AL1000.severity = error
-
-# AL1001: Don't repeat negated patterns
-dotnet_diagnostic.AL1001.severity = error
-
-# AL1002: Don't divide by constant zero
-dotnet_diagnostic.AL1002.severity = error
-
-# AL1003: Use pattern matching for Span constant comparison
-dotnet_diagnostic.AL1003.severity = error
-
-# AL1004: Use SequenceEqual for Span non-constant comparison
-dotnet_diagnostic.AL1004.severity = error
-
-# AL1005: Field name conflicts with primary constructor parameter
-dotnet_diagnostic.AL1005.severity = error
-
-# AL1006: GetSchema should be explicitly implemented
-dotnet_diagnostic.AL1006.severity = error
-
-# AL1007: GetSchema must return null and not be abstract
-dotnet_diagnostic.AL1007.severity = error
-
-# AL1008: Don't call IXmlSerializable.GetSchema
-dotnet_diagnostic.AL1008.severity = error
-
-# AL1009: Avoid lock keyword on non-Lock types (.NET 9+)
-dotnet_diagnostic.AL1009.severity = error
-
-# AL1010: Prefer pattern matching for null/zero comparisons
-dotnet_diagnostic.AL1010.severity = error
-
-# AL1011: Normalize null-guard style
-dotnet_diagnostic.AL1011.severity = error
-
-# AL1012: Combine declaration with subsequent null-check
-dotnet_diagnostic.AL1012.severity = error
-
-# AL1100: IFormCollection requires explicit [FromForm]
-dotnet_diagnostic.AL1100.severity = error
-
-# AL1101: Multiple structured form sources
-dotnet_diagnostic.AL1101.severity = error
-
-# AL1102: Mixed form collection and DTO
-dotnet_diagnostic.AL1102.severity = error
-
-# AL1103: Unsupported form type
-dotnet_diagnostic.AL1103.severity = error
-
-# AL1104: Form and body conflict
-dotnet_diagnostic.AL1104.severity = error
-
-# AL1700: Prefer static lambda
-dotnet_diagnostic.AL1700.severity = error
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Test project
-# ═══════════════════════════════════════════════════════════════════════════
-[tests/**/*.cs]
-
-# AL1408: AnalyzerConventionTests instantiates every analyzer type through
-# Activator.CreateInstance; reflection over the analyzer assembly is the point of that test.
-dotnet_diagnostic.AL1408.severity = none
+# This repository's code gets the AL rules in the package's default states, on or off, from
+# docs/editorconfig/Default.editorconfig, which Directory.Build.props adds as a global file. No key
+# here changes one of them (2026-12-11). A rule that is wrong for this repository goes here, with
+# the reason in a comment above the key.
