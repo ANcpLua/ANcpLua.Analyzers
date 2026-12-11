@@ -1,6 +1,9 @@
 <Project Sdk="ANcpLua.NET.Sdk">
     <PropertyGroup>
-        <TargetFrameworks>net11.0;netstandard2.0</TargetFrameworks>
+        <!-- A compiler extension targets netstandard2.0 (RS1041), and that assembly is what the package
+             holds. The plural property keeps the output folder name (release_netstandard2.0) that the
+             pack target below and the after-build guard of the code-fix project are written for. -->
+        <TargetFrameworks>netstandard2.0</TargetFrameworks>
 
         <!-- REQUIRED: Break circular dependency (SDK auto-injects this analyzer) -->
         <PackageId>Dummy</PackageId>
@@ -31,13 +34,6 @@
              workflow passes the release tag, so a released package links to the pages at its own
              tag; every other build links to main. -->
         <AlHelpLinkRef Condition="'$(AlHelpLinkRef)' == ''">main</AlHelpLinkRef>
-    </PropertyGroup>
-
-    <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
-        <!-- RS1041 (a compiler extension targets netstandard2.0) reports every analyzer of the net11.0
-             build. That build is for the tests and the docs tool; the package holds the netstandard2.0
-             assemblies only (_AddAnalyzersToPackage below). -->
-        <NoWarn>$(NoWarn);RS1041</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>

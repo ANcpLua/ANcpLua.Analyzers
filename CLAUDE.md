@@ -97,11 +97,11 @@ in every configuration.
   written as `value:severity` lowers its rule in a build even where a
   `dotnet_diagnostic` key says `warning` or `error` (probed on SDK 11.0.101,
   2026-12-10, with IDE0066), so options here carry no suffix.
-- A `NoWarn` hides a line from the build and from `ref warnings` alike. One is
-  left (2026-12-10): RS1041 for the `net11.0` build of `ANcpLua.Analyzers`, with
-  its reason beside it. An entry for a line from outside this repository's code
-  is fixed at its cause instead, as `InjectTimeProviderPolyfill` does for RS0030
-  in the polyfill package's `TimeProvider.cs`.
+- A `NoWarn` hides a line from the build and from `ref warnings` alike. None is left since
+  2026-12-11: the last one, RS1041, stood for a `net11.0` build of `ANcpLua.Analyzers` that nothing
+  shipped, and that target is gone. An entry for a line from outside this repository's code is
+  fixed at its cause instead, as `InjectTimeProviderPolyfill` does for RS0030 in the polyfill
+  package's `TimeProvider.cs`.
 - jb 2026.3.1 reports `condition ? dictionary : [with(comparer)]` as compiler
   errors although the compiler accepts it (2026-12-10: AL1603 and AL1606 held
   that form; `Dictionary<,> d = [with(comparer)]` outside a conditional was
@@ -502,8 +502,8 @@ version equal to the one in `global.json`.
 
 ## Toolchain
 
-.NET SDK 11.0.101 (`global.json`), `net11.0` plus `netstandard2.0` for the shipped
-assemblies, Roslyn `Microsoft.CodeAnalysis` 5.12.0. Compiling against 5.12.0 sets
+.NET SDK 11.0.101 (`global.json`). The two shipped assemblies target `netstandard2.0` and nothing
+else (since 2026-12-11; the tests and the docs tool, both `net11.0`, load those assemblies). Roslyn `Microsoft.CodeAnalysis` 5.12.0. Compiling against 5.12.0 sets
 the consumer floor: a compiler older than 5.12 (every .NET 10 SDK) reports CS9057
 and runs none of the rules. The C# 15 APIs `ITypeSymbol.IsUnion`, `IsClosed`,
 `GetClosedDerivedTypeInfo` and `UnionCaseTypes` are stable in 5.12.0 and need no

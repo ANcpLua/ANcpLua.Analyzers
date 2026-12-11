@@ -1,6 +1,7 @@
 <Project Sdk="ANcpLua.NET.Sdk">
     <PropertyGroup>
-        <TargetFrameworks>net11.0;netstandard2.0</TargetFrameworks>
+        <!-- As in ANcpLua.Analyzers.csproj: the one target is the assembly the package holds. -->
+        <TargetFrameworks>netstandard2.0</TargetFrameworks>
 
         <!-- Prevent this from being packaged separately -->
         <PackageId>Dummy.CodeFixes</PackageId>
@@ -63,10 +64,10 @@
         * _AlInsideConsistencyCheck: recursion-break. The nested `dotnet run` rebuilds the
           DocsGenerator, which transitively re-evaluates this csproj. Without the sentinel,
           AfterBuild fires inside the nested build and detonates into duplicated errors.
-        * Outer build only: this project multi-targets (net11.0;netstandard2.0). The outer
-          (cross-targeting) build finishes after both inner builds, so the nested build of the
-          generator finds this project and the analyzer project up to date instead of racing the
-          inner builds for their obj/ and bin/ files, and the guard runs once per `dotnet build`.
+        * Outer build only: this project sets TargetFrameworks, so it has an outer (cross-targeting)
+          build that finishes after the inner one. The nested build of the generator then finds this
+          project and the analyzer project up to date instead of racing the inner build for their
+          obj/ and bin/ files, and the guard runs once per `dotnet build`.
 
       Opt out with -p:SkipAnalyzerConsistencyCheck=true during inner-loop iteration.
       CI must leave it on.
