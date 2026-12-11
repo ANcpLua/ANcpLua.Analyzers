@@ -583,7 +583,7 @@ Rules before touching versions:
 - A push to `main` publishes when the diff since the last release touches
   anything outside `docs/**/*.md`, `docs/ANcpLua.Analyzers.sarif`, `tests/`, `tools/`,
   `.github/`, `CHANGELOG.md`,
-  `dotnet-tools.json`, `verify-published-versions.ps1`, `renovate.json` and the
+  `dotnet-tools.json`, `verify-published-versions.ps1`, `renovate.json`, `nuget.config` and the
   agent instruction files. A change of the `"ANcpLua.NET.Sdk"` line in `global.json`
   alone does not count: the SDK builds this repository, and if its bump published,
   SDK → Analyzers → SDK would release in a loop (2026-12-10). The bump ships with the

@@ -141,7 +141,7 @@ jobs:
           # (2026-12-10). The bump rides along with the next change that reaches the package.
           changed=$(git diff --name-only -I '"ANcpLua\.NET\.Sdk":' "${last:-$(git hash-object -t tree /dev/null)}" HEAD -- . \
             ':(exclude,glob)docs/**/*.md' ':!docs/ANcpLua.Analyzers.sarif' ':!tests' ':!tools' ':!.github' ':!renovate.json' ':!dotnet-tools.json' \
-            ':!verify-published-versions.ps1' ':!CHANGELOG.md' \
+            ':!verify-published-versions.ps1' ':!CHANGELOG.md' ':!nuget.config' \
             ':(exclude,glob)**/CLAUDE.md' ':(exclude,glob)**/GEMINI.md' ':(exclude,glob)**/AGENTS.md')
           if [ -z "$changed" ]; then
             echo "::notice::Nothing to publish: no change since $last reaches the package."
