@@ -53,11 +53,11 @@ internal static class IndexDocsRenderer
     {
         sb.AppendLine("## Diagnostics");
         sb.AppendLine();
-        sb.AppendLine("Each ID links to a per-rule page under [`docs/rules/`](rules/) with state, fix line or reason, category, code-fix status, and description. The descriptor's `HelpLinkUri` points to the same page, so IDE Quick-Fix \"Show error help\" lands on the focused rule, not on this index. Releases up to 3.0.0 link to the page on `main`; releases built by the publish workflow after that link to the page at their own tag.");
+        sb.AppendLine("Each ID links to a per-rule page under [`docs/rules/`](rules/) with severity, fix line, category, code-fix status, and description. The descriptor's `HelpLinkUri` points to the same page, so IDE Quick-Fix \"Show error help\" lands on the focused rule, not on this index. Releases up to 3.0.0 link to the page on `main`; releases built by the publish workflow after that link to the page at their own tag.");
         sb.AppendLine();
-        sb.AppendLine(CultureInfo.InvariantCulture, $"Each rule has one of two states. On is a warning or an error whose fix is a text edit, named in the last column. Off is disabled by default, with the reason in the last column; a repository that wants such a rule sets `dotnet_diagnostic.<id>.severity = warning` in its `.editorconfig`. No rule is a suggestion: a finding that no gate fails on and nobody has to fix would be a third answer. {descriptors.Count(static d => d.IsEnabledByDefault)} rules are on and {descriptors.Count(static d => !d.IsEnabledByDefault)} are off.");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"Every rule is on by default, a warning or an error whose fix is a text edit, named in the last column. A rule that is not worth a warning is deleted rather than kept off or lowered to a suggestion, because a finding that no gate fails on and nobody has to fix would mean nothing to do; see [Removed rules](#removed-rules). {descriptors.Count} rules: {descriptors.Count(static d => d.DefaultSeverity == DiagnosticSeverity.Error)} errors and {descriptors.Count(static d => d.DefaultSeverity != DiagnosticSeverity.Error)} warnings.");
         sb.AppendLine();
-        sb.AppendLine("| ID | State | Title | Code fix | Fix, or why it is off |");
+        sb.AppendLine("| ID | Severity | Title | Code fix | Fix |");
         sb.AppendLine("| -- | -- | -- | -- | -- |");
         foreach (var d in descriptors)
         {
@@ -66,7 +66,7 @@ internal static class IndexDocsRenderer
                 ? $"[{d.Id}](rules/{d.Id}_{SymbolicNaming.ToSymbolicName(className)}.md)"
                 : d.Id;
             var line = RuleStateCatalog.Find(d.Id)?.Text ?? "";
-            sb.AppendLine(CultureInfo.InvariantCulture, $"| {link} | {RulePageRenderer.StateCell(d)} | {MarkdownFormatting.Escape(d.Title.ToString(CultureInfo.InvariantCulture))} | {fix} | {line.Replace("|", "\\|", StringComparison.Ordinal)} |");
+            sb.AppendLine(CultureInfo.InvariantCulture, $"| {link} | {RuleStateCatalog.SeverityToken(d)} | {MarkdownFormatting.Escape(d.Title.ToString(CultureInfo.InvariantCulture))} | {fix} | {line.Replace("|", "\\|", StringComparison.Ordinal)} |");
         }
     }
 

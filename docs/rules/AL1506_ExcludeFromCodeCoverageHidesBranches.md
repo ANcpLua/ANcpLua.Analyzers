@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `Design` |
 | Code fix | No |
 | Analyzer | `Al1506ExcludeFromCodeCoverageHidesBranchesAnalyzer` |

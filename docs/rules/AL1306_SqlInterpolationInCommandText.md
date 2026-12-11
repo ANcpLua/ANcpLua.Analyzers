@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1306SqlInterpolationInCommandTextAnalyzer` |

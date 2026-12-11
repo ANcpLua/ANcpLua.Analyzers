@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `Design` |
 | Code fix | Yes |
 | Analyzer | `Al1500ClosedTypeHierarchySwitchAnalyzer` |

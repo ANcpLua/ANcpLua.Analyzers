@@ -9,7 +9,7 @@ namespace ANcpLua.Analyzers.Tests;
 ///     The analyzer is gated on MSBuild <c>PublishAot=true</c> or <c>IsAotCompatible=true</c>.
 ///     In unit tests without a .globalconfig the properties aren't set, so the analyzer correctly
 ///     produces no diagnostics. The positive case (AOT project using dynamic) is verified by
-///     build-time integration tests — same pattern as AL1407.
+///     build-time integration tests.
 /// </remarks>
 public sealed partial class Al1406AvoidDynamicKeywordTests : AnalyzerTestBase {
     [Fact]

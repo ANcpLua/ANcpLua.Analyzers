@@ -28,22 +28,16 @@ internal static class RulePageRenderer
         sb.AppendLine();
         sb.AppendLine("| Property | Value |");
         sb.AppendLine("| -- | -- |");
-        sb.AppendLine(CultureInfo.InvariantCulture, $"| State | {StateCell(descriptor)} |");
+        sb.AppendLine(CultureInfo.InvariantCulture, $"| Severity | {RuleStateCatalog.SeverityToken(descriptor)} |");
         sb.AppendLine(CultureInfo.InvariantCulture, $"| Category | `{descriptor.Category}` |");
         sb.AppendLine(CultureInfo.InvariantCulture, $"| Code fix | {codeFix} |");
         sb.AppendLine(CultureInfo.InvariantCulture, $"| Analyzer | `{className}` |");
         sb.AppendLine();
         if (RuleStateCatalog.Find(descriptor.Id) is { } state)
         {
-            sb.AppendLine(state.IsOn ? "## Fix" : "## Why it is off");
+            sb.AppendLine("## Fix");
             sb.AppendLine();
             sb.AppendLine(state.Text);
-            if (!state.IsOn)
-            {
-                sb.AppendLine();
-                sb.AppendLine(CultureInfo.InvariantCulture, $"A repository that wants the rule turns it on in its `.editorconfig`, with its reason in a comment: `dotnet_diagnostic.{descriptor.Id}.severity = warning`.");
-            }
-
             sb.AppendLine();
         }
 
@@ -57,10 +51,4 @@ internal static class RulePageRenderer
         sb.AppendLine(CultureInfo.InvariantCulture, $"- [Source: `{sourceBasename}.cs`](../../src/{RepoLayout.PackageName}/Analyzers/{sourceBasename}.cs)");
         return sb.ToString().ReplaceLineEndings("\n");
     }
-
-    // "On (warning)", "On (error)" or "Off": the two states of RuleStateCatalog.
-    public static string StateCell(DiagnosticDescriptor descriptor) =>
-        descriptor.IsEnabledByDefault
-            ? $"On ({RuleStateCatalog.SeverityToken(descriptor)})"
-            : "Off";
 }

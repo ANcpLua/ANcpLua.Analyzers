@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (error) |
+| Severity | error |
 | Category | `Design` |
 | Code fix | No |
 | Analyzer | `Al1000ProhibitPrimaryConstructorParameterReassignmentAnalyzer` |

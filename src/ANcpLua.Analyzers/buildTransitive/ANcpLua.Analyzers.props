@@ -4,10 +4,10 @@
     Severity-profile knob for consumers of ANcpLua.Analyzers.
     Set $(AlAnalysisMode) in the consuming csproj to one of:
 
-      Default      Every AL rule in its default state: on at warning or error,
-                   off at none, each key with its fix line or its reason above
-                   it. Useful when an ambient config says otherwise and you want
-                   this band reset to the package's defaults.
+      Default      Every AL rule at its default severity, warning or error,
+                   each key with its fix line above it. Useful when an ambient
+                   config says otherwise and you want this band reset to the
+                   package's defaults.
 
       AllAsErrors  Every AL rule promoted to error. Use for strict CI.
 
@@ -34,11 +34,9 @@
   <ItemGroup>
     <!-- AL1601: detects Central Package Management without an AdditionalFiles probe -->
     <CompilerVisibleProperty Include="ManagePackageVersionsCentrally" />
-    <!-- AL1406/AL1407: scope the AOT-only rules to AOT-targeting projects -->
+    <!-- AL1406: scope the AOT-only rule to AOT-targeting projects -->
     <CompilerVisibleProperty Include="PublishAot" />
     <CompilerVisibleProperty Include="IsAotCompatible" />
-    <!-- AL1011: multi-target projects keep the polyfill-free null-guard form -->
-    <CompilerVisibleProperty Include="TargetFrameworks" />
   </ItemGroup>
 
   <ItemGroup Condition=" '$(AlAnalysisMode)' == 'Default' ">

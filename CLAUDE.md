@@ -96,12 +96,12 @@ in every configuration.
   nothing else. A style option written as `value:severity` lowers its rule in a
   build even where a `dotnet_diagnostic` key says `warning` or `error` (probed on
   SDK 11.0.101, 2026-12-10, with IDE0066), so options here carry no suffix.
-- The `AL` rules apply to this repository's code in the package's own default
-  states (see "Two States"): `Directory.Build.props` adds the generated
+- The `AL` rules apply to this repository's code at the package's own default
+  severities (see "Rule States"): `Directory.Build.props` adds the generated
   `docs/editorconfig/Default.editorconfig` as a global file (`global_level` 50).
   The analyzers that run are the release the SDK injects, and the SDK's own
   severity file for them (`global_level` 13) can be behind `main`. After a
-  change of a rule's state, regenerate the docs before the build, because the
+  change of a rule's severity, regenerate the docs before the build, because the
   build reads the profile on disk.
 - A `NoWarn` hides a line from the build and from `ref warnings` alike. None is left since
   2026-12-11: the last one, RS1041, stood for a `net11.0` build of `ANcpLua.Analyzers` that nothing
@@ -243,12 +243,11 @@ Rule ID | Category | Severity | Notes
 AL1XXX | Usage | Warning | Al1xxxDescriptiveNameAnalyzer
 ```
 
-Severity names in release files: `Error`, `Warning`, `Disabled`. A rule that
-is off is `Disabled`; a change of state is a row under `### Changed Rules`.
+Severity names in release files: `Error`, `Warning`; `Disabled` is in the
+history of 3.2.0 only. A change of severity is a row under `### Changed Rules`.
 
-Each new diagnostic also needs its entry in `RuleStateCatalog` (docs-generator
-tool): `Fix(id, text)` for a rule that is on, `Off(id, reason)` for one that is
-off.
+Each new diagnostic also needs its fix line in `RuleStateCatalog` (docs-generator
+tool): `Fix(id, text)`.
 
 Generated surfaces:
 
@@ -268,14 +267,16 @@ dotnet run --project tools/ANcpLua.Analyzers.DocsGenerator --configuration Relea
 ```
 
 `AnalyzerConventionTests` validates naming, diagnostic IDs, help links, and the
-old-to-new ID migration catalog. When removing a rule, delete the analyzer,
-code fix, tests, resources, generated editorconfig/SARIF entries, README/catalog
-mentions, and migration leftovers that no longer apply; add its row under
-`### Removed Rules` in `AnalyzerReleases.Unshipped.md` and an entry in
-`RemovedRuleCatalog` (docs-generator tool), which turns its page into one that
-explains the removal. Releases up to 3.0.0 link help to `docs/rules/` on
-`main`, so those pages stay; `--check` fails when a removed rule has no entry
-(since 2026-12-07). Later releases link to their own tag: the publish workflow
+old-to-new ID migration catalog. When removing a rule (see "Rule States" for
+when), delete the analyzer, code fix, tests, resources, helpers only it used,
+generated editorconfig/SARIF entries, README/catalog mentions, and migration
+leftovers that no longer apply; add its row under `### Removed Rules` in
+`AnalyzerReleases.Unshipped.md` and an entry in `RemovedRuleCatalog`
+(docs-generator tool) with the last commit that has the rule as `RestoreFrom`,
+which turns its page into one that explains the removal and names that commit.
+The commit message and a `CHANGELOG.md` entry name the same commit. Releases up
+to 3.0.0 link help to `docs/rules/` on `main`, so those pages stay; `--check`
+fails when a removed rule has no entry (since 2026-12-07). Later releases link to their own tag: the publish workflow
 passes `-p:AlHelpLinkRef=<tag>`, read by `RuleDocs.HelpLinkRef`.
 
 `AlIdMigrationCatalog` in the docs-generator tool is the old-to-new ID mapping
@@ -305,43 +306,43 @@ DiagnosticCategories.RoslynUtilities
 The OpenTelemetry category may exist in the shared helper surface, but this repo
 should not add OTel semantic-convention rules without an explicit request.
 
-## Two States
+## Rule States
 
-Each rule is on or off, as in the shared rule set (decided 2026-12-10 by the
-orchestrator of the diagnostics work, the set's open question Q2, because an
-agent cannot act on a suggestion and no warning is to mean nothing to do).
-
-- **On:** enabled by default at `DiagnosticSeverity.Warning` or `.Error`, with a
-  fix line that names the text edit.
-- **Off:** `isEnabledByDefault: false` at `DiagnosticSeverity.Warning`, with the
-  reason. A repository that wants the rule sets its severity in `.editorconfig`.
-- No descriptor is `Info` or `Hidden`, and the aliases of
-  `ANcpLua.Roslyn.Utilities` (`DiagnosticSeverities.Suggestion` is a warning,
-  `HiddenByDefault` is `Info`) are not used here, so the code says what a
-  consumer gets.
+Every rule is on: enabled by default at `DiagnosticSeverity.Warning` or
+`.Error`, with a fix line in `RuleStateCatalog` (docs-generator tool) that names
+the text edit, as in the shared rule set, because an agent cannot act on a
+suggestion and no warning is to mean nothing to do. No descriptor is disabled,
+`Info` or `Hidden`, and the aliases of `ANcpLua.Roslyn.Utilities`
+(`DiagnosticSeverities.Suggestion` is a warning, `HiddenByDefault` is `Info`)
+are not used here, so the code says what a consumer gets.
 
 A rule is on when it meets all four criteria of the set's spec
 (`docs/specs/shared-rule-set.md` in `ANcpLua/ANcpLua.NET.Sdk`, "The curation by
 family"): it reports a defect or moves code toward exhaustive matching,
 immutability and static functions; its fix is a text edit; the fix is right
 without knowing intent the code does not show; a run on some files reports it
-like a run on the solution. A rule whose purpose only works as a hint has no
-warning form and is off.
+like a run on the solution.
 
-The descriptor holds the state, and `RuleStateCatalog` in the docs-generator
-tool holds the fix line or the reason. `--check` and
-`AnalyzerConventionTests.EveryRule_IsOnWithAFixLineOrOffWithAReason` fail when a
-rule has no entry or the two disagree. The lines go into the rule pages, the
-index and `docs/editorconfig/Default.editorconfig`, whose keys are `warning`,
-`error` or `none`. On 2026-12-11, 39 rules are on (12 errors) and 46 are off;
-the commit that introduced the states has the evidence for each decision
-(findings of all 85 rules on five repositories).
+A rule that fails them, that isn't meaningful, cohesive or useful, or that
+fails a consumer's gate without catching a real defect is deleted rather than
+kept off or tuned (steps under "Resources, Releases, And Docs"). Each rule is
+self-contained (analyzer, code fix, tests, resources, page), so it comes back by
+copying those files from the commit the removal names. The checks around the
+rules (`--check`, the convention tests, the gate) work the same way: one that a
+better check covers is replaced, not kept beside it. On 2026-12-11 that removed
+AL1700 and the 46 rules 3.2.0 had off, which no ANcpLua repository turned on;
+38 rules are on (12 errors).
 
-Tests of a rule that is off stay: `AnalyzerTest<T>` enables the analyzer's
-diagnostics whatever their default.
+`--check` and `AnalyzerConventionTests.EveryRule_IsOnWithAFixLine` fail when a
+rule has no fix line or its descriptor is disabled, `Info` or `Hidden`. The
+lines go into the rule pages, the index and
+`docs/editorconfig/Default.editorconfig`.
 
-Changing diagnostic severity, ID, category, or removing a diagnostic is
-consumer-visible and must be treated as release-surface work.
+Changing a rule's severity, ID or category, or removing a rule, is
+consumer-visible release-surface work. It has shipped with a raised minor in
+`VERSION`: 3.2 for the states of 85 rules, 3.3 for the removal of 47 (neither
+breaks a consumer's build: a severity key or `#pragma` for an ID no analyzer
+reports is ignored).
 
 ## Roslyn Utility Rules
 
@@ -412,7 +413,7 @@ var cache = new TypeCache<KnownType>(
     type => context.Compilation.GetTypeByMetadataName(KnownTypeNames[(int)type]));
 ```
 
-Adopted examples include AL1100, AL1104, AL1701, AL1202, AL1305, and AL1109;
+Adopted examples include AL1100, AL1104, AL1701, AL1305, and AL1109;
 re-grep because this list can drift.
 
 ## Test Shape
@@ -487,7 +488,7 @@ Use `$$"""` raw interpolation when inserting `{{StubConstant}}`.
 5. Add release row.
 6. Add analyzer tests with positive and negative cases.
 7. Add code fix provider and code fix tests only when a safe edit exists.
-8. Add the `RuleStateCatalog` entry (see "Two States"), then regenerate/check
+8. Add the `RuleStateCatalog` fix line (see "Rule States"), then regenerate/check
    docs with `tools/ANcpLua.Analyzers.DocsGenerator`.
 9. Run Release build and focused/full analyzer tests.
 
@@ -600,8 +601,9 @@ merges it when the SDK's CI passes; the SDK then publishes, and consumers get th
 new analyzers through their own Renovate bump of the SDK (since 2026-12-10). The
 `ANcpLuaRoslynUtilities*` pins in this repo's `Version.props` follow
 ANcpLua.Roslyn.Utilities the same way.
-`CHANGELOG.md` stops at 3.0.1; the GitHub release of each version lists its
-commits. To see what a push shipped, read the run's notice ("Published X.Y.Z from …" or "Nothing to
+`CHANGELOG.md` records the removal of rules with the commit to restore them from
+(since 3.3.0) and stops at 3.0.1 for everything else; the GitHub release of each
+version lists its commits. To see what a push shipped, read the run's notice ("Published X.Y.Z from …" or "Nothing to
 publish"; `gh run list --commit <sha> --workflow nuget-publish.yml`), or `git tag --contains <sha>`
 for the first release that carries the commit. nuget.org's flat-container index lists a new version
 some minutes after the push (ANcpLua.NET.Sdk 5.1.1 was not listed ten minutes after, 2026-12-10). A
@@ -621,8 +623,7 @@ Useful variable names:
 | AwesomeAssertions | `$(AwesomeAssertionsVersion)` |
 
 As of the current local `Version.props`, the Roslyn.Utilities chain is on the
-`5.0.x` line (built for .NET 11 and Roslyn 5.12). Do not downgrade below the line
-that contains the AL1010 `IsConstantZero` regression fix.
+`5.0.x` line (built for .NET 11 and Roslyn 5.12).
 
 ## Cross-Repo Bootstrap
 

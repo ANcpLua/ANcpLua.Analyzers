@@ -21,7 +21,7 @@
         <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
         <NeutralLanguage>en</NeutralLanguage>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <Description>85 Roslyn diagnostics for modern C# in 8 domain-banded ID ranges (AL1000–AL1799) — correctness pitfalls, ASP.NET Core/Aspire patterns, Roslyn utilities, async/threading reliability, AOT/trim safety, Roslyn-author hygiene, package versioning, and style. Includes 36 automatic code fixes.</Description>
+        <Description>38 Roslyn diagnostics for modern C# in 7 domain-banded ID ranges (AL1000–AL1799), each on by default as a warning or an error — correctness pitfalls, ASP.NET Core form binding, async/threading reliability, AOT/trim safety, Roslyn-author hygiene, package versioning, and style. Includes 6 automatic code fixes.</Description>
 
         <!-- Analyzers don't have debug symbols - disable snupkg generation -->
         <IncludeSymbols>false</IncludeSymbols>

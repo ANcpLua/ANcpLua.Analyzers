@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `Usage` |
 | Code fix | Yes |
 | Analyzer | `Al1701AvoidDateTimeNowAnalyzer` |

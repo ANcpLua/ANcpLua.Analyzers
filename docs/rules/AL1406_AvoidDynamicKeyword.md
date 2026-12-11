@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1406AvoidDynamicKeywordAnalyzer` |

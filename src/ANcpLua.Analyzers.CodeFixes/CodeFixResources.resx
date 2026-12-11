@@ -79,107 +79,11 @@
     <data name="AL1007CodeFixTitle" xml:space="preserve">
     <value>Make GetSchema return null</value>
   </data>
-    <data name="AL1011CodeFixTitle" xml:space="preserve">
-    <value>Normalize null-guard style</value>
-  </data>
-    <data name="AL1012CodeFixTitle" xml:space="preserve">
-    <value>Combine declaration with null-check</value>
-  </data>
-    <data name="AL1700CodeFixTitle" xml:space="preserve">
-    <value>Make static</value>
-  </data>
-    <data name="AL1009CodeFixTitle" xml:space="preserve">
-    <value>Use Lock type</value>
-  </data>
-    <data name="AL1010CodeFixTitle" xml:space="preserve">
-    <value>Use pattern matching</value>
-  </data>
     <data name="AL1701CodeFixTitle" xml:space="preserve">
     <value>Use TimeProvider</value>
-  </data>
-    <data name="AL1200CodeFixTitle" xml:space="preserve">
-    <value>Use IsEqualTo extension</value>
-  </data>
-    <data name="AL1203CodeFixTitle" xml:space="preserve">
-    <value>Use IsMethodNamed extension</value>
-  </data>
-    <data name="AL1203CodeFixTitleTryGetConstantValue" xml:space="preserve">
-    <value>Use TryGetConstantValue extension</value>
-  </data>
-    <data name="AL1702CodeFixTitle" xml:space="preserve">
-    <value>Use System.Text.Json</value>
-  </data>
-    <data name="AL1201CodeFixTitle" xml:space="preserve">
-    <value>Use HasAttribute extension</value>
-  </data>
-    <data name="AL1202ImplementsCodeFixTitle" xml:space="preserve">
-    <value>Use Implements extension</value>
-  </data>
-    <data name="AL1202InheritsFromCodeFixTitle" xml:space="preserve">
-    <value>Use InheritsFrom extension</value>
-  </data>
-    <data name="AL1210CodeFixTitle" xml:space="preserve">
-    <value>Use StringComparison extension</value>
-  </data>
-    <data name="AL1204CodeFixTitle" xml:space="preserve">
-    <value>Use OrEmpty extension</value>
-  </data>
-    <data name="AL1205CodeFixTitle" xml:space="preserve">
-    <value>Use ToImmutableArrayOrEmpty extension</value>
-  </data>
-    <data name="AL1206CodeFixTitle" xml:space="preserve">
-    <value>Use WhereNotNull extension</value>
-  </data>
-    <data name="AL1207CodeFixTitle" xml:space="preserve">
-    <value>Use display string extension</value>
-  </data>
-    <data name="AL1208CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.NotNull</value>
-  </data>
-    <data name="AL1209CodeFixTitle" xml:space="preserve">
-    <value>Use TryParse extension</value>
-  </data>
-<data name="AL1211CodeFixTitle" xml:space="preserve">
-    <value>Use GetConstructorArgument extension</value>
-  </data>
-    <data name="AL1212CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.NotNullOrEmpty</value>
-  </data>
-    <data name="AL1213CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.NotNullOrWhiteSpace</value>
-  </data>
-    <data name="AL1214CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.NotZero</value>
-  </data>
-    <data name="AL1215CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.NotNegative</value>
-  </data>
-    <data name="AL1216CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.Positive</value>
-  </data>
-    <data name="AL1217CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.NotEmpty</value>
-  </data>
-    <data name="AL1218CodeFixTitle" xml:space="preserve">
-    <value>Use Guard.DefinedEnum</value>
   </data>
     <!-- AL1500 Code Fix Title (ClosedTypeHierarchySwitchAnalyzer) -->
     <data name="AL1500CodeFixTitle" xml:space="preserve">
         <value>Add missing cases</value>
-    </data>
-    <!-- AL1503/AL1313 Code Fix Titles -->
-    <data name="AL1503CodeFixTitle" xml:space="preserve">
-        <value>Remove NormalizeWhitespace call</value>
-    </data>
-    <data name="AL1313CodeFixTitle" xml:space="preserve">
-        <value>Forward CancellationToken</value>
-    </data>
-    <!-- AL1220 Code Fix Title -->
-    <data name="AL1220CodeFixTitle" xml:space="preserve">
-        <value>Use Guard.* helpers from ANcpLua.Roslyn.Utilities</value>
-    </data>
-    <!-- AL1314 Code Fix Title -->
-    <data name="AL1314CodeFixTitle" xml:space="preserve">
-        <value>Add MidpointRounding.ToEven</value>
     </data>
 </root>

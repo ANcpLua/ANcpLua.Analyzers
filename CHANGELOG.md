@@ -1,7 +1,36 @@
 # Changelog
 
-Not kept after 3.0.1 (2026-12-10): every push to `main` that changes the package publishes it, and
-its GitHub release lists the commits. The entries under `[Unreleased]` shipped with 3.1.0.
+Not kept after 3.0.1 (2026-12-10) except for removed rules: every push to `main` that changes the
+package publishes it, and its GitHub release lists the commits. A removal names the last commit that
+has the rule, because the rule comes back by copying its files from there, and the page of a removed
+rule links here. The entries under `[Unreleased]` shipped with 3.1.0.
+
+## [3.3.0] - 2026-12-11
+
+### Removed
+
+47 rules, 30 code fixes and the refactoring AR0002. Each comes back by copying its analyzer, code fix,
+tests and resources from commit `b457a07`, the last commit that has them; its page under `docs/rules/`
+explains the removal.
+
+- **AL1700** (anonymous function can be made static). On by default, it failed a consumer's gate
+  without catching a defect: 46 findings in Paperless on 2026-12-11, once ANcpLua.NET.Sdk 6.0 no
+  longer lowered it to a suggestion. **AR0002** (make lambdas static in a file, project or solution)
+  went with it: it ran AL1700's analysis and had none of its own.
+- **The 46 rules that 3.2.0 had off by default**, which no ANcpLua repository turned on: AL1005,
+  AL1009–AL1012, AL1105–AL1108, AL1200–AL1220, AL1307–AL1309, AL1311–AL1314, AL1405, AL1407–AL1409,
+  AL1501–AL1503, AL1702 and AL1703. The helpers only they used (`GuardPatterns`, `GuardCodeFixes`,
+  `MappingRegistry`) and the compiler-visible `TargetFrameworks` property that AL1011 read went too.
+  The `AL1200..1299` band has no rule left.
+
+### Changed
+
+- Every rule is on by default, a warning or an error. `--check` and
+  `AnalyzerConventionTests.EveryRule_IsOnWithAFixLine` fail on a descriptor that is disabled, `Info`
+  or `Hidden`; a rule that is not worth a warning is deleted instead. The rule pages, the index and
+  `Default.editorconfig` carry only fix lines.
+- `AnalyzerReleases.Shipped.md` records the 46 changed rules of 3.2.0, which were still in
+  `AnalyzerReleases.Unshipped.md`.
 
 ## [Unreleased]
 

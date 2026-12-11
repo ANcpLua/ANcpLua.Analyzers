@@ -29,7 +29,7 @@ public static class EditorconfigRenderer
 
         yield return (Path.Combine(dir, "Default.editorconfig"),
             Render(descriptors,
-                "Each AL rule in its default state: on (warning or error) with the text edit that fixes a finding, or off (none) with the reason.",
+                "Each AL rule at its default severity, warning or error, with the text edit that fixes a finding.",
                 RuleStateCatalog.SeverityToken, withStateLines: true));
 
         yield return (Path.Combine(dir, "AllRulesAsErrors.editorconfig"),
@@ -70,13 +70,13 @@ public static class EditorconfigRenderer
         sb.AppendLine();
         foreach (var d in descriptors)
         {
-            // The Default profile carries each rule's line the way the shared rule set's files do
-            // ("# Fix:" above a rule that is on, "# Off:" above one that is off), so a reader of the
-            // package, or a generator that copies from it, has the decision beside the key.
+            // The Default profile carries each rule's fix line the way the shared rule set's files do
+            // ("# Fix:" above the key), so a reader of the package, or a generator that copies from it,
+            // has the fix beside the key.
             if (withStateLines && RuleStateCatalog.Find(d.Id) is { } state)
             {
                 sb.AppendLine(CultureInfo.InvariantCulture, $"# {d.Id}: {d.Title.ToString(CultureInfo.InvariantCulture)}");
-                sb.AppendLine(CultureInfo.InvariantCulture, $"# {RuleStateCatalog.Label(state)}: {state.Text}");
+                sb.AppendLine(CultureInfo.InvariantCulture, $"# Fix: {state.Text}");
             }
 
             sb.AppendLine(CultureInfo.InvariantCulture, $"dotnet_diagnostic.{d.Id}.severity = {severityFor(d)}");

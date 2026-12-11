@@ -58,12 +58,12 @@ public sealed class Al1000Tests : AnalyzerTest<Al1000ProhibitPrimaryConstructorP
 ## Code Fix Test Pattern
 
 ```csharp
-public sealed class Al1700CodeFixTests : CodeFixTest<Al1700PreferStaticLambdaAnalyzer, Al1700StaticLambdaCodeFixProvider> {
+public sealed class Al1001NegatedPatternCodeFixTests : CodeFixTest<Al1001DontRepeatNegatedPatternAnalyzer, Al1001SimplifyNegatedPatternCodeFixProvider> {
     [Fact]
     public Task ShouldFix() =>
         VerifyCodeFixAsync(
-            "class C { System.Action a = [|() => { }|]; }",  // Before - with diagnostic marker
-            "class C { System.Action a = static () => { }; }"); // After - expected fix result
+            "class C { bool M(object? o) => o is [|not not|] null; }",  // Before - with diagnostic marker
+            "class C { bool M(object? o) => o is null; }"); // After - expected fix result
 }
 ```
 

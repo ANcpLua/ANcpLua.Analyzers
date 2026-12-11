@@ -25,7 +25,7 @@ public abstract partial class AlAnalyzer : DiagnosticAnalyzerBase {
     ///     <see cref="RuleDocs"/> so the docs generator (which doesn't link against
     ///     <c>ANcpLua.Roslyn.Utilities</c>) can call it without resolving this class.
     /// </summary>
-    /// <param name="id">The diagnostic ID (e.g., "AL1208").</param>
+    /// <param name="id">The diagnostic ID (e.g., "AL1000").</param>
     /// <param name="category">The diagnostic category from <see cref="DiagnosticCategories"/>.</param>
     /// <param name="severity">The diagnostic severity.</param>
     /// <param name="isEnabledByDefault">Whether the diagnostic is enabled by default.</param>

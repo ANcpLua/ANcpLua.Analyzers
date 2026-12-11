@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `Threading` |
 | Code fix | No |
 | Analyzer | `Al1300ToAl1303ThreadingAnalyzer` |

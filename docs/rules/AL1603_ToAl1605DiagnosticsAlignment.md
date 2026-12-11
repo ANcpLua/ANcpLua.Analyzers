@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `VersionManagement` |
 | Code fix | No |
 | Analyzer | `Al1603ToAl1605DiagnosticsAlignmentAnalyzer` |

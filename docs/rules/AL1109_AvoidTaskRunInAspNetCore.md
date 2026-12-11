@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (warning) |
+| Severity | warning |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1109AvoidTaskRunInAspNetCoreAnalyzer` |

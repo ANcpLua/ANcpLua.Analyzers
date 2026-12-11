@@ -114,16 +114,6 @@
     <data name="AL1004AnalyzerDescription" xml:space="preserve">
     <value>When comparing Span and a non-constant, use SequenceEqual instead of equality operators, unless you want to compare addresses.</value>
   </data>
-    <!-- AL1005: Field name conflicts with primary constructor parameter -->
-    <data name="AL1005AnalyzerTitle" xml:space="preserve">
-    <value>Field name conflicts with primary constructor parameter</value>
-  </data>
-    <data name="AL1005AnalyzerMessageFormat" xml:space="preserve">
-    <value>Field '{0}' has the same name as a primary constructor parameter and hides it; rename the field (for example '_{0}') or delete the field and use the parameter directly</value>
-  </data>
-    <data name="AL1005AnalyzerDescription" xml:space="preserve">
-    <value>Field names should not conflict with primary constructor parameters to avoid shadowing and confusion. Rename the field (for example with a leading underscore), or remove the field and use the parameter directly.</value>
-  </data>
     <!-- AL1006: GetSchema should be explicitly implemented -->
     <data name="AL1006AnalyzerTitle" xml:space="preserve">
     <value>GetSchema should be explicitly implemented</value>
@@ -153,16 +143,6 @@
   </data>
     <data name="AL1008AnalyzerDescription" xml:space="preserve">
     <value>Calling GetSchema is not supported; it should always return null and isn't intended to be invoked. Remove the call; to publish a schema, apply XmlSchemaProviderAttribute to the type and call the static method it names.</value>
-  </data>
-    <!-- AL1009: Avoid lock keyword on non-Lock types -->
-    <data name="AL1009AnalyzerTitle" xml:space="preserve">
-    <value>Avoid lock keyword on non-Lock types</value>
-  </data>
-    <data name="AL1009AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Lock _lock = new()' with 'lock(_lock)' instead of 'lock(object)'. The Lock class provides better performance in .NET 9+.</value>
-  </data>
-    <data name="AL1009AnalyzerDescription" xml:space="preserve">
-    <value>The lock keyword on object/non-Lock types should be replaced with the Lock class from System.Threading.</value>
   </data>
     <!-- AL1600: Hardcoded package version -->
     <data name="AL1600AnalyzerTitle" xml:space="preserve">
@@ -224,16 +204,6 @@
     <data name="AL1104AnalyzerDescription" xml:space="preserve">
     <value>An HTTP request body can only be consumed once. Mixing [FromForm] and [FromBody] parameters in the same endpoint is not supported.</value>
   </data>
-    <!-- AL1700: Prefer static lambda -->
-    <data name="AL1700AnalyzerTitle" xml:space="preserve">
-    <value>Anonymous function can be made static</value>
-  </data>
-    <data name="AL1700AnalyzerMessageFormat" xml:space="preserve">
-    <value>Anonymous function captures no variables; add the 'static' modifier in front of it, for example 'static x =&gt; x + 1' or 'static () =&gt; 0'</value>
-  </data>
-    <data name="AL1700AnalyzerDescription" xml:space="preserve">
-    <value>Lambda expressions and anonymous methods that don't capture variables should be marked 'static' to avoid unnecessary allocations and improve performance.</value>
-  </data>
     <!-- AL1701: Avoid DateTime/DateTimeOffset time accessors -->
     <data name="AL1701AnalyzerTitle" xml:space="preserve">
     <value>Avoid DateTime/DateTimeOffset time accessors</value>
@@ -243,16 +213,6 @@
   </data>
     <data name="AL1701AnalyzerDescription" xml:space="preserve">
     <value>DateTime.Now/UtcNow and DateTimeOffset.Now/UtcNow make code difficult to test. Use TimeProvider.System.GetLocalNow() or GetUtcNow() instead, which can be mocked in tests.</value>
-  </data>
-    <!-- AL1702: Avoid legacy JSON library -->
-    <data name="AL1702AnalyzerTitle" xml:space="preserve">
-    <value>Avoid legacy JSON library</value>
-  </data>
-    <data name="AL1702AnalyzerMessageFormat" xml:space="preserve">
-    <value>'{0}' is from a legacy JSON library. Use System.Text.Json instead.</value>
-  </data>
-    <data name="AL1702AnalyzerDescription" xml:space="preserve">
-    <value>The legacy JSON library should be replaced with System.Text.Json for better performance and native .NET support.</value>
   </data>
     <!-- AL1601: Version.props not imported -->
     <data name="AL1601AnalyzerTitle" xml:space="preserve">
@@ -273,126 +233,6 @@
   </data>
     <data name="AL1602AnalyzerDescription" xml:space="preserve">
     <value>Version variables used in Directory.Packages.props must be defined in Version.props. Missing definitions cause silent build failures or empty version strings.</value>
-  </data>
-    <!-- AL1200: Use IsEqualTo -->
-    <data name="AL1200AnalyzerTitle" xml:space="preserve">
-    <value>Use IsEqualTo extension</value>
-  </data>
-    <data name="AL1200AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1200AnalyzerDescription" xml:space="preserve">
-    <value>Use IsEqualTo extension instead of SymbolEqualityComparer.Default.Equals for cleaner symbol comparison.</value>
-  </data>
-    <!-- AL1201: Use HasAttribute -->
-    <data name="AL1201AnalyzerTitle" xml:space="preserve">
-    <value>Use HasAttribute extension</value>
-  </data>
-    <data name="AL1201AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1201AnalyzerDescription" xml:space="preserve">
-    <value>Use HasAttribute extension instead of GetAttributes() LINQ queries or foreach loops for cleaner attribute checking.</value>
-  </data>
-    <!-- AL1202: Use type hierarchy extensions -->
-    <data name="AL1202AnalyzerTitle" xml:space="preserve">
-    <value>Use type hierarchy extension</value>
-  </data>
-    <data name="AL1202AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1202AnalyzerDescription" xml:space="preserve">
-    <value>Use Implements or InheritsFrom extensions instead of manual AllInterfaces/BaseType iteration loops.</value>
-  </data>
-    <!-- AL1203: Use operation extensions -->
-    <data name="AL1203AnalyzerTitle" xml:space="preserve">
-    <value>Use operation extension</value>
-  </data>
-    <data name="AL1203AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1203AnalyzerDescription" xml:space="preserve">
-    <value>Use IsMethodNamed or TryGetConstantValue extensions instead of verbose property access patterns.</value>
-  </data>
-    <!-- AL1204: Use OrEmpty -->
-    <data name="AL1204AnalyzerTitle" xml:space="preserve">
-    <value>Use OrEmpty extension</value>
-  </data>
-    <data name="AL1204AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1204AnalyzerDescription" xml:space="preserve">
-    <value>Use OrEmpty() extension instead of null-coalescing with Array.Empty, Enumerable.Empty, or collection expressions.</value>
-  </data>
-    <!-- AL1205: Use ToImmutableArrayOrEmpty -->
-    <data name="AL1205AnalyzerTitle" xml:space="preserve">
-    <value>Use ToImmutableArrayOrEmpty extension</value>
-  </data>
-    <data name="AL1205AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1205AnalyzerDescription" xml:space="preserve">
-    <value>Use ToImmutableArrayOrEmpty() extension instead of null-conditional ToImmutableArray() with ImmutableArray.Empty fallback.</value>
-  </data>
-    <!-- AL1206: Use WhereNotNull -->
-    <data name="AL1206AnalyzerTitle" xml:space="preserve">
-    <value>Use WhereNotNull extension</value>
-  </data>
-    <data name="AL1206AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1206AnalyzerDescription" xml:space="preserve">
-    <value>Use WhereNotNull() extension instead of Where(x => x != null) or Where(x => x is not null).</value>
-  </data>
-    <!-- AL1207: Use GetFullyQualifiedName/GetMetadataName -->
-    <data name="AL1207AnalyzerTitle" xml:space="preserve">
-    <value>Use symbol display string extension</value>
-  </data>
-    <data name="AL1207AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of {1}</value>
-  </data>
-    <data name="AL1207AnalyzerDescription" xml:space="preserve">
-    <value>Use GetFullyQualifiedName() or GetMetadataName() extensions instead of ToDisplayString with SymbolDisplayFormat constants.</value>
-  </data>
-    <!-- AL1208: Use null-guard helper -->
-    <data name="AL1208AnalyzerTitle" xml:space="preserve">
-    <value>Use null-guard helper</value>
-  </data>
-    <data name="AL1208AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.NotNull({0})' instead of '{0} ?? throw new ArgumentNullException(nameof({0}))'</value>
-  </data>
-    <data name="AL1208AnalyzerDescription" xml:space="preserve">
-    <value>Use null-guard helpers (Throw.IfNull or Guard.NotNull) instead of verbose null-coalescing throw new ArgumentNullException patterns.</value>
-  </data>
-    <!-- AL1209: Use TryParse extensions -->
-    <data name="AL1209AnalyzerTitle" xml:space="preserve">
-    <value>Use TryParse extension</value>
-  </data>
-    <data name="AL1209AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of verbose TryParse pattern</value>
-  </data>
-    <data name="AL1209AnalyzerDescription" xml:space="preserve">
-    <value>Use TryParse extension methods (TryParseInt32, TryParseGuid, etc.) instead of verbose Type.TryParse ternary patterns.</value>
-  </data>
-    <!-- AL1210: Use StringComparison extensions -->
-    <data name="AL1210AnalyzerTitle" xml:space="preserve">
-    <value>Use StringComparison extension</value>
-  </data>
-    <data name="AL1210AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' for clearer intent</value>
-  </data>
-    <data name="AL1210AnalyzerDescription" xml:space="preserve">
-    <value>Use StringComparison extensions (EqualsOrdinal, ContainsIgnoreCase, etc.) from ANcpLua.Roslyn.Utilities instead of methods with a StringComparison enum parameter. Reported only when those extensions are referenced and accessible in the project, so projects that do not reference ANcpLua.Roslyn.Utilities are unaffected.</value>
-  </data>
-    <!-- AL1211: Use attribute extensions -->
-    <data name="AL1211AnalyzerTitle" xml:space="preserve">
-    <value>Use attribute argument extraction extension</value>
-  </data>
-    <data name="AL1211AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use '{0}' instead of direct ConstructorArguments/NamedArguments access</value>
-  </data>
-    <data name="AL1211AnalyzerDescription" xml:space="preserve">
-    <value>Use GetConstructorArgument or GetNamedArgument extensions instead of direct array access on AttributeData.</value>
   </data>
     <!-- AL1400: AotTest must return int -->
     <data name="AL1400AnalyzerTitle" xml:space="preserve">
@@ -434,76 +274,6 @@
     <data name="AL1403AnalyzerDescription" xml:space="preserve">
     <value>Code marked with [AotSafe] guarantees it will work correctly in AOT-compiled applications. Calling methods with [RequiresDynamicCode] violates this guarantee because those methods rely on runtime code generation which is not available in AOT scenarios. Replace the call with an AOT-compatible API, or remove [AotSafe] from the calling method.</value>
   </data>
-    <!-- AL1212: Use Guard.NotNullOrEmpty -->
-    <data name="AL1212AnalyzerTitle" xml:space="preserve">
-    <value>Use null-or-empty guard helper</value>
-  </data>
-    <data name="AL1212AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.NotNullOrEmpty({0})' instead of if/throw pattern</value>
-  </data>
-    <data name="AL1212AnalyzerDescription" xml:space="preserve">
-    <value>Use Guard.NotNullOrEmpty() instead of verbose if (string.IsNullOrEmpty(...)) throw new ArgumentNullException/ArgumentException patterns.</value>
-  </data>
-    <!-- AL1213: Use Guard.NotNullOrWhiteSpace -->
-    <data name="AL1213AnalyzerTitle" xml:space="preserve">
-    <value>Use null-or-whitespace guard helper</value>
-  </data>
-    <data name="AL1213AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.NotNullOrWhiteSpace({0})' instead of if/throw pattern</value>
-  </data>
-    <data name="AL1213AnalyzerDescription" xml:space="preserve">
-    <value>Use Guard.NotNullOrWhiteSpace() instead of verbose if (string.IsNullOrWhiteSpace(...)) throw new ArgumentNullException/ArgumentException patterns.</value>
-  </data>
-    <!-- AL1214: Use Guard.NotZero -->
-    <data name="AL1214AnalyzerTitle" xml:space="preserve">
-    <value>Use zero-guard helper</value>
-  </data>
-    <data name="AL1214AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.NotZero({0})' instead of if/throw pattern</value>
-  </data>
-    <data name="AL1214AnalyzerDescription" xml:space="preserve">
-    <value>Use Guard.NotZero() instead of verbose if (x == 0) throw new ArgumentOutOfRangeException patterns.</value>
-  </data>
-    <!-- AL1215: Use Guard.NotNegative -->
-    <data name="AL1215AnalyzerTitle" xml:space="preserve">
-    <value>Use non-negative guard helper</value>
-  </data>
-    <data name="AL1215AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.NotNegative({0})' instead of if/throw pattern</value>
-  </data>
-    <data name="AL1215AnalyzerDescription" xml:space="preserve">
-    <value>Use Guard.NotNegative() instead of verbose if (x &lt; 0) throw new ArgumentOutOfRangeException patterns.</value>
-  </data>
-    <!-- AL1216: Use Guard.Positive -->
-    <data name="AL1216AnalyzerTitle" xml:space="preserve">
-    <value>Use positive-guard helper</value>
-  </data>
-    <data name="AL1216AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.Positive({0})' instead of if/throw pattern</value>
-  </data>
-    <data name="AL1216AnalyzerDescription" xml:space="preserve">
-    <value>Use Guard.Positive() instead of verbose if (x &lt;= 0) throw new ArgumentOutOfRangeException patterns.</value>
-  </data>
-    <!-- AL1217: Use Guard.NotEmpty for Guid -->
-    <data name="AL1217AnalyzerTitle" xml:space="preserve">
-    <value>Use empty-guid guard helper</value>
-  </data>
-    <data name="AL1217AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.NotEmpty({0})' instead of if/throw pattern</value>
-  </data>
-    <data name="AL1217AnalyzerDescription" xml:space="preserve">
-    <value>Use Guard.NotEmpty() instead of verbose if (guid == Guid.Empty) throw new ArgumentException patterns.</value>
-  </data>
-    <!-- AL1218: Use Guard.DefinedEnum -->
-    <data name="AL1218AnalyzerTitle" xml:space="preserve">
-    <value>Use defined-enum guard helper</value>
-  </data>
-    <data name="AL1218AnalyzerMessageFormat" xml:space="preserve">
-    <value>Use 'Guard.DefinedEnum({0})' instead of if/throw pattern</value>
-  </data>
-    <data name="AL1218AnalyzerDescription" xml:space="preserve">
-    <value>Use Guard.DefinedEnum() instead of verbose if (!Enum.IsDefined) throw new ArgumentException/ArgumentOutOfRangeException patterns.</value>
-  </data>
     <!-- AL1404: AotSafe calls AotUnsafe -->
     <data name="AL1404AnalyzerTitle" xml:space="preserve">
     <value>[AotSafe] code must not call [AotUnsafe] code</value>
@@ -513,16 +283,6 @@
   </data>
     <data name="AL1404AnalyzerDescription" xml:space="preserve">
     <value>Code marked with [AotSafe] guarantees it will work correctly in AOT-compiled applications. Calling methods marked with [AotUnsafe] violates this guarantee because [AotUnsafe] code explicitly declares it requires JIT compilation. Replace the call with an AOT-compatible API, or remove [AotSafe] from the calling method.</value>
-  </data>
-    <!-- AL1405: Unnecessary AotUnsafe -->
-    <data name="AL1405AnalyzerTitle" xml:space="preserve">
-    <value>Unnecessary [AotUnsafe] attribute</value>
-  </data>
-    <data name="AL1405AnalyzerMessageFormat" xml:space="preserve">
-    <value>'{0}' is marked [AotUnsafe] but contains no AOT-incompatible patterns; remove the [AotUnsafe] attribute from '{0}'</value>
-  </data>
-    <data name="AL1405AnalyzerDescription" xml:space="preserve">
-    <value>The [AotUnsafe] attribute should only be applied to code that actually uses AOT-incompatible patterns such as reflection, dynamic code generation, or calls to methods with [RequiresDynamicCode]. Consider removing the attribute if the code is AOT-compatible.</value>
   </data>
     <!-- AL1603: Diagnostic missing from docs -->
     <data name="AL1603AnalyzerTitle" xml:space="preserve">
@@ -594,46 +354,6 @@
     <data name="AL1303AnalyzerDescription" xml:space="preserve">
     <value>String literals are interned by the CLR, meaning identical strings across different assemblies share the same object reference. Locking on a string creates cross-assembly synchronization that is rarely intended and can cause deadlocks. Use a private readonly object field instead.</value>
   </data>
-    <!-- AL1105: Missing resilience configuration -->
-    <data name="AL1105AnalyzerTitle" xml:space="preserve">
-        <value>Missing resilience configuration</value>
-    </data>
-    <data name="AL1105AnalyzerMessageFormat" xml:space="preserve">
-        <value>HTTP client '{0}' registered without resilience policies. Consider adding AddStandardResilienceHandler() for retry, timeout, and circuit breaker.</value>
-    </data>
-    <data name="AL1105AnalyzerDescription" xml:space="preserve">
-        <value>HTTP clients should be configured with resilience policies to handle transient failures gracefully. Use AddStandardResilienceHandler() from Microsoft.Extensions.Http.Resilience or AddResilienceHandler() with custom Polly policies. This ensures automatic retries, timeouts, and circuit breakers for improved reliability.</value>
-    </data>
-    <!-- AL1106: Missing Health Checks -->
-    <data name="AL1106AnalyzerTitle" xml:space="preserve">
-        <value>Missing health checks</value>
-    </data>
-    <data name="AL1106AnalyzerMessageFormat" xml:space="preserve">
-        <value>Service doesn't expose health check endpoint. Add builder.Services.AddHealthChecks() for container orchestration.</value>
-    </data>
-    <data name="AL1106AnalyzerDescription" xml:space="preserve">
-        <value>Health checks are essential for container orchestration platforms (Kubernetes, Docker Swarm) to determine service availability. Add builder.Services.AddHealthChecks() and app.MapHealthChecks() to expose /health endpoints for liveness and readiness probes.</value>
-    </data>
-    <!-- AL1107: Consider connection string -->
-    <data name="AL1107AnalyzerTitle" xml:space="preserve">
-        <value>Consider using configuration for connection string</value>
-    </data>
-    <data name="AL1107AnalyzerMessageFormat" xml:space="preserve">
-        <value>Hardcoded connection string detected. Use builder.Configuration.GetConnectionString() instead for environment flexibility.</value>
-    </data>
-    <data name="AL1107AnalyzerDescription" xml:space="preserve">
-        <value>Connection strings should be loaded from configuration (appsettings.json, environment variables, or secrets) rather than hardcoded. This enables different connection strings per environment (dev/staging/production) and avoids committing sensitive credentials to source control.</value>
-    </data>
-    <!-- AL1108: Missing service discovery -->
-    <data name="AL1108AnalyzerTitle" xml:space="preserve">
-        <value>Missing service discovery</value>
-    </data>
-    <data name="AL1108AnalyzerMessageFormat" xml:space="preserve">
-        <value>Direct URL '{0}' used instead of service discovery. Consider using service name resolution (e.g., 'http+https://servicename') for dynamic endpoint discovery.</value>
-    </data>
-    <data name="AL1108AnalyzerDescription" xml:space="preserve">
-        <value>Hardcoded URLs in HttpClient.BaseAddress or service client configuration reduce flexibility and complicate deployment across environments. When using .NET Aspire or service discovery libraries, use service names (e.g., 'http+https://apiservice') that resolve to actual endpoints at runtime. This enables automatic endpoint discovery, load balancing, and environment-specific configuration.</value>
-    </data>
     <!-- AL1406: Avoid dynamic keyword in AOT-published code -->
     <data name="AL1406AnalyzerTitle" xml:space="preserve">
         <value>Avoid 'dynamic' keyword in AOT-published code</value>
@@ -643,16 +363,6 @@
     </data>
     <data name="AL1406AnalyzerDescription" xml:space="preserve">
         <value>The 'dynamic' keyword requires System.Reflection.Emit at runtime to generate call sites, which is not available in Native AOT. Replace with statically typed alternatives such as interfaces, generics, or pattern matching.</value>
-    </data>
-    <!-- AL1407: Avoid Expression.Compile() in AOT context -->
-    <data name="AL1407AnalyzerTitle" xml:space="preserve">
-        <value>Avoid Expression.Compile() in AOT context</value>
-    </data>
-    <data name="AL1407AnalyzerMessageFormat" xml:space="preserve">
-        <value>'{0}' falls back to interpreted mode in Native AOT, which is significantly slower. Consider using source generators or direct code instead.</value>
-    </data>
-    <data name="AL1407AnalyzerDescription" xml:space="preserve">
-        <value>Expression.Compile() and Expression.CompileToMethod() rely on System.Reflection.Emit to generate IL at runtime. In Native AOT, these fall back to an interpreted mode that is significantly slower. Consider using source generators, direct code, or compile-time expression evaluation instead.</value>
     </data>
     <!-- AL1304: Prefer await using for IAsyncDisposable -->
     <data name="AL1304AnalyzerTitle" xml:space="preserve">
@@ -684,26 +394,6 @@
     <data name="AL1109AnalyzerDescription" xml:space="preserve">
         <value>ASP.NET Core request handling already runs on thread pool threads. Using Task.Run to offload work to another thread pool thread adds scheduling overhead and context switching without benefit. For CPU-bound work that genuinely needs to not block the request, consider using a background service or suppress this diagnostic with a justification.</value>
     </data>
-    <!-- AL1408: Avoid Activator.CreateInstance in AOT context -->
-    <data name="AL1408AnalyzerTitle" xml:space="preserve">
-        <value>Activator.CreateInstance is not AOT-safe</value>
-    </data>
-    <data name="AL1408AnalyzerMessageFormat" xml:space="preserve">
-        <value>Activator.CreateInstance&lt;{0}&gt;() uses reflection and is not compatible with NativeAOT. Use explicit construction or factory methods.</value>
-    </data>
-    <data name="AL1408AnalyzerDescription" xml:space="preserve">
-        <value>Activator.CreateInstance uses reflection to create instances at runtime. In Native AOT, this requires the target type's constructor to be preserved. Use explicit construction, factory patterns, or annotate with [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructors)].</value>
-    </data>
-    <!-- AL1409: Avoid Type.GetType with dynamic name in AOT context -->
-    <data name="AL1409AnalyzerTitle" xml:space="preserve">
-        <value>Type.GetType with dynamic name is not AOT-safe</value>
-    </data>
-    <data name="AL1409AnalyzerMessageFormat" xml:space="preserve">
-        <value>Type.GetType with {0} prevents the trimmer from statically analyzing which types to preserve. Use typeof() or a string literal.</value>
-    </data>
-    <data name="AL1409AnalyzerDescription" xml:space="preserve">
-        <value>Type.GetType(string) with a dynamic type name or case-insensitive search prevents the trimmer from statically analyzing which types to preserve. Use typeof() for compile-time type references. For string literals without case-insensitive search, the trimmer can analyze the call statically.</value>
-    </data>
     <!-- AL1306: SQL interpolation in CommandText -->
     <data name="AL1306AnalyzerTitle" xml:space="preserve">
         <value>Avoid SQL string interpolation in CommandText</value>
@@ -713,36 +403,6 @@
     </data>
     <data name="AL1306AnalyzerDescription" xml:space="preserve">
         <value>String interpolation in SQL CommandText can lead to SQL injection vulnerabilities. Use parameterized queries with placeholders ($1, @param) instead of interpolating values directly.</value>
-    </data>
-    <!-- AL1307: Fire-and-forget task discard -->
-    <data name="AL1307AnalyzerTitle" xml:space="preserve">
-        <value>Avoid fire-and-forget task discard</value>
-    </data>
-    <data name="AL1307AnalyzerMessageFormat" xml:space="preserve">
-        <value>Discarded task from '{0}' will silently swallow exceptions; await the task or add explicit error handling</value>
-    </data>
-    <data name="AL1307AnalyzerDescription" xml:space="preserve">
-        <value>Discarding a Task with _ = causes fire-and-forget behavior where exceptions are silently lost. Await the task, store it for later observation, or add a continuation with error handling.</value>
-    </data>
-    <!-- AL1308: Prefer TryParse over Parse -->
-    <data name="AL1308AnalyzerTitle" xml:space="preserve">
-        <value>Prefer TryParse over Parse</value>
-    </data>
-    <data name="AL1308AnalyzerMessageFormat" xml:space="preserve">
-        <value>'{0}.Parse' throws on invalid input; use '{0}.TryParse' instead</value>
-    </data>
-    <data name="AL1308AnalyzerDescription" xml:space="preserve">
-        <value>Parse methods throw FormatException on invalid input. Use TryParse to safely handle invalid input without exceptions, especially when processing user input or external data.</value>
-    </data>
-    <!-- AL1309: Empty catch block swallows exceptions -->
-    <data name="AL1309AnalyzerTitle" xml:space="preserve">
-        <value>Empty catch block swallows exceptions</value>
-    </data>
-    <data name="AL1309AnalyzerMessageFormat" xml:space="preserve">
-        <value>Catch block is empty; add logging, rethrow, or handle the exception</value>
-    </data>
-    <data name="AL1309AnalyzerDescription" xml:space="preserve">
-        <value>Empty catch blocks silently swallow exceptions, making bugs invisible. At minimum, log the exception. If the exception is truly expected, add a comment explaining why it is safe to ignore.</value>
     </data>
     <!-- AL1310: Exception details leaked in HTTP response -->
     <data name="AL1310AnalyzerTitle" xml:space="preserve">
@@ -754,76 +414,6 @@
     <data name="AL1310AnalyzerDescription" xml:space="preserve">
         <value>Returning exception messages, stack traces, or ToString() output in HTTP responses can expose sensitive implementation details. Return a generic error message and log the exception server-side.</value>
     </data>
-    <!-- AL1311: Unnecessary LINQ materialization -->
-    <data name="AL1311AnalyzerTitle" xml:space="preserve">
-        <value>Unnecessary LINQ materialization</value>
-    </data>
-    <data name="AL1311AnalyzerMessageFormat" xml:space="preserve">
-        <value>'{0}' after '{1}' forces immediate materialization; consider removing if deferred execution suffices</value>
-    </data>
-    <data name="AL1311AnalyzerDescription" xml:space="preserve">
-        <value>Calling ToList() or ToArray() immediately after Where(), Select(), or other LINQ operators forces eager evaluation. If the result is only enumerated once, deferred execution avoids allocating an intermediate collection.</value>
-    </data>
-    <!-- AL1312: Read-modify-write without transaction -->
-    <data name="AL1312AnalyzerTitle" xml:space="preserve">
-        <value>Read-modify-write without transaction</value>
-    </data>
-    <data name="AL1312AnalyzerMessageFormat" xml:space="preserve">
-        <value>Method '{0}' performs both read and write operations without a transaction; wrap in BeginTransaction to ensure consistency</value>
-    </data>
-    <data name="AL1312AnalyzerDescription" xml:space="preserve">
-        <value>A method that reads data and then writes based on that data without a transaction is vulnerable to race conditions. Another connection could modify the data between the read and write. Use BeginTransaction/BeginTransactionAsync to ensure isolation.</value>
-    </data>
-    <!-- AL1501: ISymbol stored in generator model -->
-    <data name="AL1501AnalyzerTitle" xml:space="preserve">
-        <value>Avoid storing ISymbol in source generator models</value>
-    </data>
-    <data name="AL1501AnalyzerMessageFormat" xml:space="preserve">
-        <value>Member '{0}' stores ISymbol-derived type '{1}', which has no value equality and breaks incremental generator caching; store the extracted data instead, for example a 'string' from 'symbol.ToDisplayString()' or 'symbol.Name'</value>
-    </data>
-    <data name="AL1501AnalyzerDescription" xml:space="preserve">
-        <value>ISymbol types do not implement value equality. Storing them in source generator models causes the incremental generator cache to be invalidated on every keystroke, defeating the purpose of incremental generation. Extract the needed data as strings or primitive values instead.</value>
-    </data>
-    <!-- AL1502: Use IIncrementalGenerator instead of ISourceGenerator -->
-    <data name="AL1502AnalyzerTitle" xml:space="preserve">
-        <value>Use IIncrementalGenerator instead of ISourceGenerator</value>
-    </data>
-    <data name="AL1502AnalyzerMessageFormat" xml:space="preserve">
-        <value>Type '{0}' implements ISourceGenerator; implement IIncrementalGenerator with 'public void Initialize(IncrementalGeneratorInitializationContext context)' instead for better IDE performance</value>
-    </data>
-    <data name="AL1502AnalyzerDescription" xml:space="preserve">
-        <value>ISourceGenerator (v1 API) runs on every keystroke without caching. IIncrementalGenerator provides an incremental pipeline with automatic caching, significantly improving IDE responsiveness.</value>
-    </data>
-    <!-- AL1503: NormalizeWhitespace in source generator -->
-    <data name="AL1503AnalyzerTitle" xml:space="preserve">
-        <value>Avoid NormalizeWhitespace in source generators</value>
-    </data>
-    <data name="AL1503AnalyzerMessageFormat" xml:space="preserve">
-        <value>NormalizeWhitespace() is expensive; use raw string literals or manual formatting for source generation</value>
-    </data>
-    <data name="AL1503AnalyzerDescription" xml:space="preserve">
-        <value>SyntaxFactory.NormalizeWhitespace() traverses the entire syntax tree to rewrite whitespace, which is expensive in source generators that run frequently. Use raw string literals or manual formatting instead.</value>
-    </data>
-    <!-- AL1219: Use *Any* string comparison extensions -->
-    <data name="AL1219AnalyzerTitle" xml:space="preserve">
-        <value>Use *Any* string comparison extension</value>
-    </data>
-    <data name="AL1219AnalyzerMessageFormat" xml:space="preserve">
-        <value>Use '{0}' to collapse chained equality checks</value>
-    </data>
-    <data name="AL1219AnalyzerDescription" xml:space="preserve">
-        <value>Chained string equality comparisons (s == "a" || s == "b") can be collapsed into a single EqualsAnyOrdinal/EqualsAnyIgnoreCase call.</value>
-    </data>
-    <!-- AL1313: CancellationToken propagation -->
-    <data name="AL1313AnalyzerTitle" xml:space="preserve">
-        <value>Forward CancellationToken to invocations that support it</value>
-    </data>
-    <data name="AL1313AnalyzerMessageFormat" xml:space="preserve">
-        <value>'{0}' has an overload that accepts a CancellationToken; pass the CancellationToken that is in scope as an additional argument to '{0}'</value>
-    </data>
-    <data name="AL1313AnalyzerDescription" xml:space="preserve">
-        <value>When a CancellationToken is available in scope and the invoked method has an overload accepting one, forward it to enable cooperative cancellation.</value>
-    </data>
     <!-- AL1606: Outdated MAF ecosystem package version -->
     <data name="AL1606AnalyzerTitle" xml:space="preserve">
         <value>Outdated MAF ecosystem package version</value>
@@ -833,36 +423,6 @@
     </data>
     <data name="AL1606AnalyzerDescription" xml:space="preserve">
         <value>Detects outdated Microsoft Agent Framework and related package versions. Update to the minimum required version to ensure compatibility with GA APIs and AIFunctionFactoryOptions.</value>
-    </data>
-    <!-- AL1220: Use Guard.* helpers instead of BCL ThrowIf* helpers -->
-    <data name="AL1220AnalyzerTitle" xml:space="preserve">
-        <value>Use Guard.* helpers instead of throw helpers</value>
-    </data>
-    <data name="AL1220AnalyzerMessageFormat" xml:space="preserve">
-        <value>Use '{1}' from ANcpLua.Roslyn.Utilities instead of '{0}'</value>
-    </data>
-    <data name="AL1220AnalyzerDescription" xml:space="preserve">
-        <value>The BCL throw helpers on ArgumentNullException, ArgumentException, and ArgumentOutOfRangeException — and the Microsoft.Shared.Diagnostics.Throw.If* helpers from Microsoft Agent Framework — only throw; they don't return the validated value, so they can't be used in expressions, member initialisers, or chained validation. The Guard.* helpers from ANcpLua.Roslyn.Utilities return the validated value, share the same [CallerArgumentExpression] parameter-name machinery, and compose. Covers BCL ThrowIfNull / NullOrEmpty / NullOrWhiteSpace and the seven ArgumentOutOfRangeException.ThrowIf* helpers, plus MAF Throw.IfNull / IfNullOrMemberNull / IfNullOrEmpty / IfNullOrWhitespace / IfZero / IfLessThan / IfGreaterThan / IfLessThanOrEqual / IfGreaterThanOrEqual / IfOutOfRange. Cold-path-only Throw.ArgumentNullException / ArgumentOutOfRangeException / ArgumentException / InvalidOperationException are intentionally out of scope — they don't validate, just throw. Banned in qyl-aligned projects via BannedSymbols.txt; this analyzer carries the matching auto-fix.</value>
-    </data>
-    <!-- AL1314: Use Math.Round / MathF.Round overloads with explicit MidpointRounding -->
-    <data name="AL1314AnalyzerTitle" xml:space="preserve">
-        <value>Use Math.Round/MathF.Round overload with explicit MidpointRounding</value>
-    </data>
-    <data name="AL1314AnalyzerMessageFormat" xml:space="preserve">
-        <value>'{0}' uses banker's rounding by default; pass MidpointRounding.ToEven (or another explicit mode) for predictable behavior</value>
-    </data>
-    <data name="AL1314AnalyzerDescription" xml:space="preserve">
-        <value>Math.Round / MathF.Round overloads without a MidpointRounding argument default to ToEven (banker's rounding). Pass MidpointRounding.ToEven to preserve current behavior explicitly, or choose AwayFromZero or another mode when the domain requires it. The auto-fix appends MidpointRounding.ToEven to avoid changing runtime behavior.</value>
-    </data>
-    <!-- AL1703: Use implicit type when the type is apparent -->
-    <data name="AL1703AnalyzerTitle" xml:space="preserve">
-        <value>Use implicit type when type is apparent</value>
-    </data>
-    <data name="AL1703AnalyzerMessageFormat" xml:space="preserve">
-        <value>The initializer already shows the type; replace the explicit type of this variable with 'var'</value>
-    </data>
-    <data name="AL1703AnalyzerDescription" xml:space="preserve">
-        <value>Local variables should use var when the initializer already makes the type apparent. This keeps declarations short without hiding meaning.</value>
     </data>
     <!-- AL1506: ExcludeFromCodeCoverage hides untested branches -->
     <data name="AL1506AnalyzerTitle" xml:space="preserve">

@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (error) |
+| Severity | error |
 | Category | `Usage` |
 | Code fix | No |
 | Analyzer | `Al1006ToAl1008IXmlSerializableAnalyzer` |

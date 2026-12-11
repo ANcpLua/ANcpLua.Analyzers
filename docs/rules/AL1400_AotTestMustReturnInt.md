@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (error) |
+| Severity | error |
 | Category | `AOT Testing` |
 | Code fix | No |
 | Analyzer | `Al1400AotTestMustReturnIntAnalyzer` |

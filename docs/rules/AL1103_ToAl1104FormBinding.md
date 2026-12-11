@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (error) |
+| Severity | error |
 | Category | `ASP.NET Core` |
 | Code fix | No |
 | Analyzer | `Al1100ToAl1104FormBindingAnalyzer` |

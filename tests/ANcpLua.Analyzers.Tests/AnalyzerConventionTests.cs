@@ -59,12 +59,12 @@ public sealed partial class AnalyzerConventionTests {
     ///   leak into a sibling-package band) at CI on every PR. Mandatory.
     /// </summary>
     /// <summary>
-    ///   Each rule has one of two states: on (enabled, Warning or Error) with a fix line, or off
-    ///   (disabled) with a reason. <c>RuleStateCatalog</c> holds the lines, and a descriptor at
-    ///   Info or Hidden, a suggestion nobody has to act on, fails here and in <c>--check</c>.
+    ///   Every rule is on (enabled, Warning or Error) with a fix line in <c>RuleStateCatalog</c>. A
+    ///   descriptor that is disabled, or at Info or Hidden, a finding nobody has to act on, fails here
+    ///   and in <c>--check</c>: such a rule is deleted instead.
     /// </summary>
     [Fact]
-    public void EveryRule_IsOnWithAFixLineOrOffWithAReason() {
+    public void EveryRule_IsOnWithAFixLine() {
         var descriptors = GetAllAnalyzers()
             .SelectMany(static pair => pair.Instance.SupportedDiagnostics)
             .DistinctBy(static d => d.Id)

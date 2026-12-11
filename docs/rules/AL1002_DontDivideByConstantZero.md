@@ -4,7 +4,7 @@
 
 | Property | Value |
 | -- | -- |
-| State | On (error) |
+| Severity | error |
 | Category | `Reliability` |
 | Code fix | No |
 | Analyzer | `Al1002DontDivideByConstantZeroAnalyzer` |
