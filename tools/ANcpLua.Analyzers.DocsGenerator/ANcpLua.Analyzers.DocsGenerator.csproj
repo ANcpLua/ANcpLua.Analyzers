@@ -41,7 +41,7 @@
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" PrivateAssets="all"/>
     <!-- The shared rule set and nothing else of the SDK (its build/ANcpLua.NET.Sdk.props imports only
          Config/Rules.props). The version is the one global.json pins for the SDK projects. -->
-    <PackageReference Include="ANcpLua.NET.Sdk" Version="5.1.28" PrivateAssets="all"/>
+    <PackageReference Include="ANcpLua.NET.Sdk" Version="6.0.6" PrivateAssets="all"/>
   </ItemGroup>
 
 </Project>
